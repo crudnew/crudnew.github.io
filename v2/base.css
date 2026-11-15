@@ -1,0 +1,36 @@
+/* ============================================================
+   v2/base.css — base element styles for the v2 design system.
+   Plain on purpose: browser-default layout, colors and fonts from tokens.css.
+   Shared building blocks (body, headings, links, .button) live here so the
+   header, footer, and every v2 page can use them.
+   Load order: tokens.css, base.css, header.css, footer.css
+============================================================ */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  padding-top: var(--header-clearance);   /* clears the fixed header */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;   /* Old Standard TT is used at regular weight only */
+  line-height: 1.2;
+}
+
+a { color: var(--text); }
+
+.button {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--text); color: var(--bg); }

@@ -1,0 +1,19 @@
+/* ============================================================
+   v2/footer.css — footer styles for the v2 design system.
+   Markup lives in each page (see index.html <footer>). Uses .button from base.css.
+============================================================ */
+
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 32px;
+  border-top: 1px solid var(--text);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}

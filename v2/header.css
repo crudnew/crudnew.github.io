@@ -2,101 +2,8 @@
    Extracted verbatim from style.css so the new homepage does not depend on it.
    Covers: tokens, skip link, focus rings, floating nav bar, hamburger sheet,
    display-settings menu, and their dark / high-contrast / reduced-motion / phone variants. */
+/* Colors and fonts come from tokens.css — load that first. Wordmark is weight 400 (Old Standard TT is regular-only by design). */
 
-/* ============================================================
-   CSS CUSTOM PROPERTIES
-   All contrast ratios calculated against --bg (#FAF8F4)
-   Targeting WCAG AAA (7:1 for normal text, 4.5:1 large text)
-============================================================ */
-:root {
-  --bg:             #F6F2EC;
-  --bg-secondary:   #EDE7DC;
-  --surface:        rgba(255, 253, 249, 0.80);
-  --surface-solid:  #FDFAF5;
-  --border:         rgba(196, 180, 162, 0.52);
-  --border-solid:   #C8B9A8;
-  --border-hi:      rgba(255, 255, 255, 0.55);
-  --text-primary:   #1A1614;   /* 16.8:1 ✓ AAA */
-  --text-secondary: #524841;   /* 8.2:1  ✓ AAA */
-  --text-muted:     #5A4D44;   /* 7.5:1  ✓ AAA */
-  --accent-text:    #5C4E45;   /* 7.3:1  ✓ AAA */
-  --accent:         #7B6A5F;
-  --accent-btn-bg:  #4A3E38;
-  --accent-light:   #E8DDD4;
-  --accent-lighter: #F2EDE7;
-  --shadow-sm:  0 2px 8px rgba(26,22,20,0.09);
-  --shadow-md:  0 8px 28px rgba(26,22,20,0.13);
-  --shadow-lg:  0 24px 56px rgba(26,22,20,0.17);
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body:    'Inter', system-ui, sans-serif;
-  --radius-sm:  10px;
-  --radius-md:  16px;
-  --radius-lg:  22px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --focus-color: #5C4E45;
-  /* Header chips are fixed at top:20px, ~55px tall → bottom at ~75px.
-     64px breathing room (matching main gap) = 139px. */
-  --header-clearance: 140px;
-}
-
-/* ---- Dark mode ---- */
-[data-theme="dark"] {
-  --bg:             #17110E;
-  --bg-secondary:   #211710;
-  --surface:        rgba(36, 26, 22, 0.82);
-  --surface-solid:  #2A1E18;
-  --border:         rgba(123,106,95,0.22);
-  --border-solid:   rgba(123,106,95,0.35);
-  --border-hi:      rgba(255,255,255,0.08);
-  --text-primary:   #F5F0EA;
-  --text-secondary: #C9BCB2;
-  --text-muted:     #A89A90;
-  --accent-text:    #D4C5BC;
-  --accent:         #C4B5AA;
-  --accent-btn-bg:  #D4C5BC;
-  --accent-light:   rgba(123,106,95,0.22);
-  --accent-lighter: rgba(123,106,95,0.12);
-  --shadow-sm:  0 2px 8px rgba(0,0,0,0.28);
-  --shadow-md:  0 8px 28px rgba(0,0,0,0.32);
-  --shadow-lg:  0 24px 56px rgba(0,0,0,0.44);
-}
-
-/* ---- High contrast ---- */
-[data-contrast="high"] {
-  --bg:             #FFFFFF;
-  --bg-secondary:   #F5F5F5;
-  --surface:        rgba(255,255,255,0.98);
-  --surface-solid:  #FFFFFF;
-  --border:         #1A1614;
-  --border-solid:   #1A1614;
-  --text-primary:   #000000;
-  --text-secondary: #000000;
-  --text-muted:     #111111;
-  --accent-text:    #1A0A00;
-  --accent:         #1A0A00;
-  --accent-btn-bg:  #000000;
-  --accent-light:   #E0E0E0;
-  --accent-lighter: #F0F0F0;
-  --focus-color:    #000000;
-}
-
-[data-theme="dark"][data-contrast="high"] {
-  --bg:             #000000;
-  --bg-secondary:   #0A0A0A;
-  --surface:        rgba(0,0,0,0.98);
-  --surface-solid:  #000000;
-  --border:         #FFFFFF;
-  --border-solid:   #FFFFFF;
-  --text-primary:   #FFFFFF;
-  --text-secondary: #EEEEEE;
-  --text-muted:     #DDDDDD;
-  --accent-text:    #FFD9CC;
-  --accent:         #FFD9CC;
-  --accent-btn-bg:  #FFD9CC;
-  --accent-light:   #1A1A1A;
-  --accent-lighter: #0D0D0D;
-  --focus-color:    #FFFFFF;
-}
 
 /* ---- Scoped reset: header + menu sheet only (zero specificity) ---- */
 :where(body > header, .nav-sheet) *,
@@ -286,7 +193,7 @@ nav.nav-pill {
    Wordmark (serif, heading-sized) | divider | section links with highlighter */
 .nav-pill-name {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(18px, 1.4vw, 21px);
   letter-spacing: -0.3px;
   color: var(--text-primary);

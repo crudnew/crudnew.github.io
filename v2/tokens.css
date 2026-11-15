@@ -1,0 +1,80 @@
+/* ============================================================
+   tokens.css — design tokens for the alt-version homepage
+
+   Edit the BASE tokens in the first block of each theme.
+   Everything below "Derived tokens" is computed from them, so a
+   theme only ever needs to redefine a handful of values.
+
+   Themes are switched by attributes on <html>, set by the Display menu:
+     data-theme="light | dark"      data-contrast="normal | high"
+   Load this file BEFORE header.css.
+============================================================ */
+
+/* ---- Base tokens — light (default) ---- */
+:root {
+  --bg:         #F1E6D2;   /* cream */
+  --text:       #2B150D;   /* warm umber */
+  --text-muted: #5E4136;   /* dates, tags, secondary lines */
+  --focus:      #2B150D;   /* keyboard focus ring */
+  --border:     color-mix(in srgb, var(--text) 28%, transparent);
+
+  --font-heading: 'Old Standard TT', Georgia, 'Times New Roman', serif;   /* 400 only */
+  --font-body:    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --shadow-sm: 0 2px 8px  rgba(43, 21, 13, 0.10);
+  --shadow-md: 0 8px 28px rgba(43, 21, 13, 0.14);
+  --shadow-lg: 0 24px 56px rgba(43, 21, 13, 0.18);
+}
+
+/* ---- Base tokens — dark ---- */
+[data-theme="dark"] {
+  --bg:         #1F0F09;   /* deep umber */
+  --text:       #F1E6D2;   /* cream */
+  --text-muted: #C2B39C;
+  --focus:      #F1E6D2;
+
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.46);
+}
+
+/* ---- Base tokens — high contrast ---- */
+[data-contrast="high"] {
+  --bg:         #FFFFFF;
+  --text:       #000000;
+  --text-muted: #000000;
+  --focus:      #000000;
+  --border:     #000000;
+}
+[data-theme="dark"][data-contrast="high"] {
+  --bg:         #000000;
+  --text:       #FFFFFF;
+  --text-muted: #FFFFFF;
+  --focus:      #FFFFFF;
+  --border:     #FFFFFF;
+}
+
+/* ---- Derived tokens (do not edit per theme) ----
+   Names below are the ones header.css already uses; they just point at the
+   base tokens above, so the header follows every theme automatically. */
+:root {
+  --text-primary:   var(--text);
+  --text-secondary: var(--text-muted);
+  --accent-text:    var(--text);
+  --accent:         var(--text-muted);
+  --accent-btn-bg:  var(--text);
+  --surface-solid:  var(--bg);
+  --surface:        color-mix(in srgb, var(--bg) 85%, transparent);
+  --bg-secondary:   color-mix(in srgb, var(--text) 6%, var(--bg));
+  --border-solid:   var(--border);
+  --border-hi:      color-mix(in srgb, var(--bg) 55%, transparent);
+  --accent-light:   color-mix(in srgb, var(--text) 12%, transparent);
+  --accent-lighter: color-mix(in srgb, var(--text) 7%, transparent);
+  --focus-color:    var(--focus);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-clearance: 140px;   /* space reserved under the fixed header */
+}
