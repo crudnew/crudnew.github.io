@@ -7,870 +7,128 @@
   <link rel="icon" type="image/png" href="./assets/shared/favicon.png">
   <meta name="description" content="Designing at the intersection of users, systems, and business.">
   <meta name="google-site-verification" content="n-jHWmmI1K4nUezTJBax3T-KvuJLvNYayX3gX0C7y6M" />
+  <!-- Fonts are used by the header only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=171">
-  <!-- Theme restore: runs before first paint to avoid flash; pageshow handles bfcache restores -->
-  <script>(function(){function applyPrefs(){var t=localStorage.getItem('theme')||'light',c=localStorage.getItem('contrast')||'normal',m=localStorage.getItem('motion')||'normal';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-contrast',c);document.documentElement.setAttribute('data-motion',m);}applyPrefs();var motionOn=(localStorage.getItem('motion')||'normal')!=='reduced'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(motionOn){document.documentElement.classList.add('pre-anim');setTimeout(function(){document.documentElement.classList.remove('pre-anim');},1500);}window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
-  <style>/* page-specific overrides (none currently) */</style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./header.css">
+  <!-- Restore saved display preferences before first paint (no flash) -->
+  <script>(function(){function applyPrefs(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'light');d.setAttribute('data-contrast',localStorage.getItem('contrast')||'normal');d.setAttribute('data-motion',localStorage.getItem('motion')||'normal');}applyPrefs();window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
+  <style>
+    /* Plain page: browser defaults, black on white. Only layout essentials. */
+    body { margin: 0; background: #fff; color: #000; padding-top: var(--header-clearance); }
+    main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    section { margin-bottom: 48px; }
+    article { margin-bottom: 32px; }
+    .button {
+      display: inline-block; padding: 8px 16px;
+      border: 1px solid #000; background: #fff; color: #000;
+      font: inherit; text-decoration: none; cursor: pointer;
+    }
+    .button:hover { background: #000; color: #fff; }
+    footer { border-top: 1px solid #000; padding-top: 24px; padding-bottom: 32px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  </style>
 </head>
 <body data-page-tint="home">
 
-  <!-- Skip to main content — keyboard / screen reader -->
   <a class="skip-link" href="#projects-heading">Skip to main content</a>
 
   <header-component></header-component>
 
-  <!-- Hero atmospheric backdrop — full-bleed canvas, hero zone only -->
-  <div class="hero-bg-zone" aria-hidden="true">
-    <canvas class="liquid-canvas"></canvas>
-  </div>
-
-  <!-- ===== MAIN CONTENT ===== -->
   <main id="main-content">
 
-    <!-- Hero -->
-    <div class="hero-wrapper">
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-text-backdrop">
-          <div class="hero-sheen-follow" aria-hidden="true"></div>
-
-          <!-- Hero body -->
-          <div class="hero-body">
-
-            <div class="hero-text-col">
-              <h1 id="hero-heading">Welcome, I'm Chris<span class="underline-draw" aria-hidden="true"></span></h1>
-              <div class="hero-meta">
-                <p class="hero-tagline">UX/UI Design &amp; Research, Built on a Technical Foundation</p>
-                <p class="hero-subtitle">
-                  <span class="hero-credential">Master of Information in UX Design @ University of Toronto</span>
-                  <span class="hero-credential">B.Sc. Computer Science &amp; Business</span>
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </div>
-
-
-    <hr class="divider" aria-hidden="true">
-
-    <!-- Projects -->
-    <section id="projects" class="projects-section" aria-labelledby="projects-heading" data-nav-label="Projects">
-      <h2 class="section-heading" id="projects-heading">Selected Work</h2>
-      <!-- Linger (featured hero — full width) -->
-      <article class="card card--feature card--linger" aria-label="Linger: Scent-Mapping Ecosystem">
-        <a class="card-stretched-link" href="./linger" aria-label="View Linger case study"></a>
-        <div class="card-image" aria-hidden="true">
-          <img src="./assets/homepage/linger-phones.webp"
-               alt="Linger app — phone screens showing the scent-mapping ecosystem">
-          <div class="card-overlay" aria-hidden="true">
-            <span class="card-overlay-date">2026</span>
-            <div class="card-overlay-tags">
-              <span class="card-overlay-tag">Speculative Design</span>
-              <span class="card-overlay-tag">UX/UI Design</span>
-              <span class="card-overlay-tag">Designathon</span>
-              <span class="card-overlay-tag">Figma</span>
-            </div>
-          </div>
-          <div class="card-glass-panel">
-            <div class="card-glass-panel-text">
-              <h3>Linger<svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></h3>
-              <p>A speculative scent-oriented app prototype built around the relationship between smell and memory, with Alzheimer's and dementia as the core use case. Built in 83 hours at FigBuild 2026 by Figma.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- MORE PROJECTS toggle + expandable section — preserved for future use
-      <div class="more-toggle-wrap">
-        <button class="more-toggle-btn" aria-expanded="false" aria-controls="more-projects" aria-label="Show more projects">
-          <span class="more-toggle-label">MORE PROJECTS</span>
-          <svg class="more-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-      </div>
-      <div class="more-projects-wrap" id="more-projects" aria-hidden="true">
-        <div class="more-projects-inner">
-          <div class="cards cards--rows">
-          </div>
-        </div>
-      </div>
-      -->
-
-      <div class="cards cards--grid" style="margin-top: 28px;">
-
-        <!-- WeAct -->
-        <article class="card card--feature card--weact" aria-label="WeAct: Reimagining Local Volunteering">
-          <a class="card-stretched-link" href="/weact" aria-label="View WeAct case study"></a>
-          <div class="card-image" aria-hidden="true">
-            <img src="./assets/homepage/Homepage-WeAct.png"
-                 alt="WeAct app — five iPhone screens showing the volunteer discovery and scheduling flow"
-                 decoding="async">
-            <div class="card-overlay" aria-hidden="true">
-              <span class="card-overlay-date">2025</span>
-              <div class="card-overlay-tags">
-                <span class="card-overlay-tag">UX Research</span>
-                <span class="card-overlay-tag">Prototyping</span>
-                <span class="card-overlay-tag">Usability Testing</span>
-              </div>
-            </div>
-            <div class="card-glass-panel">
-              <div class="card-glass-panel-text">
-                <h3>WeAct<svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></h3>
-                <p>An app prototype that reduces the friction between finding a local volunteer opportunity and actually showing up.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- AI-Assisted Portfolio -->
-        <article class="card card--feature card--portfolio" aria-label="AI-Assisted Portfolio: This Site">
-          <a class="card-stretched-link" href="./portfolio" aria-label="View AI-Assisted Portfolio case study"></a>
-          <div class="card-image" aria-hidden="true">
-            <img src="./assets/homepage/portfolio-phones.webp"
-                 alt="AI-Assisted Portfolio — browser and phone screens showing the portfolio site"
-                 decoding="async">
-            <div class="card-overlay" aria-hidden="true">
-              <span class="card-overlay-date">ONGOING</span>
-              <div class="card-overlay-tags">
-                <span class="card-overlay-tag">AI-Assisted Workflow</span>
-                <span class="card-overlay-tag">UX/UI Design</span>
-                <span class="card-overlay-tag">Accessibility</span>
-                <span class="card-overlay-tag">Front-End Dev</span>
-              </div>
-            </div>
-            <div class="card-glass-panel">
-              <div class="card-glass-panel-text">
-                <h3>AI-Assisted Portfolio<svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></h3>
-                <p>This site, built with Figma, Claude Code, and MCP as a working demonstration of a modern AI-assisted design and dev workflow, continuously refined and deployed to GitHub Pages.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Crime Map -->
-        <article class="card card--feature card--crimemap" aria-label="Crime Map: Undergraduate Capstone">
-          <a class="card-stretched-link" href="./crimemap" aria-label="View Crime Map case study"></a>
-          <div class="card-image" aria-hidden="true">
-            <img src="./assets/homepage/crimemap-phones.webp"
-                 alt="Crime Map website showing a map with incident markers and statistical overlays"
-                 decoding="async">
-            <div class="card-overlay" aria-hidden="true">
-              <span class="card-overlay-date">2021</span>
-              <div class="card-overlay-tags">
-                <span class="card-overlay-tag">UI Design</span>
-                <span class="card-overlay-tag">Data Visualization</span>
-                <span class="card-overlay-tag">Front-End Dev</span>
-              </div>
-            </div>
-            <div class="card-glass-panel">
-              <div class="card-glass-panel-text">
-                <h3>Crime Map<svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></h3>
-                <p>A real-time crime mapping site that surfaced police incident statistics, and user additions, so users could make safer, more informed decisions when traversing their city.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div><!-- /.cards.cards--grid -->
-
+    <!-- Intro -->
+    <section aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Welcome, I'm Chris</h1>
+      <p>UX/UI Design &amp; Research, Built on a Technical Foundation</p>
+      <p>Master of Information in UX Design @ University of Toronto</p>
+      <p>B.Sc. Computer Science &amp; Business</p>
     </section>
 
-    <hr class="divider" aria-hidden="true">
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected Work</h2>
 
-    <!-- Background / Bento Grid -->
-    <section id="background" class="bento-section" aria-labelledby="background-heading" data-nav-label="Background">
-      <h2 class="section-heading" id="background-heading">Background</h2>
-      <div class="bento-grid-wrap">
-      <div class="bento-grid">
+      <article aria-labelledby="proj-linger">
+        <h3 id="proj-linger">Linger</h3>
+        <p>2026 &middot; Speculative Design, UX/UI Design, Designathon, Figma</p>
+        <p>A speculative scent-oriented app prototype built around the relationship between smell and memory, with Alzheimer's and dementia as the core use case. Built in 83 hours at FigBuild 2026 by Figma.</p>
+        <a class="button" href="/linger" aria-label="View Linger case study">View case study</a>
+      </article>
 
-        <article class="bento-card" aria-labelledby="bento-1-heading" data-num="Current">
-          <header class="bento-header" aria-hidden="true">
-            <span class="bento-pulse" aria-hidden="true"></span>
-            <span class="bento-label">Design &amp; Research</span>
-          </header>
-          <h3 id="bento-1-heading">Master of Information (UXD)<br>@ UofT</h3>
-          <div class="bento-logo-wrap">
-            <span class="bento-logo-text">University of Toronto, Ontario</span>
-          </div>
-          <p>I focus on user-centered design and research, user interface design, and information architecture. I specialize in turning complex requirements into structured, accessible interfaces that prioritize user needs and task flow.</p>
-        </article>
+      <article aria-labelledby="proj-weact">
+        <h3 id="proj-weact">WeAct</h3>
+        <p>2025 &middot; UX Research, Prototyping, Usability Testing</p>
+        <p>An app prototype that reduces the friction between finding a local volunteer opportunity and actually showing up.</p>
+        <a class="button" href="/weact" aria-label="View WeAct case study">View case study</a>
+      </article>
 
-        <article class="bento-card" aria-labelledby="bento-2-heading" data-num="2023">
-          <header class="bento-header" aria-hidden="true">
-            <span class="bento-label">Technical</span>
-          </header>
-          <h3 id="bento-2-heading">B.Sc. Computer Science<br>&amp; Business Studies</h3>
-          <div class="bento-logo-wrap">
-            <span class="bento-logo-text">MacEwan University, Alberta</span>
-          </div>
-          <p>My background is in software architecture and organizational logic. I design with an understanding of technical constraints and system requirements, ensuring that high-fidelity concepts are actually feasible for production.</p>
-        </article>
+      <article aria-labelledby="proj-portfolio">
+        <h3 id="proj-portfolio">AI-Assisted Portfolio</h3>
+        <p>ONGOING &middot; AI-Assisted Workflow, UX/UI Design, Accessibility, Front-End Dev</p>
+        <p>This site, built with Figma, Claude Code, and MCP as a working demonstration of a modern AI-assisted design and dev workflow, continuously refined and deployed to GitHub Pages.</p>
+        <a class="button" href="/portfolio" aria-label="View AI-Assisted Portfolio case study">View case study</a>
+      </article>
 
-        <article class="bento-card" aria-labelledby="bento-3-heading" data-num="&">
-          <header class="bento-header" aria-hidden="true">
-            <span class="bento-label">Accessibility (A11y)</span>
-          </header>
-          <h3 id="bento-3-heading">Inclusive Design</h3>
-          <div class="bento-logo-wrap">
-            <span class="bento-logo-text">WCAG &middot; Reduced Motion &middot; Keyboard</span>
-          </div>
-          <p>I think about who can't use the default experience. Accessibility isn't a final pass for me, it's something I consider throughout my process.</p>
-        </article>
+      <article aria-labelledby="proj-crimemap">
+        <h3 id="proj-crimemap">Crime Map</h3>
+        <p>2021 &middot; UI Design, Data Visualization, Front-End Dev</p>
+        <p>A real-time crime mapping site that surfaced police incident statistics, and user additions, so users could make safer, more informed decisions when traversing their city.</p>
+        <a class="button" href="/crimemap" aria-label="View Crime Map case study">View case study</a>
+      </article>
+    </section>
 
-      </div><!-- /.bento-grid -->
-      </div><!-- /.bento-grid-wrap -->
-      <p class="bento-nav-hint" aria-hidden="true"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or click and drag to browse</p>
+    <!-- Background -->
+    <section id="background" aria-labelledby="background-heading">
+      <h2 id="background-heading">Background</h2>
+
+      <article aria-labelledby="bg-1">
+        <p>Design &amp; Research (Current)</p>
+        <h3 id="bg-1">Master of Information (UXD) @ UofT</h3>
+        <p>University of Toronto, Ontario</p>
+        <p>I focus on user-centered design and research, user interface design, and information architecture. I specialize in turning complex requirements into structured, accessible interfaces that prioritize user needs and task flow.</p>
+      </article>
+
+      <article aria-labelledby="bg-2">
+        <p>Technical (2023)</p>
+        <h3 id="bg-2">B.Sc. Computer Science &amp; Business Studies</h3>
+        <p>MacEwan University, Alberta</p>
+        <p>My background is in software architecture and organizational logic. I design with an understanding of technical constraints and system requirements, ensuring that high-fidelity concepts are actually feasible for production.</p>
+      </article>
+
+      <article aria-labelledby="bg-3">
+        <p>Accessibility (A11y)</p>
+        <h3 id="bg-3">Inclusive Design</h3>
+        <p>WCAG &middot; Reduced Motion &middot; Keyboard</p>
+        <p>I think about who can't use the default experience. Accessibility isn't a final pass for me, it's something I consider throughout my process.</p>
+      </article>
     </section>
 
   </main>
 
-  <footer-component></footer-component>
+  <footer>
+    <p>Available for UX/UI roles</p>
+    <p>Feel free to reach out!</p>
+    <p><a class="button" href="mailto:crudnew@gmail.com">Get in touch</a></p>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="/about">About Me</a></li>
+        <li><a href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+        <li><a href="mailto:crudnew@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Chris Rudnew</p>
+      <button type="button" class="button" id="back-to-top">Back to top</button>
+    </div>
+  </footer>
 
-  <!-- Shared layout (header, footer, settings, cursor) -->
-  <script src="./layout.js?v=32"></script>
-
-  <!-- Bento card deck (desktop only) -->
-  <script>(function(){
-    var wrap = document.querySelector('.bento-grid-wrap');
-    var cards = [].slice.call(document.querySelectorAll('.bento-card'));
-    if (!wrap || cards.length < 2) return;
-    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    // Reduced-motion: skip deck entirely, show plain flex row.
-    if (typeof motionOk === 'function' && !motionOk()) return;
-
-    // Carousel: focused card centered, neighbors peek on either side.
-    // Offsets are relative to the card's base (centered) position.
-    var PEEK_X = 350;   // px offset for rel=±1 (near peek)
-    var FAR_X  = 620;   // px offset for rel=±2 (far peek — still visible)
-
-    function lp(a, b, t) { return a + (b - a) * t; }
-    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-
-    function slotAt(rel) {
-      var a = Math.abs(rel);
-      var sign = rel < 0 ? -1 : 1;
-      if (a >= 2) return [sign * FAR_X, 0.78, 0.40];
-      if (a >= 1) {
-        var t = a - 1; // 0..1
-        return [sign * lp(PEEK_X, FAR_X, t), lp(0.88, 0.78, t), lp(0.65, 0.40, t)];
-      }
-      return [sign * lp(0, PEEK_X, a), lp(1, 0.88, a), lp(1, 0.65, a)];
-    }
-
-    function render(progress) {
-      cards.forEach(function(card, i) {
-        var rel = i - progress;
-        var s = slotAt(rel);
-        var zi = Math.round(100 - Math.abs(rel) * 10);
-        card.style.transform = 'translateX(' + s[0] + 'px) scale(' + s[1] + ')';
-        card.style.opacity = s[2];
-        card.style.zIndex = zi;
-      });
-    }
-
-    // Activate deck first so cards reflect deck width (420px), then measure
-    // natural content height at that width — this is the correct tallest card.
-    wrap.classList.add('bento-deck-active');
-
-    // Measure with each card's height freed first — if a previous measurement
-    // pinned a card short, that stale fixed height would cap offsetHeight and
-    // the real (now-larger) content would be clipped instead of re-measured.
-    function measureAndSetHeight() {
-      cards.forEach(function(c) { c.style.height = 'auto'; });
-      var maxH = Math.max.apply(null, cards.map(function(c) { return c.offsetHeight; }));
-      wrap.style.height = (maxH + 10) + 'px';
-      cards.forEach(function(c) { c.style.height = maxH + 'px'; });
-    }
-    measureAndSetHeight();
-    // Re-measure once webfonts finish loading — Inter's metrics differ from
-    // the fallback font, so the initial (pre-swap) height can be too short
-    // and clip the card text against the bottom padding.
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(measureAndSetHeight);
-    }
-
-    var target = 0, current = 0, raf = null;
-    function tick() {
-      var diff = target - current;
-      current += diff * 0.05;
-      render(current);
-      raf = Math.abs(diff) > 0.001 ? requestAnimationFrame(tick) : null;
-    }
-
-    // Wider dwell zones for the end cards so they focus easily; narrower
-    // band for the middle card. Zones are ratios of wrap width and must sum to 1.
-    // [c0-sticky, trans, c1-sticky, trans, c2-sticky]
-    var ZONES = [0.25, 0.10, 0.30, 0.10, 0.25];
-    var CUM = [0];
-    for (var k = 0; k < ZONES.length; k++) CUM.push(CUM[k] + ZONES[k]);
-
-    function mapX(x) {
-      for (var j = 0; j < ZONES.length; j++) {
-        if (x <= CUM[j + 1]) {
-          if (j % 2 === 0) return j / 2;                    // sticky zone
-          var f = (x - CUM[j]) / ZONES[j];                   // transition
-          return (j - 1) / 2 + f;
-        }
-      }
-      return cards.length - 1;
-    }
-
-    // Initial-landing guard: keep card 1 focused until user drifts past 60%.
-    var armed = false;
-    // Debounce mouseleave to prevent jitter when cursor grazes the wrap edge
-    // or hovers over a card that's translated outside the wrap box.
-    var leaveTimer = null;
-    wrap.addEventListener('mousemove', function(e) {
-      if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
-      var r = wrap.getBoundingClientRect();
-      // Use a fixed ±px range from the wrap centre so far-right cursor positions
-      // outside the visible card area don't keep driving target changes.
-      var HALF = 460; // half of interactive width in px
-      var cx = r.left + r.width / 2;
-      if (Math.abs(e.clientX - cx) > HALF) return; // outside deck — ignore
-      var x = clamp((e.clientX - cx + HALF) / (HALF * 2), 0, 1);
-      if (!armed) {
-        if (x < 0.6) { target = 0; if (!raf) raf = requestAnimationFrame(tick); return; }
-        armed = true;
-      }
-      target = mapX(x);
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-
-    wrap.addEventListener('mouseleave', function() {
-      leaveTimer = setTimeout(function() {
-        leaveTimer = null;
-        target = 0;
-        armed = false;
-        if (!raf) raf = requestAnimationFrame(tick);
-      }, 120);
-    });
-
-    // Initial focus: card 1
-    target = current = 0;
-    render(current);
-  })();</script>
-
-  <!-- Bento card drag-to-scroll + arrow-key snap (reduced-motion mode only —
-       cards aren't deck-animated then). Drag stops wherever the pointer is
-       released; arrow keys still snap card-to-card, just without animation. -->
-  <script>(function(){
-    var wrap = document.querySelector('.bento-grid-wrap');
-    if (!wrap) return;
-    if (typeof motionOk === 'function' && motionOk()) return;
-
-    wrap.setAttribute('tabindex', '0');
-    wrap.addEventListener('keydown', function(e) {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      var cards = [].slice.call(wrap.querySelectorAll('.bento-card'));
-      if (cards.length < 2) return;
-      e.preventDefault();
-      var step = cards[1].offsetLeft - cards[0].offsetLeft;
-      var dir = e.key === 'ArrowRight' ? 1 : -1;
-      var idx = Math.round(wrap.scrollLeft / step) + dir;
-      idx = Math.max(0, Math.min(cards.length - 1, idx));
-      wrap.scrollTo({ left: idx * step, behavior: 'auto' });
-    });
-
-    var isDown = false, startX = 0, startScroll = 0, moved = false;
-
-    wrap.addEventListener('pointerdown', function(e) {
-      if (e.pointerType === 'touch') return; // touch already scrolls natively
-      isDown = true; moved = false;
-      startX = e.clientX;
-      startScroll = wrap.scrollLeft;
-      wrap.classList.add('bento-dragging');
-      wrap.setPointerCapture(e.pointerId);
-    });
-
-    wrap.addEventListener('pointermove', function(e) {
-      if (!isDown) return;
-      var dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) moved = true;
-      wrap.scrollLeft = startScroll - dx;
-    });
-
-    function release(e) {
-      if (!isDown) return;
-      isDown = false;
-      wrap.classList.remove('bento-dragging');
-      if (e && e.pointerId != null && wrap.hasPointerCapture(e.pointerId)) {
-        wrap.releasePointerCapture(e.pointerId);
-      }
-    }
-    wrap.addEventListener('pointerup', release);
-    wrap.addEventListener('pointercancel', release);
-
-    // Suppress accidental text/card selection while dragging.
-    wrap.addEventListener('click', function(e) {
-      if (moved) { e.preventDefault(); e.stopPropagation(); }
-    }, true);
-  })();</script>
-
-  <!-- Liquid wave WebGL animation
-       GPU fragment shader port of the original CPU canvas algorithm — same
-       fbm / domain-warp / palette pipeline, runs on the GPU at full resolution.
-       Pauses when the tab is hidden or the canvas scrolls out of view. -->
+  <script src="./header.js"></script>
   <script>
-  (function () {
-    const canvas = document.querySelector('.liquid-canvas');
-    if (!canvas) return;
-    const gl = canvas.getContext('webgl2', {
-      alpha: false, antialias: false, premultipliedAlpha: false,
-      powerPreference: 'low-power',
+    document.getElementById('back-to-top').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: motionOk() ? 'smooth' : 'auto' });
     });
-    if (!gl) return; // graceful: page-tint covers absence on ancient browsers
-
-    const VS = `#version 300 es
-      in vec2 a_pos;
-      void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-    `;
-
-    /* Two background variants share the same hash→noise→fbm→palette pipeline:
-         'liquid' — original domain-warped pools drifting in place.
-         'smoke'  — sparse warm tendrils rising and dissipating upward
-                    (coffee-steam concept; ties to the brown palette origin).
-       Flip USE_SMOKE to switch between them so they can be compared 1:1. */
-    const USE_SMOKE = true;
-
-    const FS_COMMON = `#version 300 es
-      precision highp float;
-      precision highp int;
-      uniform vec2 u_resolution;
-      uniform float u_time;
-      uniform vec2 u_seed;
-      uniform sampler2D u_palette;
-      out vec4 outColor;
-
-      uint hashU(int ix, int iy) {
-        uint x = uint(ix);
-        uint y = uint(iy);
-        uint h = x * 374761393u + y * 668265263u;
-        h = (h ^ (h >> 13u)) * 1274126177u;
-        return h ^ (h >> 16u);
-      }
-      float hash(int ix, int iy) {
-        return float(hashU(ix, iy)) / 4294967295.0;
-      }
-      float noise(vec2 p) {
-        vec2 ip = floor(p);
-        vec2 fp = p - ip;
-        vec2 u = fp * fp * (3.0 - 2.0 * fp);
-        int ix = int(ip.x), iy = int(ip.y);
-        float a = hash(ix,     iy);
-        float b = hash(ix + 1, iy);
-        float c = hash(ix,     iy + 1);
-        float d = hash(ix + 1, iy + 1);
-        return a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y;
-      }
-      float fbm(vec2 p) {
-        return noise(p)       * 0.5000
-             + noise(p * 2.1) * 0.2500
-             + noise(p * 4.3) * 0.1250
-             + noise(p * 8.7) * 0.0625;
-      }
-      float liquid(vec2 p, float t) {
-        float a1 = t * 0.4;
-        float a2 = t * 0.3 + 1.9;
-        float q1x = fbm(p + vec2(cos(a1), sin(a1)) * 0.9);
-        float q1y = fbm(p + vec2(cos(a2), sin(a2)) * 0.9 + vec2(5.2, 1.3));
-        vec2 w = p + 2.8 * vec2(q1x, q1y);
-        float q2x = fbm(w + vec2( sin(t * 0.25), -cos(t * 0.20)) * 0.6);
-        float q2y = fbm(w + vec2(-cos(t * 0.22),  sin(t * 0.28)) * 0.6 + vec2(3.7, 7.1));
-        return fbm(p + 2.4 * vec2(q2x, q2y));
-      }
-
-      /* Softened ridged fbm — folds each octave with 1-|2n-1| (avoids smooth
-         rounded "liquid pool" shapes) but WITHOUT squaring the result, and
-         blended 60/40 with plain fbm. Squaring (an earlier pass) collapsed the
-         ridges into thin high-contrast filaments that read as veins/branches —
-         real smoke has no hard edges anywhere, so this keeps the shape softer
-         and fatter, closer to a blurred wisp than a drawn line. */
-      float fbmRidge(vec2 p) {
-        vec2 p0 = p;
-        float s = 0.0, a = 0.5, w = 0.0;
-        for (int i = 0; i < 4; i++) {
-          float n = 1.0 - abs(2.0 * noise(p) - 1.0);
-          s += a * n; w += a;
-          p *= 2.0; a *= 0.5;
-        }
-        return mix(s / w, fbm(p0), 0.4);
-      }
-
-      /* Rising smoke: sample coords drift downward over time (features appear to
-         rise), a domain-warp adds curl, and the field is read as ridged
-         filaments stretched vertically. Returns raw 0..1 density. */
-      float smoke(vec2 p, float t) {
-        float sway = sin(t * 0.13 + p.y * 0.5) * 0.12;
-        vec2 q = p + vec2(sway, -t * 0.50);
-        float w1 = fbm(q * 0.90 + vec2(0.0,      -t * 0.42));
-        float w2 = fbm(q * 0.90 + vec2(3.3, 1.7) - vec2(0.0,  t * 0.42));
-        vec2 warped = q + 1.30 * vec2(w1 - 0.5, w2 - 0.5);
-        /* Lower frequency than before — bigger, fatter wisps instead of fine
-           stringy detail. */
-        return fbmRidge(warped * vec2(0.95, 0.65));
-      }
-    `;
-
-    const FS_MAIN_LIQUID = `
-      void main() {
-        vec2 uv = gl_FragCoord.xy / u_resolution;
-        /* On portrait/mobile viewports, boost only the y frequency so swirl
-           features stay wide (horizontal) rather than stretching vertically.
-           x scale is untouched — desktop rendering is identical. */
-        float aspect = u_resolution.x / u_resolution.y;
-        float yBoost = max(1.0, 1.6 / aspect);
-        vec2 p = uv * vec2(1.30, 1.00 * yBoost) + u_seed;
-        float v = liquid(p, u_time);
-        v = clamp(v, 0.0, 1.0);
-        /* Soft compression toward the middle of the palette — keeps some
-           range for visible swirl character while pulling the deepest darks
-           and brightest creams in slightly. Lower bound lifted to reduce
-           overall darkness. */
-        v = 0.18 + v * 0.72;
-        outColor = vec4(texture(u_palette, vec2(v, 0.5)).rgb, 1.0);
-      }
-    `;
-
-    const FS_MAIN_SMOKE = `
-      void main() {
-        vec2 uv = gl_FragCoord.xy / u_resolution;
-        float aspect = u_resolution.x / u_resolution.y;
-        float yBoost = max(1.0, 1.6 / aspect);
-        vec2 p = uv * vec2(1.45, 1.05 * yBoost) + u_seed;
-        float d = smoke(p, u_time);
-        /* Wide soft falloff — no hard edge anywhere, so wisps blur into the
-           background gradually instead of reading as drawn lines. */
-        d = smoothstep(0.30, 0.95, d);
-        /* Soften only at the very top so the steam melts out under the header
-           rather than cutting off. (uv.y: 0 bottom → 1 top.) The CSS gradient
-           mask handles the bottom fade. */
-        d *= smoothstep(1.04, 0.78, uv.y);
-        /* Single-color alpha blend — cream base to ONE coffee-brown smoke tone.
-           No palette texture here: that LUT has non-monotonic hue stops (tuned
-           for the old liquid effect) and sampling smoke density through it is
-           what produced the multi-tone "tie-dye" patchwork. A straight
-           two-color mix guarantees one consistent tone throughout.
-           bg matches --bg (#F6F2EC) exactly — no seam against the page.
-           smokeCol keeps the blue channel from collapsing toward zero (that's
-           what turns brown into mustard/yellow) — R > G > B with B still a
-           healthy fraction of R, like a roasted coffee bean, not a dry tan.
-           Pushed more saturated than the first pass: at the wide, soft falloff
-           most of the visible smoke sits at mid-density, and a lightly-tinted
-           color only reads as "brown" at full density — everywhere else it
-           washes to a low-chroma greige, which is what was reading as cold. A
-           richer base color holds its warmth through the blend, not just at
-           the rare densest spot. */
-        vec3 bg       = vec3(0.965, 0.949, 0.925);
-        vec3 smokeCol = vec3(0.58, 0.40, 0.27);
-        /* Cap max density short of 1.0 so the densest wisp stays translucent
-           coffee-haze rather than a flat opaque patch (part of the "stark" feel). */
-        vec3 col = mix(bg, smokeCol, d * 0.88);
-        outColor = vec4(col, 1.0);
-      }
-    `;
-
-    const FS = FS_COMMON + (USE_SMOKE ? FS_MAIN_SMOKE : FS_MAIN_LIQUID);
-
-    function compile(type, src) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.error(gl.getShaderInfoLog(s)); return null;
-      }
-      return s;
-    }
-    const vs = compile(gl.VERTEX_SHADER, VS);
-    const fs = compile(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return;
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.error(gl.getProgramInfoLog(prog)); return;
-    }
-    gl.useProgram(prog);
-
-    /* Full-screen triangle pair */
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-      -1, -1,  1, -1, -1,  1,
-      -1,  1,  1, -1,  1,  1,
-    ]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    /* 13-stop palette uploaded as a 13×1 RGBA texture; LINEAR filtering
-       gives smooth interpolation between stops automatically. */
-    const PAL = new Uint8Array([
-       62, 40, 22,255,  80, 54, 30,255, 100, 70, 42,255, 124, 90, 58,255,
-      146,110, 76,255, 166,130, 96,255, 186,152,118,255, 208,178,148,255,
-      226,204,178,255, 238,218,196,255, 244,230,212,255, 228,206,178,255,
-      172,136,100,255,
-    ]);
-    const tex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 13, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, PAL);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    const uRes  = gl.getUniformLocation(prog, 'u_resolution');
-    const uTime = gl.getUniformLocation(prog, 'u_time');
-    const uSeed = gl.getUniformLocation(prog, 'u_seed');
-    gl.uniform1i(gl.getUniformLocation(prog, 'u_palette'), 0);
-    /* Fixed offset into the noise field — chosen so every page load starts
-       from the same well-balanced configuration (no dominant pool, even
-       light/dark spread). The animation drifts naturally from here. */
-    gl.uniform2f(uSeed, 58.0, 41.0);
-
-    /* DPR capped at 1.5: full-canvas-coverage on dense screens without
-       paying for 4× the fragment work that 2× DPR would require. */
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.round(canvas.offsetWidth  * dpr));
-      const h = Math.max(1, Math.round(canvas.offsetHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h;
-      }
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, w, h);
-    }
-    function render(t) {
-      gl.uniform1f(uTime, t);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-    }
-
-    resize();
-
-    /* Reduced motion: render a single static frame at t=0 (the animation's
-       starting state) and stop. Re-render on resize to keep it sharp. */
-    if (typeof motionOk === 'function' && !motionOk()) {
-      render(0.0);
-      new ResizeObserver(() => { resize(); render(0.0); }).observe(canvas);
-      return;
-    }
-
-    /* Pause states — only run when the tab is foregrounded AND the canvas
-       intersects the viewport. Eliminates background-tab CPU/GPU drain
-       and stops painting when scrolled past the hero. */
-    let _rafId = 0;
-    let _running = false;
-    let _visible = !document.hidden;
-    let _inView = true;
-    let _resizeNeeded = false;
-
-    function tick(now) {
-      if (!_running) { _rafId = 0; return; }
-      /* Fold resize into the same frame as render — setting canvas.width
-         clears the buffer, so a separate resize-then-wait-for-tick path
-         leaves an empty frame that flashes during fast window resizes. */
-      if (_resizeNeeded) { _resizeNeeded = false; resize(); }
-      render(now * 0.00028);
-      _rafId = requestAnimationFrame(tick);
-    }
-    function start() {
-      if (_running) return;
-      _running = true;
-      _rafId = requestAnimationFrame(tick);
-    }
-    function stop() {
-      _running = false;
-      if (_rafId) cancelAnimationFrame(_rafId);
-      _rafId = 0;
-    }
-    function update() {
-      if (_visible && _inView) start(); else stop();
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      _visible = !document.hidden;
-      update();
-    });
-
-    new IntersectionObserver(entries => {
-      _inView = entries[0].isIntersecting;
-      update();
-    }, { rootMargin: '50px' }).observe(canvas);
-
-    new ResizeObserver(() => {
-      if (_running) {
-        /* Defer to the next tick so resize + render happen in one frame */
-        _resizeNeeded = true;
-      } else {
-        /* Paused — refresh inline so a paused-but-resized canvas isn't stretched */
-        resize();
-        render(performance.now() * 0.00028);
-      }
-    }).observe(canvas);
-
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); });
-
-    update();
-  })();
-  </script>
-
-  <!-- MORE / LESS toggle -->
-  <script>
-  (function () {
-    var btn  = document.querySelector('.more-toggle-btn');
-    var wrap = document.getElementById('more-projects');
-    var lbl  = btn && btn.querySelector('.more-toggle-label');
-    if (!btn || !wrap) return;
-
-    var closing = false;
-
-    btn.addEventListener('click', function () {
-      if (closing) return; // prevent double-click during close animation
-      var isOpen = wrap.classList.contains('is-open');
-
-      if (isOpen) {
-        // Phase 1: fade + drop cards out
-        closing = true;
-        wrap.classList.add('is-closing');
-        wrap.classList.remove('is-entering');
-        setTimeout(function () {
-          // Phase 2: collapse container, reset
-          wrap.classList.remove('is-open', 'is-closing');
-          btn.setAttribute('aria-expanded', 'false');
-          wrap.setAttribute('aria-hidden', 'true');
-          lbl.textContent = 'MORE PROJECTS';
-          btn.setAttribute('aria-label', 'Show more projects');
-          closing = false;
-        }, 260);
-      } else {
-        // Phase 1: expand container
-        wrap.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        wrap.setAttribute('aria-hidden', 'false');
-        lbl.textContent = 'LESS PROJECTS';
-        btn.setAttribute('aria-label', 'Show fewer projects');
-        // Phase 2: once container has started expanding, rise cards in
-        setTimeout(function () {
-          wrap.classList.add('is-entering');
-        }, typeof motionOk === 'function' && !motionOk() ? 0 : 160);
-      }
-    });
-  })();
-  </script>
-
-  <!-- GSAP + ScrollTrigger (locally bundled — no CDN round-trips) -->
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="./anim-io.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    /* Drop the FOUC pre-hide class before any tween reads computed styles —
-       gsap.from() would otherwise record the hidden state as its destination. */
-    document.documentElement.classList.remove('pre-anim');
-    const mm = gsap.matchMedia();
-
-    // Cursor pills (link/button labels) are bound site-wide in layout.js; project
-    // cards get "← View" automatically via their stretched <a>. Nothing to do here.
-
-    /* ==================== HERO ENTRANCE ==================== */
-    function _runHeroEntrance() {
-      if (!motionOk()) return;
-      gsap.set('.hero-bg-zone', { opacity: 0 });
-      gsap.set('.hero',         { opacity: 0, y: 60 });
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to('.hero-bg-zone',       { opacity: 1, duration: 1.2, delay: 0.1 })
-        .to('.hero',               { y: 0, opacity: 1, duration: 1 }, '<+0.1')
-        .from('.hero h1',          { y: 36, opacity: 0, duration: 0.8 },  '-=0.30')
-        .to('.underline-draw',     { width: '100%', duration: 0.9, ease: 'power2.inOut' }, '-=0.25')
-        .from('.hero-tagline',     { y: 18, opacity: 0, duration: 0.55 }, '-=0.55')
-        .from('.hero-subtitle',    { y: 24, opacity: 0, duration: 0.65 }, '-=0.40');
-    }
-    window._runHeroEntrance = _runHeroEntrance;
-    _runHeroEntrance();
-
-    /* ==================== DESKTOP SCROLL ANIMATIONS ==================== */
-    /* Handled by anim-io.js (CSS @keyframes + IntersectionObserver).
-       Zero per-frame JS — GPU-composited transform/opacity only. */
-
-
-    /* ==================== HERO SHEEN + 3D TILT (cursor-reactive) ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      const backdrop = document.querySelector('.hero-text-backdrop');
-      const sheen    = document.querySelector('.hero-sheen-follow');
-      if (!backdrop || !sheen) return;
-
-      const TILT_MAX = 2; // degrees
-      gsap.set(backdrop, { transformPerspective: 1200, transformOrigin: '50% 50%' });
-      const rxTo = gsap.quickTo(backdrop, 'rotationX', { duration: 0.7, ease: 'power3.out' });
-      const ryTo = gsap.quickTo(backdrop, 'rotationY', { duration: 0.7, ease: 'power3.out' });
-
-      const setSheenPos = (nx, ny) => {
-        sheen.style.setProperty('--sx', (nx * 100) + '%');
-        sheen.style.setProperty('--sy', (ny * 100) + '%');
-      };
-      function applyTilt(nx, ny) {
-        ryTo((nx - 0.5) * 2 * TILT_MAX);
-        rxTo((ny - 0.5) * -2 * TILT_MAX);
-      }
-      function onMove(e) {
-        const r = backdrop.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width;
-        const ny = (e.clientY - r.top)  / r.height;
-        setSheenPos(nx, ny);
-        applyTilt(nx, ny);
-      }
-      function onEnter(e) {
-        const r = backdrop.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width;
-        const ny = (e.clientY - r.top)  / r.height;
-        setSheenPos(nx, ny);
-        applyTilt(nx, ny);
-        gsap.to(sheen, { opacity: 1, duration: 0.5, ease: 'power2.out' });
-      }
-      function onLeave() {
-        gsap.to(sheen, { opacity: 0, duration: 0.7, ease: 'power3.out' });
-        rxTo(0); ryTo(0);
-      }
-      backdrop.addEventListener('mousemove', onMove);
-      backdrop.addEventListener('mouseenter', onEnter);
-      backdrop.addEventListener('mouseleave', onLeave);
-    });
-
-    /* ==================== PHONE LOOP (shared) ==================== */
-    (function() {
-      [
-        /* speed: duration multiplier on the desktop (widest) JS-computed loop
-           duration only — tablet/mobile durations are fixed in CSS media
-           queries and unaffected by this. <1 = faster, >1 = slower. */
-        { selector: '.card--feature.card--weact .card-image', src: './assets/homepage/weact-phones.webp', speed: 0.90 },
-        { selector: '.card--feature.card--linger .card-image', src: './assets/homepage/linger-phones.webp', speed: 1.15 },
-        { selector: '.card--feature.card--crimemap .card-image', src: './assets/homepage/crimemap-phones.webp', speed: 1.0 },
-        { selector: '.card--feature.card--portfolio .card-image', src: './assets/homepage/portfolio-phones.webp', speed: 1.0 }
-      ].forEach(function(item) {
-        const ci = document.querySelector(item.selector);
-        if (!ci) return;
-        const img = new Image();
-        img.onload = function() {
-          const tileH = Math.round(img.naturalHeight * (ci.clientWidth * 0.76 / img.naturalWidth)); // 0.76 = 38% bg-size × 2 (::after is double-width)
-          ci.style.setProperty('--tile-h', tileH + 'px');
-          ci.style.setProperty('--loop-dur', (tileH / 80 * item.speed).toFixed(2) + 's');
-        };
-        img.src = item.src;
-      });
-    })();
-
-
-    /* ==================== HERO PARALLAX ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      // Animate the whole wrapper so canvas bg, section, and sheen all move together
-      gsap.to('.hero-wrapper', {
-        yPercent: -4, ease: 'none',
-        scrollTrigger: { trigger: '.hero-wrapper', start: 'top top', end: 'bottom top', scrub: 1.5 }
-      });
-    }); // end mm.add desktop
   </script>
 
 </body>
