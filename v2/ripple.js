@@ -1,7 +1,7 @@
 /* ============================================================
    v2/ripple.js — click or tap anywhere in the homepage hero and a water
    ripple spreads out from that spot, then settles. Holding the mouse down
-   keeps the ripples coming, and their source follows the pointer.
+   keeps the ripples coming from that spot.
 
    At rest nothing runs and the hero is plain CSS. During a ripple a WebGL
    canvas stands in for the hero's background: the same gradient, glows and
@@ -244,12 +244,6 @@
     var dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
     last = now;
 
-    if (held) {                 // the source glides after the pointer
-      var box = hero.getBoundingClientRect(), ease = Math.min(1, dt * 12);
-      held.x += ((pointer.x - box.left) / box.width - held.x) * ease;
-      held.y += ((pointer.y - box.top) / box.height - held.y) * ease;
-    }
-
     drops.forEach(function (drop) {
       var free = drop !== held;
       drop.radius += SPREAD * dt;
@@ -332,8 +326,7 @@
     drip();
   });
   window.addEventListener('pointermove', function (e) {
-    if (!held) return;
-    if (e.buttons === 0) release(); else track(e);   // button let go out of view
+    if (held && e.buttons === 0) release();   // button let go out of view
   });
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
