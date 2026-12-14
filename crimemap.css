@@ -710,26 +710,6 @@ main {
 }
 
 /* ============================================================
-   PAGE TRANSITIONS — cross-document View Transitions API
-============================================================ */
-@view-transition {
-  navigation: auto;
-}
-
-@keyframes vt-blur-out {
-  to { opacity: 0; filter: blur(14px) saturate(1.5); transform: scale(1.03); }
-}
-@keyframes vt-blur-in {
-  from { opacity: 0; filter: blur(14px) saturate(1.5); transform: scale(0.98); }
-}
-::view-transition-old(root) {
-  animation: 350ms cubic-bezier(0.4, 0, 1, 1) vt-blur-out both;
-}
-::view-transition-new(root) {
-  animation: 450ms cubic-bezier(0, 0, 0.2, 1) vt-blur-in both;
-}
-
-/* ============================================================
    CRIMEMAP — HERO TITLE (engraved override is in inline style)
 ============================================================ */
 .case-tagline { color: rgba(244, 160, 160, 0.88); font-style: italic; }

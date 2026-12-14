@@ -1,0 +1,331 @@
+/* ============================================================
+   v2/linger.css — Linger case study.
+   Builds on home.css (hero, .wrap). The .temp containers are placeholders
+   until each section is designed.
+   Load order: tokens.css, base.css, header.css, footer.css, home.css, linger.css
+============================================================ */
+
+/* ---- Theme ----
+   This page wears the app's own colors (teal water, cream shallows, glossy
+   glass) in place of the site's browns. Scoped to <html class="linger">.
+   High contrast is left to tokens.css. */
+:root.linger:not([data-contrast="high"]) {
+  --bg:         #F9FDED;   /* the app's cream */
+  --text:       #073A45;
+  --text-muted: #2B535D;
+  --accent:     #064A60;
+  --focus:      #073A45;
+  --signal:     #048CB4;
+
+  --shadow-sm: 0 2px 8px  rgba(4, 90, 115, 0.10);
+  --shadow-md: 0 12px 30px rgba(4, 90, 115, 0.14);
+  --shadow-lg: 0 28px 64px rgba(4, 90, 115, 0.20);
+
+  --sky-1: #03445C;
+  --sky-2: #046684;
+  --sky-3: #048CB4;        /* the app's blue */
+  --shallow-1: #5CB8CC;
+  --shallow-2: #BFE8E4;
+  --glow:  #E2F7F1;
+  --grain-opacity: 0.06;   /* brown-page strength greys the cream */
+
+  --glass-fill:   linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.64) 46%, rgba(255, 255, 255, 0.50) 100%);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-hi:     #FFFFFF;
+
+  --cta-1: #03303F;
+  --cta-2: #045069;
+  --cta-3: #046684;
+}
+:root.linger[data-theme="dark"]:not([data-contrast="high"]) {
+  --bg:         #041E27;
+  --text:       #E8F8F1;
+  --text-muted: #BFDEDC;
+  --focus:      #E8F8F1;
+  --signal:     #6FD3E8;
+
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 34px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
+
+  --sky-1: #02202C;
+  --sky-2: #033547;
+  --sky-3: #045A75;
+  --shallow-1: #045067;
+  --shallow-2: rgba(5, 62, 79, 0.55);
+  --glow:  #06303D;
+
+  --glass-fill:   linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-hi:     rgba(255, 255, 255, 0.35);
+}
+
+/* Glass gets a little aqua light pooled along its lower edge */
+.linger:not([data-contrast="high"]) .temp.glass {
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -20px 34px rgba(70, 190, 215, 0.12), var(--shadow-md);
+}
+.linger .lightbox::backdrop { background: rgba(2, 30, 40, 0.86); }
+
+/* ---- Hero water ----
+   Back to front: rays (linger-rays.js), a calm patch behind the text,
+   grain, orbs. */
+.hero--compact { --fade: clamp(150px, 18vw, 230px); }
+.hero-sub { max-width: 52ch; margin: 12px auto 0; }
+
+/* Surfacing: deep water to the app's blue, then through light aqua into the
+   cream, like the app's home screen. (A plain fade to clear turns grey.) */
+.linger:not([data-contrast="high"]) .hero {
+  background: linear-gradient(180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) calc(100% - var(--fade) * 1.5),
+    var(--sky-3) calc(100% - var(--fade)),
+    var(--shallow-1) calc(100% - var(--fade) * 0.62),
+    var(--shallow-2) calc(100% - var(--fade) * 0.3),
+    transparent 100%);
+}
+
+.hero-rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.linger .hero::before {
+  z-index: -3;
+  background: radial-gradient(ellipse 36% 42% at 50% 36%, rgba(3, 52, 72, 0.78) 0%, rgba(3, 52, 72, 0.64) 50%, rgba(3, 52, 72, 0) 100%);
+  -webkit-mask: none;
+  mask: none;
+}
+.linger .hero::after { z-index: -2; }   /* grain stays under the orbs */
+@media (max-width: 700px) {
+  .linger .hero { padding-top: calc(var(--header-height) + 88px); }   /* room for the sun above the text */
+  .linger .hero::before { background: radial-gradient(ellipse 80% 38% at 50% 41%, rgba(3, 52, 72, 0.66) 0%, rgba(3, 52, 72, 0.56) 60%, rgba(3, 52, 72, 0) 100%); }
+}
+[data-contrast="high"] .hero-rays { display: none; }
+[data-contrast="high"].linger .hero { background: #03303F; }
+
+/* Glossy button on the water */
+.linger .hero .button-on-accent:not(:hover) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFFBFA 48%, #CBEDF2 52%, #E9F9F4 100%);
+}
+
+
+/* ---- Orbs ----
+   Glass spheres in the colors of the app's own scent orbs. Decoration only:
+   they sit behind the content and bob slowly. */
+.case-body { position: relative; }
+.orbs { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.orb {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse 17% 11% at 31% 21%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)),
+    radial-gradient(circle at 63% 35%, var(--spot) 0%, transparent 30%),
+    radial-gradient(circle at 36% 30%, var(--lit) 0%, transparent 60%),
+    radial-gradient(circle at 50% 50%, var(--core) 45%, var(--rim) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset -8px -12px 26px rgba(255, 255, 255, 0.38),
+    0 0 34px color-mix(in srgb, var(--core) 42%, transparent);
+}
+.orb-teal { --core: #2FB2D8; --rim: #1B8494; --lit: #8AB4F4; --spot: #D5E77A; }
+.orb-pink { --core: #EE98B4; --rim: #DFA3C6; --lit: #F9A393; --spot: #F6B48C; }
+/* The "Rain on Asphalt" orb from the app: soft and matte, a lime bloom up top
+   melting through periwinkle into lavender */
+.orb-rain {
+  opacity: 0.95;
+  background:
+    radial-gradient(circle at 40% 27%, #C6E5B7 0%, rgba(198, 229, 183, 0.65) 13%, rgba(198, 229, 183, 0) 36%),
+    linear-gradient(172deg, #ACCBF9 10%, #B3D0F7 46%, #D2DAF6 66%, #E1E0F3 82%, #E8E3F3 100%);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.35),
+    0 0 34px rgba(179, 208, 247, 0.55);
+}
+[data-theme="dark"] .orb { opacity: 0.7; }
+[data-contrast="high"] .orbs { display: none; }
+
+/* Hero: kept to the sides, clear of the text */
+.h1a { --size: clamp(44px, 9vw, 130px);  left: 6%;   top: 24%; }
+.h2a { --size: clamp(36px, 6.5vw, 92px); right: 9%;  top: 20%; }
+.h3a { --size: clamp(52px, 11vw, 160px); right: -3%; top: 54%; }
+.h4a { --size: clamp(26px, 3.6vw, 52px); left: 19%;  top: 66%; }
+.h5a { --size: clamp(16px, 2vw, 28px);   right: 22%; top: 45%; }
+.h6a { --size: clamp(22px, 3vw, 44px);   left: 12%;  top: 47%; }
+.h7a { --size: clamp(30px, 4.6vw, 66px); right: 18%; top: 64%; }
+
+/* Narrow screens have no side room, so the hero's orbs move under the text */
+@media (max-width: 900px) {
+  .h1a { left: 7%;  top: 76%; }
+  .h2a { right: 12%; top: 73%; }
+  .h3a { right: -7%; top: 84%; }
+  .h4a { left: 36%; top: 85%; }
+  .h5a, .h6a, .h7a { display: none; }
+}
+
+/* Page: down both margins, partly tucked behind the content */
+.p1  { --size: clamp(70px, 11vw, 160px); left: -2%;  top: 2%; }
+.p2  { --size: clamp(40px, 6vw, 88px);   right: 6%;  top: 9%; }
+.p3  { --size: clamp(80px, 13vw, 190px); right: -5%; top: 20%; }
+.p4  { --size: clamp(30px, 4.5vw, 66px); left: 8%;   top: 29%; }
+.p5  { --size: clamp(60px, 9vw, 132px);  left: -4%;  top: 41%; }
+.p6  { --size: clamp(34px, 5vw, 74px);   right: 7%;  top: 50%; }
+.p7  { --size: clamp(72px, 12vw, 170px); right: -4%; top: 62%; }
+.p8  { --size: clamp(32px, 4.8vw, 70px); left: 7%;   top: 70%; }
+.p9  { --size: clamp(66px, 10vw, 146px); left: -3%;  top: 82%; }
+.p10 { --size: clamp(40px, 6.5vw, 96px); right: 5%;  top: 90%; }
+.p11 { --size: clamp(24px, 3.4vw, 48px); right: 12%; top: 3%; }
+.p12 { --size: clamp(34px, 5.2vw, 78px); left: 5%;   top: 13%; }
+.p13 { --size: clamp(64px, 11vw, 158px); left: -4%;  top: 23%; }
+.p14 { --size: clamp(36px, 5.6vw, 84px); right: 4%;  top: 34%; }
+.p15 { --size: clamp(22px, 3vw, 44px);   left: 11%;  top: 37%; }
+.p16 { --size: clamp(48px, 8vw, 118px);  left: 3%;   top: 56%; }
+.p17 { --size: clamp(22px, 3.2vw, 46px); right: 11%; top: 58%; }
+.p18 { --size: clamp(56px, 9.5vw, 140px); right: -2%; top: 75%; }
+.p19 { --size: clamp(26px, 4vw, 58px);   right: 10%; top: 85%; }
+.p20 { --size: clamp(50px, 8.5vw, 124px); left: 2%;  top: 93%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .orb { animation: orb-float var(--dur, 11s) ease-in-out var(--delay, 0s) infinite; }
+}
+.orb:nth-child(3n+1) { --dur: 12s; }
+.orb:nth-child(3n+2) { --dur: 9s;  --delay: -4s; }
+.orb:nth-child(3n)   { --dur: 14s; --delay: -7s; }
+@keyframes orb-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 6px -18px; }
+}
+
+/* ---- Temporary containers ---- */
+.case-stack { display: grid; gap: 24px; padding-block: 24px clamp(48px, 7vw, 96px); max-width: 900px; }
+.case-stack > * { min-width: 0; }
+.temp { margin: 0; padding: clamp(20px, 3.5vw, 40px); border-radius: var(--radius-lg); }
+.temp h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 38px); }
+.temp h3 { margin: 28px 0 4px; font-size: 22px; }
+.temp > :last-child, .temp > div > :last-child { margin-bottom: 0; }
+.section-label {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.temp-row { display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.temp-row dt { font-size: 13px; color: var(--text-muted); }
+.temp-row dd { margin: 0; font-weight: 500; }
+
+.plain-list { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; list-style: none; }
+.temp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.temp-grid li { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-btn); }
+.temp-grid strong { display: block; }
+
+.temp-split { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.temp-split > div { flex: 1 1 280px; }
+.temp-split > .zoom { margin-inline: auto; }
+
+.zoom { width: min(240px, 100%); padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom img { display: block; width: 100%; height: auto; }
+
+.temp video { display: block; width: 100%; border-radius: var(--radius-btn); }
+
+.proto-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.proto-tab { padding: 8px 16px; font-size: 15px; }
+.proto-tab[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.proto-frame {
+  display: grid;
+  place-items: center;
+  height: min(80vh, 760px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+}
+.proto-frame iframe { width: 100%; height: 100%; border: 0; }
+.proto-frame [hidden], .proto-frame > .button[hidden] { display: none; }
+
+/* ---- Showcase ----
+   The app's brand art is the stage: one window, wider than the text column,
+   with a phone on each side of the wordmark. The phones stay inside the art's
+   empty margins (the tagline spans its middle 52%). */
+.showcase {
+  position: relative;
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.showcase .brand { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Glass edge, drawn over the art */
+.showcase::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 -24px 40px rgba(70, 190, 215, 0.14);
+  pointer-events: none;
+}
+.showcase .zoom { position: absolute; left: 3%; top: 50%; width: 19%; translate: 0 -54%; }
+.showcase .zoom + .zoom { left: auto; right: 3%; translate: 0 -46%; }
+/* The screens are flat captures, so the phone around them is drawn here */
+.showcase .zoom img {
+  border: clamp(3px, 0.5vw, 6px) solid #0B1418;
+  border-radius: 15% / 7%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 24px 40px rgba(10, 60, 95, 0.30);
+}
+.showcase .zoom::after {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 35%;
+  width: 30%;
+  aspect-ratio: 3.4;
+  border-radius: 999px;
+  background: #0B1418;
+}
+/* The art stays light in every theme, so the focus ring is fixed */
+.showcase .zoom:focus-visible { outline: 3px solid #073A45; outline-offset: 4px; box-shadow: 0 0 0 9px #FFFFFF; border-radius: var(--radius-btn); }
+
+/* Narrow screens: the art on top, both phones rising into it */
+@media (max-width: 700px) {
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    justify-content: center;
+    gap: 0 14px;
+    padding: 0 16px 24px;
+    aspect-ratio: auto;
+    background: linear-gradient(180deg, #D5DEF7, #E6F5EF);
+  }
+  .showcase .brand {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(100% + 32px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .showcase .zoom, .showcase .zoom + .zoom { position: relative; left: auto; right: auto; top: auto; width: 100%; margin-top: -24px; translate: none; }
+}
+
+/* ---- Enlarged image ---- */
+.lightbox { padding: 16px; border: 0; border-radius: var(--radius-lg); background: var(--bg); color: var(--text); text-align: right; }
+.lightbox::backdrop { background: rgba(20, 9, 4, 0.82); }
+.lightbox img { display: block; max-width: 86vw; max-height: 78vh; width: auto; height: auto; margin-top: 12px; }

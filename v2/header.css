@@ -1,793 +1,208 @@
-/* header.css — standalone copy of the site header styles (alt-version).
-   Extracted verbatim from style.css so the new homepage does not depend on it.
-   Covers: tokens, skip link, focus rings, floating nav bar, hamburger sheet,
-   display-settings menu, and their dark / high-contrast / reduced-motion / phone variants. */
-/* Colors and fonts come from tokens.css — load that first. Wordmark is weight 400 (Old Standard TT is regular-only by design). */
-
-
-/* ---- Scoped reset: header + menu sheet only (zero specificity) ---- */
-:where(body > header, .nav-sheet) *,
-:where(body > header, .nav-sheet) *::before,
-:where(body > header, .nav-sheet) *::after { margin: 0; padding: 0; box-sizing: border-box; }
-body > header, .nav-sheet { font-family: var(--font-body); line-height: 1.6; color: var(--text-primary); }
-
-/* ---- Focus + skip link ---- */
-:focus { outline: none; }
-:focus-visible {
-  outline: 2px dashed var(--focus-color);
-  outline-offset: 4px;
-  border-radius: 3px;
-}
-a:focus-visible,
-button:focus-visible {
-  outline: 2px dashed var(--focus-color);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
 /* ============================================================
-   SKIP LINK
+   v2/header.css — sticky top bar for the v2 design system.
+   Markup lives in each page (see index.html <header class="site-header">);
+   behaviour lives in header.js. Colors come only from tokens.css.
+   Load order: tokens.css, base.css, header.css, footer.css
 ============================================================ */
+
+/* Anchored sections and focused elements stop below the sticky bar */
+html { scroll-padding-top: var(--header-height); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Skip link: hidden above the page until keyboard focus (first Tab press),
+   then drops down as a tab from the top edge. */
 .skip-link {
   position: absolute; top: -100%; left: 16px;
-  padding: 8px 16px;
-  background: var(--text-primary); color: var(--bg);
-  font-size: 14px; font-weight: 600;
-  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-  z-index: 9999; text-decoration: none;
-  transition: top 0.2s ease;
+  padding: 10px 18px;
+  border-radius: 0 0 var(--radius-btn) var(--radius-btn);
+  background: var(--text); color: var(--bg);
+  box-shadow: var(--shadow-md);
+  font-weight: 500;
+  z-index: 200; text-decoration: none;
 }
 .skip-link:focus { top: 0; }
+/* <main> only takes focus as the skip target, so it needs no outline */
+#main-content:focus { outline: none; }
 
-@keyframes fadeIn    { from { opacity:0 } to { opacity:1 } }
-
-/* ============================================================
-   HEADER — Glassmorphism
-============================================================ */
-/* Floating header:
-   Nav pill anchors to the left, extras pill + cog anchor to the right.
-   justify-content: space-between keeps them at opposite edges; the nav
-   pill shrinks fluidly via clamp() on its internal spacing so the two
-   pills never collide on mid-size laptop widths.
-   Container is transparent and pointer-events:none so gaps don't
-   block clicks; each floating chip re-enables pointer events. */
-body > header {
-  position: fixed; top: 20px; left: 0; right: 0;
+/* ---- Bar ----
+   Sticky to the top of the page. 85% page-color tint + blur keeps text
+   readable (AA) when content scrolls underneath. Falls back to a solid
+   background wherever blur is unavailable, unwanted, or contrast is high. */
+/* A flat, full-width frosted bar (a .glass surface; class set in the markup).
+   This just squares it off: no radius, no shadow, a hairline under it. */
+.site-header {
+  position: sticky;
+  top: 0;
   z-index: 100;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 32px;
-  background: transparent;
-  border: none;
+  border-radius: 0;
+  border-width: 0 0 1px;
   box-shadow: none;
-  backdrop-filter: none;
-  pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
-}
-body > header > * { pointer-events: auto; }
-.header-spacer { display: none; }
-
-/* ---- Shared glass treatment — nav pills, hamburger, settings cog ----
-   Higher opacity + tighter bevel keeps text WCAG-readable over any
-   underlying image (including dark card hero backgrounds).
-
-   Page tint system: each page declares data-page-tint on <body>, setting
-   --tint-color to a muted version of that page's background. A ::before
-   pseudo-element carries the tint and fades in after the typewriter
-   completes, gently shifting the glass toward the page's signature color. */
-/* The unified bar carries the glass; inner controls are transparent.
-   Brighter white frost (mirrors the project-card caption strips) so the bar
-   reads as glass over the same-hue sand background instead of vanishing. */
-nav.nav-pill {
-  background-color: rgba(255, 255, 255, 0.60);
-  backdrop-filter: blur(28px) saturate(1.4) brightness(1.08);
-  -webkit-backdrop-filter: blur(28px) saturate(1.4) brightness(1.08);
-  border: 1px solid rgba(255,255,255,0.65);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.80);
-  position: relative;
 }
 
-/* Tint layer — sits above the glass, fades in via body.tint-filled */
-nav.nav-pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--tint-color, transparent);
-  opacity: 0;
-  transition: opacity 700ms ease;
-  pointer-events: none;
-}
-body.tint-filled nav.nav-pill::before {
-  opacity: 1;
-}
-
-/* Shadow layer behind the backdrop-filter stacking context — prevents the
-   drop shadow from compositing through the glass and causing flash/bleed. */
-nav.nav-pill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    0 8px 28px rgba(62,40,22,0.16),
-    0 2px 6px  rgba(62,40,22,0.08);
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Keep bar content above the tint layer */
-nav.nav-pill > * {
-  position: relative;
-  z-index: 1;
-}
-
-[data-theme="dark"] nav.nav-pill {
-  background-color: rgba(30,22,16,0.72);
-  border-color: rgba(255,255,255,0.14);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
-}
-[data-theme="dark"] nav.nav-pill::after {
-  box-shadow:
-    0 8px 28px rgba(0,0,0,0.35),
-    0 2px 6px  rgba(0,0,0,0.20);
-}
-/* Reduced motion: snap to final state — no fade */
-[data-motion="reduced"] nav.nav-pill::before {
-  transition: none;
-}
-/* High contrast: remove the tint overlay entirely so the bar stays crisp */
-[data-contrast="high"] nav.nav-pill::before {
-  background: transparent;
-}
-@supports not (backdrop-filter: blur(1px)) {
-  nav.nav-pill {
-    background-color: var(--surface-solid);
-  }
-  nav.nav-pill::before {
-    background: transparent;
-  }
-}
-
-
-/* Per-page tint palette — a desaturated MID-TONE of each page's own --bg, so
-   the header reads as "the page background, gently intensified" rather than a
-   saturated brand wash. Low alpha keeps it glass, not paint. */
-body[data-page-tint="home"]     { --tint-color: rgba(205, 186, 158, 0.20); } /* warm sand  (#F6F2EC) */
-body[data-page-tint="about"]    { --tint-color: rgba(203, 184, 158, 0.20); } /* warm sand  (#F6F2EC) */
-body[data-page-tint="linger"]   { --tint-color: rgba(150, 190, 222, 0.20); } /* pale sky   (#E8F4FD) */
-body[data-page-tint="weact"]    { --tint-color: rgba(158, 182, 216, 0.22); } /* pale blue  (#EEF2F8) */
-body[data-page-tint="crimemap"] { --tint-color: rgba(16, 19, 25, 0.48); }    /* cool black (#0F1115) */
-body[data-page-tint="portfolio"]{ --tint-color: rgba(26, 27, 33, 0.42); }    /* near-black (#0D0D0D) */
-/* Dark theme: sample the deepened dark --bg of each page, faint tint. */
-[data-theme="dark"] body[data-page-tint="home"]     { --tint-color: rgba(150, 122, 92, 0.14); } /* warm brown (#17110E) */
-[data-theme="dark"] body[data-page-tint="about"]    { --tint-color: rgba(150, 122, 92, 0.14); } /* warm brown (#17110E) */
-[data-theme="dark"] body[data-page-tint="linger"]   { --tint-color: rgba(108, 138, 150, 0.14); } /* muted teal-grey */
-[data-theme="dark"] body[data-page-tint="weact"]    { --tint-color: rgba(80, 110, 155, 0.16); }  /* navy (#080E1A) */
-[data-theme="dark"] body[data-page-tint="crimemap"] { --tint-color: rgba(10, 11, 16, 0.52); }    /* cool black (#08090C) */
-[data-theme="dark"] body[data-page-tint="portfolio"]{ --tint-color: rgba(24, 24, 30, 0.42); }     /* near-black (#0D0D0D) */
-
-/* Unified bar — left-set: identity │ nav list, then utilities pushed to the
-   far right via margin-left:auto. */
-nav.nav-pill {
+.site-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-header a,
+.site-header button { color: var(--text); }
+
+.site-header :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-name:hover { text-decoration: underline; }
+
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---- Links ---- */
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a { text-decoration: none; white-space: nowrap; }
+
+/* Zone dividers: on-site pages | places you leave the site for | the résumé.
+   A hairline between groups, like a segmented control without the boxes. */
+.nav-sep {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  background: var(--glass-line);
+}
+.site-nav a:not(.button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.site-header .button { padding: 6px 14px; }
+
+/* ---- Menu button (small screens only) ---- */
+.menu-btn { display: none; font-size: 16px; }
+
+/* ---- Display preferences ---- */
+.display-menu { position: relative; }
+
+.display-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.display-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.display-btn svg { flex: none; }
+
+.display-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 264px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  max-width: 1280px;
-  height: 60px; box-sizing: border-box;
-  padding: 0 12px 0 10px;
-  /* Fixed value, NOT var(--radius-lg) — some pages (e.g. linger.css) redefine
-     that token to 32px, which on a 60px bar reads as a full oval. The header is
-     a global element and must look identical on every page. */
-  border-radius: 22px;
-  animation: fadeIn 0.6s ease both;
-  animation-delay: 0.1s;
-}
-.nav-pill-left   { display: flex; align-items: center; }
-.nav-pill-center { display: flex; align-items: center; gap: 2px; }
-.nav-pill-right  { display: flex; align-items: center; gap: 4px; margin-left: auto; height: 100%; }
-.nav-pill-social { display: inline-flex; align-items: center; gap: 2px; }
-
-/* ---- Nav pill contents ----
-   Wordmark (serif, heading-sized) | divider | section links with highlighter */
-.nav-pill-name {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: clamp(18px, 1.4vw, 21px);
-  letter-spacing: -0.3px;
-  color: var(--text-primary);
-  text-decoration: none;
-  padding: 8px clamp(12px, 1.4vw, 18px); border-radius: 999px;
-  transition: color 0.2s ease, background 0.2s ease;
-  white-space: nowrap;
-  position: relative; z-index: 2;
-}
-.nav-pill-name:hover { background: var(--accent-lighter); }
-.nav-pill-name[aria-current="true"] { color: var(--text-primary); }
-
-.nav-pill-divider--name {
-  width: 1px; height: 20px;
-  background: var(--border-solid);
-  opacity: 0.45;
-  margin: 0 clamp(3px, 0.5vw, 6px);
-}
-
-.nav-pill-sections {
-  position: relative;
-  display: flex; align-items: center; gap: 0;
-  padding: 0 clamp(4px, 0.6vw, 8px) 0 2px;
-}
-
-.nav-pill-section {
-  position: relative; z-index: 2;
-  display: inline-flex; align-items: center;
-  padding: 9px clamp(10px, 1.2vw, 16px); border-radius: 999px;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: clamp(13px, 1vw, 14px); font-weight: 550; letter-spacing: 0.01em;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-  cursor: pointer;
-  opacity: 0.78;
-}
-.nav-pill-section:hover { opacity: 1; }
-.nav-pill-section[aria-current="true"] { opacity: 1; font-weight: 600; }
-
-/* Sliding highlighter behind the active section link */
-/* Sliding underline — echoes the hero's underline-draw motif. JS sets width +
-   translateX; vertical placement is CSS. */
-.nav-highlighter {
-  position: absolute;
-  left: 0; bottom: 6px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--text-primary);
-  opacity: 0;
-  transform: translateX(0);
-  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1),
-              width 0.4s cubic-bezier(0.22,1,0.36,1),
-              opacity 0.2s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav-highlighter { transition: opacity 0.15s ease; }
-}
-
-/* ---- About — a page link living in the center nav cluster. Styled to match
-   the section links, but it's a real navigation (not scroll-spied), so its
-   active state is a static underline rather than the sliding one. ---- */
-.nav-pill-pagelink {
-  position: relative;
-  display: inline-flex; align-items: center;
-  padding: 9px clamp(10px, 1.2vw, 16px);
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: clamp(13px, 1vw, 14px); font-weight: 550; letter-spacing: 0.01em;
-  white-space: nowrap;
-  opacity: 0.78;
-  transition: opacity 0.2s ease;
-}
-.nav-pill-pagelink:hover { opacity: 1; }
-.nav-pill-pagelink[aria-current="page"] { opacity: 1; font-weight: 600; }
-.nav-pill-pagelink[aria-current="page"]::after {
-  content: '';
-  position: absolute; left: 12px; right: 12px; bottom: 6px;
-  height: 2px; border-radius: 2px;
-  background: var(--text-primary);
-}
-
-/* ---- Résumé — the single solid accent action. Inverts on theme (dark pill /
-   cream text in light mode, and vice-versa) by reusing the CTA token pair. ---- */
-.nav-pill-resume {
-  display: inline-flex; align-items: center;
-  padding: 9px 18px; border-radius: 9999px;
-  background: var(--text-primary); color: var(--surface-solid);
-  font-family: var(--font-body);
-  font-size: 14px; font-weight: 600; letter-spacing: 0.01em;
-  text-decoration: none; white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.nav-pill-resume:hover { opacity: 0.85; transform: translateY(-1px); }
-.nav-pill-resume:active { transform: translateY(0); }
-
-/* ---- Extras pill contents ----
-   About keeps its label (internal page link needs a word).
-   LinkedIn and Contact are icon-only — logos are universally legible,
-   and aria-label on the anchor keeps screen-reader labelling intact. */
-.extras-item {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: 999px;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 14px; font-weight: 550; letter-spacing: 0.01em;
-  transition: background 0.2s ease, opacity 0.2s ease;
-  white-space: nowrap;
-  opacity: 0.82;
-}
-.extras-item svg { flex-shrink: 0; transition: transform 0.25s var(--ease); }
-.extras-item:hover { background: rgba(255,255,255,0.35); opacity: 1; }
-.extras-item:hover svg:first-of-type { transform: translateY(-1px); }
-.extras-item[aria-current="page"] {
-  background: var(--accent-light);
-  opacity: 1;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
-}
-[data-theme="dark"] .extras-item:hover { background: rgba(255,255,255,0.08); }
-
-.extras-external {
-  padding: 9px 11px;
-  width: 38px; height: 38px; box-sizing: border-box;
-  justify-content: center;
-}
-.extras-external .extras-label {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0);
-  white-space: nowrap; border: 0;
-}
-.extras-external svg:first-of-type { width: 18px; height: 18px; }
-.extras-arrow { display: none; }
-
-.extras-divider {
-  width: 1px; height: 18px;
-  background: var(--border-solid);
-  opacity: 0.45;
-  margin: 0 4px;
-}
-
-/* Back-compat aliases for lingering generic divider refs */
-.nav-pill-divider {
-  width: 1px; height: 18px;
-  background: var(--border-solid);
-  opacity: 0.45;
-  margin: 0 4px;
-}
-
-/* ---- Mobile hamburger (shown only on narrow viewports) ---- */
-/* Glass treatment comes from the shared nav.nav-pill / .extras-pill group above */
-.nav-menu-btn {
-  display: none;
-  width: 42px; height: 42px; border-radius: 50%;
-  color: var(--text-primary);
-  cursor: pointer;
-  background: transparent; border: none;
-  align-items: center; justify-content: center;
-  transition: background 0.2s ease;
-}
-.nav-menu-btn:hover { background: rgba(255,255,255,0.35); }
-[data-theme="dark"] .nav-menu-btn:hover { background: rgba(255,255,255,0.08); }
-
-/* ---- Hamburger bars → × morph ---- */
-.nav-menu-btn { flex-direction: column; gap: 4px; }
-.burger-bar {
-  display: block;
-  width: 18px; height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity   0.20s ease,
-              width     0.32s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
-}
-.nav-menu-btn[aria-expanded="true"] .burger-bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-menu-btn[aria-expanded="true"] .burger-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.nav-menu-btn[aria-expanded="true"] .burger-bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-/* ---- Mobile slide-down sheet ---- */
-.nav-sheet { position: fixed; inset: 0; z-index: 200; }
-.nav-sheet[hidden] { display: none; }
-.nav-sheet-scrim {
-  position: absolute; inset: 0;
-  background: rgba(26,22,20,0.28);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  opacity: 0; transition: opacity 0.22s ease;
-}
-.nav-sheet.is-open .nav-sheet-scrim { opacity: 1; }
-.nav-sheet-panel {
-  position: absolute; top: 0; left: 0; right: 0;
-  background: rgba(243,232,215,0.68);
-  backdrop-filter: blur(48px) saturate(1.6);
-  -webkit-backdrop-filter: blur(48px) saturate(1.6);
-  border-bottom: 1px solid rgba(255,255,255,0.65);
-  border-radius: 0 0 24px 24px;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.80),
-    0 24px 60px rgba(62,40,22,0.20),
-    0 6px 16px rgba(62,40,22,0.10);
-  padding: 76px 24px 28px;
-  transform: translateY(-100%);
-  transition: transform 0.34s cubic-bezier(0.22,1,0.36,1);
-}
-[data-theme="dark"] .nav-sheet-panel {
-  background: rgba(22,16,12,0.72);
-  border-color: rgba(255,255,255,0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.08),
-    0 24px 60px rgba(0,0,0,0.45),
-    0 6px 16px rgba(0,0,0,0.28);
-}
-.nav-sheet.is-open .nav-sheet-panel { transform: translateY(0); }
-
-/* Home link row at top of sheet */
-.nav-sheet-home {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 16px 18px;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: var(--font-heading);
-  font-size: 18px; font-weight: 600; letter-spacing: -0.2px;
-  border-bottom: 1px solid rgba(62,40,22,0.14);
-  margin-bottom: 4px;
-  opacity: 0.9;
-}
-[data-theme="dark"] .nav-sheet-home { border-color: rgba(255,255,255,0.10); }
-.nav-sheet-home:hover { opacity: 1; }
-.nav-sheet-home svg { flex-shrink: 0; opacity: 0.7; }
-
-.nav-sheet-close {
-  position: absolute; top: 16px; right: 16px;
-  width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(243,232,215,0.62);
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-  border: 1px solid rgba(255,255,255,0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.72),
-    0 4px 12px rgba(62,40,22,0.12);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--text-primary); cursor: pointer;
-}
-[data-theme="dark"] .nav-sheet-close {
-  background: rgba(30,22,16,0.68);
-  border-color: rgba(255,255,255,0.12);
-}
-.nav-sheet-group {
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 8px 0;
-}
-.nav-sheet-group + .nav-sheet-group {
-  border-top: 1px solid rgba(62,40,22,0.12);
-  margin-top: 8px; padding-top: 12px;
-}
-[data-theme="dark"] .nav-sheet-group + .nav-sheet-group {
-  border-color: rgba(255,255,255,0.10);
-}
-.nav-sheet-link {
-  display: flex; align-items: center; gap: 12px;
-  padding: 13px 16px; border-radius: 12px;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 16px; font-weight: 500;
-}
-.nav-sheet-link:hover { background: rgba(255,255,255,0.38); }
-[data-theme="dark"] .nav-sheet-link:hover { background: rgba(255,255,255,0.07); }
-.nav-sheet-link[aria-current="true"],
-.nav-sheet-link[aria-current="page"] {
-  background: rgba(255,255,255,0.50);
-  font-weight: 600;
-}
-[data-theme="dark"] .nav-sheet-link[aria-current="true"],
-[data-theme="dark"] .nav-sheet-link[aria-current="page"] {
-  background: rgba(255,255,255,0.10);
-}
-.nav-sheet-link svg { flex-shrink: 0; }
-
-.nav-sheet-group-label {
-  font-size: 11px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 1.8px; color: var(--text-muted);
-  padding: 0 16px 6px;
-}
-.nav-sheet-toggle[aria-checked="true"] {
-  background: rgba(255,255,255,0.50);
-  font-weight: 600;
-}
-[data-theme="dark"] .nav-sheet-toggle[aria-checked="true"] {
-  background: rgba(255,255,255,0.10);
-}
-
-/* Display control — a ghost button inside the bar (no own glass shell).
-   position:relative anchors the settings-bubbles dropdown. */
-.settings-wrap {
-  display: flex; align-items: center;
-  position: relative;
-  height: 100%;
-}
-
-.settings-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 14px; border-radius: 999px;
-  border: none; background: transparent;
-  cursor: pointer;
-  color: var(--text-primary);
-  font-family: var(--font-body); font-size: 14px; font-weight: 550;
-  letter-spacing: 0.01em; white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
-  opacity: 0.82;
-}
-.settings-btn:hover,
-.settings-wrap.is-open .settings-btn {
-  background: rgba(255,255,255,0.35);
-  opacity: 1;
-}
-[data-theme="dark"] .settings-btn:hover,
-[data-theme="dark"] .settings-wrap.is-open .settings-btn {
-  background: rgba(255,255,255,0.08);
-}
-.display-cog { display: none; }
-.display-chevron { width: 12px; height: 12px; transition: transform 0.3s var(--ease); }
-.settings-wrap.is-open .display-chevron { transform: rotate(180deg); }
-
-.settings-bubbles {
-  /* Full mode: a fixed-width panel right-aligned under the Display button,
-     holding labeled toggle rows. (Collapsed mode reverts to a narrow centered
-     column of icon circles — see the collapse blocks.) */
-  position: absolute; top: 100%;
-  right: 0; left: auto;
-  width: 216px;
-  display: flex; flex-direction: column;
-  align-items: stretch; gap: 8px; padding-top: 12px;
-  z-index: 1;
-  /* Closed: the panel is still laid out below the button — must NOT capture
-     hover, or the empty area where it will appear would trigger open. Only
-     becomes interactive once open (so moving button→menu keeps it open). */
-  pointer-events: none;
-}
-.settings-wrap.is-open .settings-bubbles {
-  pointer-events: auto;
-}
-
-/* Full mode: each setting is a labeled row — icon · label · toggle switch.
-   Glass treatment matches the header pills. (Collapse reverts to icon circle.) */
-.settings-bubble {
-  display: flex; align-items: center; gap: 10px;
-  width: 100%; height: auto;
-  padding: 9px 11px 9px 12px; border-radius: 12px;
-  background: rgba(243, 232, 215, 0.62);
-  backdrop-filter: blur(28px) saturate(1.35);
-  -webkit-backdrop-filter: blur(28px) saturate(1.35);
-  border: 1px solid rgba(255,255,255,0.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
-  cursor: pointer; color: var(--text-primary);
-  position: relative;
-  opacity: 0; transform: scale(0.96) translateY(-8px);
-  transition: opacity 0.25s var(--ease), transform 0.3s var(--ease),
-              background 0.2s ease, border-color 0.2s ease;
-  pointer-events: none;
-}
-.settings-bubble-label {
-  flex: 1; text-align: left;
-  font-family: var(--font-body); font-size: 13px; font-weight: 500;
-  letter-spacing: 0.01em; white-space: nowrap;
-}
-/* Toggle switch — track + sliding knob, greens on aria-checked */
-.settings-toggle {
-  flex-shrink: 0; position: relative;
-  width: 34px; height: 20px; border-radius: 999px;
-  background: var(--border-solid);
-  transition: background 0.2s ease;
-}
-.settings-toggle-knob {
-  position: absolute; top: 2px; left: 2px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.28);
-  transition: transform 0.2s var(--ease);
-}
-.settings-bubble[aria-checked="true"] .settings-toggle      { background: #22c55e; }
-.settings-bubble[aria-checked="true"] .settings-toggle-knob { transform: translateX(14px); }
-[data-theme="dark"] .settings-bubble {
-  background: rgba(30,22,16,0.68);
-  border-color: rgba(255,255,255,0.12);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
-}
-body.tint-filled .settings-bubble {
-  background:
-    linear-gradient(var(--tint-color, transparent), var(--tint-color, transparent)),
-    rgba(243, 232, 215, 0.62);
-}
-[data-theme="dark"] body.tint-filled .settings-bubble {
-  background:
-    linear-gradient(var(--tint-color, transparent), var(--tint-color, transparent)),
-    rgba(30,22,16,0.68);
-}
-.settings-bubble::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow:
-    0 8px 28px rgba(62,40,22,0.16),
-    0 2px 6px  rgba(62,40,22,0.08);
-  z-index: -1;
-  pointer-events: none;
-}
-[data-theme="dark"] .settings-bubble::after {
-  box-shadow:
-    0 8px 28px rgba(0,0,0,0.35),
-    0 2px 6px  rgba(0,0,0,0.20);
-}
-.settings-bubble svg { width: 17px; height: 17px; flex-shrink: 0; }
-/* Stagger only the entrance (opacity/transform) — keep background/border-color
-   instant so a theme toggle recolours every row at once, not in sequence.
-   Order matches the transition list: opacity, transform, background, border. */
-.settings-bubble:nth-child(1) { transition-delay: 0.04s, 0.04s, 0s, 0s; }
-.settings-bubble:nth-child(2) { transition-delay: 0.1s, 0.1s, 0s, 0s; }
-
-.settings-wrap.is-open .settings-bubble {
-  opacity: 1; transform: scale(1) translateY(0); pointer-events: auto;
-}
-/* Green ring in high contrast modes — strengthen ring, no glow needed */
-[data-contrast="high"] .settings-bubble[aria-checked="true"],
-[data-theme="dark"][data-contrast="high"] .settings-bubble[aria-checked="true"] {
-  box-shadow:
-    0 0 0 3px #22c55e;
-  border-color: #22c55e;
-}
-/* OS-level forced colors (Windows high contrast) — use outline so it isn't stripped */
-@media (forced-colors: active) {
-  .settings-bubble[aria-checked="true"] {
-    outline: 3px solid Highlight;
-    forced-color-adjust: none;
-  }
-}
-/* Tooltip + On/Off popout are only needed in collapsed (icon-only) mode —
-   in full mode the visible label + toggle convey everything. */
-.settings-bubble::before { display: none; }
-.settings-state { display: none; }
-.settings-bubble::before {
-  content: attr(data-tooltip);
-  position: absolute; right: calc(100% + 10px);
-  top: 50%; transform: translateY(-50%) translateX(0);
-  background: var(--text-primary); color: var(--bg);
-  font-family: var(--font-body); font-size: 11px; font-weight: 600;
-  white-space: nowrap; padding: 4px 9px; border-radius: 6px;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.18s ease;
-}
-.settings-bubble:hover::before { opacity: 1; }
-/* Push tooltip label further left while state pill is visible */
-.settings-bubble:has(.settings-state--visible)::before {
-  transform: translateY(-50%) translateX(-54px);
-}
-/* Dark Mode row always shows the moon (represents the setting, not the action) */
-.settings-bubble .icon-moon { display: block; }
-.settings-bubble .icon-sun  { display: none; }
-
-/* ---- Settings On/Off state pill ---- */
-.settings-bubble { overflow: visible; }
-.settings-state {
-  position: absolute; right: calc(100% + 8px);
-  background: var(--surface-solid); border: 1px solid var(--border);
-  border-radius: 20px; padding: 2px 8px;
-  font-family: var(--font-body); font-size: 11px; font-weight: 600;
-  color: var(--text-secondary); white-space: nowrap; pointer-events: none;
-  opacity: 0; visibility: hidden; transform: translateX(6px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
-}
-.settings-state--visible {
-  opacity: 1; visibility: visible; transform: translateX(0);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0s;
-}
-.settings-state--exit {
-  opacity: 0; transform: translateX(6px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-}
-
-/* ---- Reduced motion ---- */
-[data-motion="reduced"] *,
-[data-motion="reduced"] *::before,
-[data-motion="reduced"] *::after {
-  animation: none !important;
-  transition: none !important;
-  transition-delay: 0s !important;
-  scroll-behavior: auto !important;
-}
-
-/* Settings dropdown: under reduced motion, kill ALL transitions, animations,
-   and transforms across the entire settings tree so nothing bounces, slides,
-   or fades — elements just appear/disappear via opacity. */
-[data-motion="reduced"] .settings-wrap,
-[data-motion="reduced"] .settings-wrap *,
-[data-motion="reduced"] .settings-wrap *::before,
-[data-motion="reduced"] .settings-wrap *::after {
-  transition: none !important;
-  transition-delay: 0s !important;
-  animation: none !important;
-}
-[data-motion="reduced"] .settings-bubble {
-  transform: none !important;
-}
-
-@media (max-width: 1279px) { body > header { padding: 16px 28px; } }
-
-/* Intermediate collapse (≈800–1050px, toggled by JS): the unified bar keeps
-   wordmark + hamburger + Display(cog); center nav, social and résumé fold into
-   the menu sheet. */
-body.nav-collapsed .nav-pill-center,
-body.nav-collapsed .nav-pill-divider--name,
-body.nav-collapsed .nav-pill-pagelink,
-body.nav-collapsed .nav-pill-social,
-body.nav-collapsed .nav-pill-resume,
-body.nav-collapsed .nav-pill-right > .nav-pill-divider { display: none; }
-body.nav-collapsed .nav-menu-btn { display: flex; }
-/* Display compacts to icon-only */
-body.nav-collapsed .display-label,
-body.nav-collapsed .display-chevron { display: none; }
-body.nav-collapsed .display-cog { display: block; }
-body.nav-collapsed .settings-btn { padding: 0; width: 42px; height: 42px; box-sizing: border-box; justify-content: center; opacity: 0.82; }
-/* Collapsed dropdown reverts to compact icon circles + green-ring state */
-body.nav-collapsed .settings-bubbles { right: 0; left: 0; width: auto; align-items: center; }
-body.nav-collapsed .settings-bubble {
-  width: 42px; height: 42px; padding: 0;
-  border-radius: 50%; justify-content: center; gap: 0;
-}
-body.nav-collapsed .settings-bubble-label,
-body.nav-collapsed .settings-toggle { display: none; }
-body.nav-collapsed .settings-bubble::before,
-body.nav-collapsed .settings-bubble .settings-state { display: block; }
-body.nav-collapsed .settings-bubble[aria-checked="true"] {
-  border-color: rgba(34,197,94,0.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.72),
-    0 0 0 2px #22c55e,
-    0 0 12px rgba(34,197,94,0.45);
-}
-
-@media (max-width: 799px) {
-  body > header { padding: 14px 16px; }
-  /* Full mobile: same collapse as the intermediate state */
-  nav.nav-pill { height: 56px; padding: 0 8px; }
-  .nav-pill-center,
-  .nav-pill-divider--name,
-  .nav-pill-pagelink,
-  .nav-pill-social,
-  .nav-pill-resume,
-  .nav-pill-right > .nav-pill-divider { display: none; }
-  .nav-menu-btn { display: flex; }
-  /* Display compacts to icon-only */
-  .display-label, .display-chevron { display: none; }
-  .display-cog { display: block; }
-  .settings-btn { padding: 0; width: 40px; height: 40px; box-sizing: border-box; justify-content: center; opacity: 0.82; }
-  /* Collapsed dropdown reverts to compact icon circles + green-ring state */
-  .settings-bubbles { right: 0; left: 0; width: auto; align-items: center; }
-  .settings-bubble {
-    width: 42px; height: 42px; padding: 0;
-    border-radius: 50%; justify-content: center; gap: 0;
-  }
-  .settings-bubble-label,
-  .settings-toggle { display: none; }
-  .settings-bubble::before,
-  .settings-bubble .settings-state { display: block; }
-  .settings-bubble[aria-checked="true"] {
-    border-color: rgba(34,197,94,0.6);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.72),
-      0 0 0 2px #22c55e,
-      0 0 12px rgba(34,197,94,0.45);
-  }
-}
-
-/* Header — keep transparent; pills handle their own high-contrast styles */
-[data-contrast="high"] body > header {
+  min-height: 44px;
+  padding: 8px 12px;
   background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: none;
-  box-shadow: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-/* Unified bar + settings bubbles */
-[data-contrast="high"] nav.nav-pill,
-[data-contrast="high"] .settings-bubble {
-  background: var(--surface-solid);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 2px solid var(--border);
-  box-shadow: none;
+.switch:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+}
+.switch-knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.switch[aria-checked="true"] .switch-track { background: var(--text); }
+.switch[aria-checked="true"] .switch-knob  { background: var(--bg); transform: translateX(16px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .switch-track,
+  :root:not([data-motion="reduced"]) .switch-knob { transition: transform 0.15s ease, background-color 0.15s ease; }
+}
+
+/* ---- Small screens: links fold into a dropdown under the bar ---- */
+@media (max-width: 880px) {
+  .menu-btn { display: inline-block; }
+  .display-label { display: none; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .site-nav.is-open { display: block; }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 24px 16px;
+  }
+  .site-nav a:not(.button) { display: block; padding: 12px 0; }
+  .nav-sep { width: auto; height: 1px; margin: 6px 0; }
+  .site-nav .button { margin-top: 8px; }
+  .site-nav li:last-child { align-self: flex-start; }
 }

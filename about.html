@@ -3,789 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chris Rudnew's Portfolio - About Me</title>
+  <title>About Me | Chris Rudnew's Portfolio</title>
   <link rel="icon" type="image/png" href="./assets/shared/favicon.png">
-  <meta name="description" content="UX/UI designer with a CS and business foundation, building accessible and user-centered digital experiences.">
+  <meta name="description" content="UX/UI designer and researcher with a computer science and business foundation, building accessible and user-centered digital experiences.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=171">
-  <style>
-  /* ============================================================
-     ABOUT PAGE — .about-card: project-card glass for text panels
-     Fresh class (no conflicts with style.css reflection-card rules).
-  ============================================================ */
-  .about-card {
-    position: relative;
-    border-radius: var(--radius-md);
-    padding: 36px;
-    background:
-      linear-gradient(rgba(225, 212, 196, 0.38), rgba(225, 212, 196, 0.38)) padding-box,
-      linear-gradient(135deg,
-        rgba(255,255,255,0.52) 0%,
-        rgba(255,255,255,0.14) 45%,
-        rgba(255,255,255,0.04) 100%
-      ) border-box;
-    backdrop-filter: blur(8px) saturate(1.08);
-    -webkit-backdrop-filter: blur(8px) saturate(1.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50);
-    border: 1px solid transparent;
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-  }
-  [data-theme="dark"] .about-card {
-    background:
-      linear-gradient(rgba(30, 20, 14, 0.52), rgba(30, 20, 14, 0.52)) padding-box,
-      linear-gradient(135deg,
-        rgba(255,255,255,0.22) 0%,
-        rgba(255,255,255,0.06) 45%,
-        rgba(255,255,255,0.01) 100%
-      ) border-box;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  }
-
-  .about-card::before {
-    content: '';
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    pointer-events: none; z-index: 0;
-    background: transparent;
-  }
-
-  /* Single top rim */
-  .about-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    pointer-events: none; z-index: 10;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  }
-
-  /* Hover lift */
-  .about-card:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 4px 16px rgba(62, 40, 22, 0.07);
-  }
-
-  /* Raise content above the ::before sheen */
-  .about-card > * { position: relative; z-index: 1; }
-
-  /* Engraved headings — WCAG AA (~8:1 on glass bg) */
-  .about-card h2, .about-card h3 {
-    color: rgba(26, 22, 20, 0.82);
-    text-shadow:
-      0  2px 0   rgba(255, 255, 255, 0.95),
-      0 -1px 0   rgba(0, 0, 0, 0.28),
-      1px 0  0   rgba(255, 255, 255, 0.40),
-      0  2px 8px rgba(0, 0, 0, 0.08);
-  }
-  [data-theme="dark"] .about-card h2,
-  [data-theme="dark"] .about-card h3 {
-    color: rgba(245, 240, 234, 0.88);
-    text-shadow:
-      0  2px 0   rgba(0, 0, 0, 0.70),
-      0 -1px 0   rgba(255, 255, 255, 0.16),
-      0  2px 8px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Engraved body text — WCAG AA (~6:1 on glass bg) */
-  .about-card p, .about-card li {
-    color: rgba(26, 22, 20, 0.76);
-    text-shadow:
-      0  1px 0   rgba(255, 255, 255, 0.85),
-      0 -1px 0   rgba(0, 0, 0, 0.18),
-      0  1px 5px rgba(0, 0, 0, 0.06);
-  }
-  .about-card strong {
-    color: rgba(26, 22, 20, 0.88);
-    text-shadow:
-      0  1px 0 rgba(255, 255, 255, 0.90),
-      0 -1px 0 rgba(0, 0, 0, 0.22);
-  }
-  [data-theme="dark"] .about-card p,
-  [data-theme="dark"] .about-card li {
-    color: rgba(245, 240, 234, 0.78);
-    text-shadow:
-      0  1px 0 rgba(0, 0, 0, 0.55),
-      0 -1px 0 rgba(255, 255, 255, 0.10);
-  }
-
-  /* ---- High contrast overrides for .about-card ---- */
-  [data-contrast="high"] .about-card {
-    background: var(--surface-solid);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: 2px solid var(--border);
-    box-shadow: none;
-  }
-  [data-contrast="high"] .about-card::before,
-  [data-contrast="high"] .about-card::after { display: none; }
-  [data-contrast="high"] .about-card:hover {
-    transform: none;
-    box-shadow: none;
-    border-color: var(--text-primary);
-  }
-  [data-contrast="high"] .about-card h2,
-  [data-contrast="high"] .about-card h3 {
-    color: var(--text-primary);
-    text-shadow: none;
-  }
-  [data-contrast="high"] .about-card p,
-  [data-contrast="high"] .about-card li {
-    color: var(--text-secondary);
-    text-shadow: none;
-  }
-  [data-contrast="high"] .about-card strong {
-    color: var(--text-primary);
-    text-shadow: none;
-  }
-  </style>
-  <!-- Theme restore: runs before first paint to avoid flash; pageshow handles bfcache restores -->
-  <script>(function(){function applyPrefs(){var t=localStorage.getItem('theme')||'light',c=localStorage.getItem('contrast')||'normal',m=localStorage.getItem('motion')||'normal';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-contrast',c);document.documentElement.setAttribute('data-motion',m);}applyPrefs();var motionOn=(localStorage.getItem('motion')||'normal')!=='reduced'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(motionOn){document.documentElement.classList.add('pre-anim');setTimeout(function(){document.documentElement.classList.remove('pre-anim');},1500);}window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- v2 design system -->
+  <link rel="stylesheet" href="./v2/tokens.css">
+  <link rel="stylesheet" href="./v2/base.css">
+  <link rel="stylesheet" href="./v2/transitions.css">
+  <link rel="stylesheet" href="./v2/header.css">
+  <link rel="stylesheet" href="./v2/footer.css">
+  <link rel="stylesheet" href="./v2/home.css">
+  <link rel="stylesheet" href="./v2/about.css">
+  <!-- Restore saved display preferences before first paint (no flash) -->
+  <script>(function(){function applyPrefs(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'light');d.setAttribute('data-contrast',localStorage.getItem('contrast')||'normal');d.setAttribute('data-motion',localStorage.getItem('motion')||'normal');}applyPrefs();window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
 </head>
-<body data-page-tint="about">
+<body>
+
+  <div class="stage" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header-component></header-component>
-
-  <!-- Hero atmospheric backdrop — full-bleed canvas, hero zone only -->
-  <div class="hero-bg-zone" aria-hidden="true">
-    <canvas class="liquid-canvas"></canvas>
-  </div>
-
-  <main id="main-content" class="case-main">
-
-    <!-- Hero -->
-    <div class="hero-wrapper">
-      <section class="hero" aria-labelledby="about-heading">
-        <div class="hero-text-backdrop">
-          <div class="hero-sheen-follow" aria-hidden="true"></div>
-
-          <!-- Pinned independently, halfway between the card top and the
-               centered h1 below — not part of the h1's centering group.
-               Wrapper handles the absolute positioning so GSAP's own
-               transform (entrance bounce on the chip) doesn't clobber it. -->
-          <div class="about-status-chip-wrap">
-            <p class="about-status-chip">
-              <span class="about-status-dot" aria-hidden="true"></span>
-              <span>Currently completing my MI (UX Design) at UofT <b>·</b> Open to Co-Op roles in 2026</span>
-            </p>
+  <header class="site-header glass">
+    <div class="site-header-inner">
+      <a class="site-name" href="/">Chris Rudnew</a>
+      <div class="site-header-actions">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/#projects">Work</a></li>
+            <li><a href="/about" data-path="/about">About</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="button ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+        </nav>
+        <div class="display-menu">
+          <button type="button" class="display-btn" aria-expanded="false" aria-controls="display-panel" aria-label="Display preferences">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="display-label">Display</span>
+          </button>
+          <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="dark-toggle-btn"><span>Dark mode</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="contrast-toggle-btn"><span>High contrast</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="motion-toggle-btn"><span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
           </div>
-
-          <!-- Hero body -->
-          <div class="hero-body">
-            <div class="hero-text-col">
-              <h1 id="about-heading">About Me<span class="underline-draw" aria-hidden="true"></span></h1>
-            </div>
-          </div>
-
         </div>
-      </section>
+        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
     </div>
+  </header>
 
-    <hr class="divider" aria-hidden="true" style="margin-top: 64px;">
+  <main id="main-content" tabindex="-1">
 
-    <!-- Intro: Portrait + Bio -->
-    <section id="bio" class="case-section" aria-labelledby="bio-heading" data-nav-label="Bio">
-      <div class="content-row" style="padding-top: 64px;">
-
-        <!-- Portrait in a glass frame -->
-        <div class="image-col">
-          <div class="reflection-card" style="padding:0; overflow:hidden; width:100%; max-width:420px; flex-shrink:0;">
-            <img
-              src="./assets/about/about-portrait.jpg"
-              alt="A portrait of Chris Rudnew."
-              style="width:100%; height:500px; object-fit:cover; object-position:top; display:block;">
-          </div>
-        </div>
-
-        <!-- Bio text in a glass card -->
-        <div class="text-col">
-          <div class="about-card">
-            <h2 id="bio-heading" style="font-family:var(--font-heading); font-size:32px; font-weight:700; letter-spacing:-0.72px; margin-bottom:20px;">Chris Rudnew</h2>
-            <p><strong>WHO AM I?</strong><br>
-              I'm a <em>UX/UI designer and researcher</em> with a foundation in computer science and business studies, focused on building accessible and user-centered digital experiences.</p>
-            <p style="margin-top:14px;"><strong>BACKGROUND:</strong><br>
-              I'm a first-year student completing a <em>Master of Information, concentrating in User Experience Design,</em> at the University of Toronto, Canada.</p>
-            <p style="margin-top:14px;">I earned a <em>Bachelor of Science in Computer Science with a minor in Business Studies</em>, in Edmonton, Alberta, Canada.</p>
-            <p style="margin-top:14px;">This combination gives me a strong foundation alongside an understanding of product strategy and user needs, while allowing me to work fluently alongside designers, researchers, and engineers.</p>
-          </div>
-        </div>
-
+    <!-- Hero (same sky as the homepage, shorter) -->
+    <section class="hero hero--compact" aria-labelledby="about-heading">
+      <div class="wrap">
+        <p class="eyebrow">About me</p>
+        <h1 id="about-heading">Hi, I&rsquo;m Chris.</h1>
+        <p class="lede">I work across UX/UI and product design, with UX engineering skills and a background in computer science and business. I care most about making things that are easy and enjoyable to use.</p>
+        <ul class="facts" aria-label="Education and availability">
+          <li>Master of Information in UX Design @ University of Toronto</li>
+          <li><span class="dot" aria-hidden="true"></span>Available for UX/UI roles</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Why Me — full-width band with glass overview cards -->
-    <div class="case-band">
-      <div class="case-band-inner">
-        <h2 style="font-family:var(--font-heading); font-size:32px; font-weight:700; letter-spacing:-0.72px; color:var(--text-primary); margin-bottom:32px;">Why Me?</h2>
-        <div class="overview-grid overview-grid--3">
-          <div class="overview-card about-card">
-            <h3>What I Bring</h3>
-            <ul>
+    <!-- Bio: portrait and text joined as one card -->
+    <section class="section" aria-labelledby="bio-heading">
+      <div class="wrap">
+        <article class="bio-card">
+          <div class="bio-photo">
+            <img src="./assets/about/about-portrait.jpg" alt="A portrait of Chris Rudnew." width="864" height="1128" decoding="async">
+          </div>
+          <div class="bio-text">
+            <h2 id="bio-heading">Chris Rudnew</h2>
+            <p class="label">Background</p>
+            <p>I&rsquo;m a second-year student completing a Master of Information, concentrating in User Experience Design, at the University of Toronto, Canada.</p>
+            <p>I earned a Bachelor of Science in Computer Science with a minor in Business Studies, in Edmonton, Alberta, Canada.</p>
+            <p>This combination gives me a strong foundation alongside an understanding of product strategy and user needs, while allowing me to work fluently alongside designers, researchers, and engineers.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why me: one glass panel, three columns (same pattern as the homepage background panel) -->
+    <section class="section" aria-labelledby="why-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="why-heading">Why me?</h2>
+        </div>
+        <div class="about-panel glass-lite">
+          <article class="about-col" aria-labelledby="why-1">
+            <h3 id="why-1">What I Bring</h3>
+            <ul class="about-list">
               <li>A strong academic foundation, allowing me to design with both users and feasibility in mind.</li>
               <li>A research-informed design approach, using interviews, testing, and synthesis to guide decision making.</li>
               <li>The ability to collaborate and communicate effectively and enthusiastically across multiple disciplines, helping align researchers, designers, and engineers while keeping spirits high.</li>
             </ul>
-          </div>
-          <div class="overview-card about-card">
-            <h3>How I Work</h3>
+          </article>
+          <article class="about-col" aria-labelledby="why-2">
+            <h3 id="why-2">How I Work</h3>
             <p>I value collaboration, curiosity, creativity, and grounding design decisions in evidence. I enjoy working in diverse environments and see every project as an opportunity for personal and professional growth.</p>
-            <p style="margin-top:16px;">Open communication, respect, and humor (where appropriate) help teams thrive, and I aspire to be someone who can create a positive and productive team environment.</p>
-          </div>
-          <div class="overview-card about-card">
-            <h3>Inclusivity</h3>
-            <p>I believe accessibility is extremely important, but also fun to implement. Dark mode, high contrast, and reduced motion are wired into every page on this site (with more to come), with WCAG checks throughout my process. If a feature can be made more usable for someone, that's the version I want to ship.</p>
-          </div>
+            <p>Open communication, respect, and humor (where appropriate) help teams thrive, and I aspire to be someone who can create a positive and productive team environment.</p>
+          </article>
+          <article class="about-col" aria-labelledby="why-3">
+            <h3 id="why-3">Inclusivity</h3>
+            <p>I believe accessibility is extremely important, but also fun to implement. Dark mode, high contrast, and reduced motion are wired into every page on this site (with more to come), with WCAG checks throughout my process. If a feature can be made more usable for someone, that&rsquo;s the version I want to create.</p>
+          </article>
         </div>
       </div>
-    </div>
-
-    <!-- The Human Part: text card + glass-framed gallery -->
-    <section id="personal" class="case-section" aria-labelledby="human-heading" data-nav-label="Personal">
-
-      <div class="content-full">
-        <div class="about-card">
-          <h2 id="human-heading" style="font-family:var(--font-heading); font-size:32px; font-weight:700; letter-spacing:-0.72px; margin-bottom:16px;">The Human Part</h2>
-          <p>I'm interested in how things work, and how people experience them. I love learning new things, and being able to apply them to all aspects of my life.</p>
-          <p style="margin-top:12px;">Outside of UX, I enjoy the usual things like gaming, spending time with friends, or getting immersed in a new series. I'm influenced by a wide range of music and visual styles, and while I often lean toward minimalism and neutrality, I also appreciate bold ideas when they're executed with intention.</p>
-          <p style="margin-top:12px;">I'm very comfortable in conversation, enjoy exchanging ideas, love learning new things, and I try my best to make the people around me feel included. I'm quite spontaneous, but when it comes to education or work, I enjoy thinking things through so that decisions feel grounded, not rushed.</p>
-        </div>
-      </div>
-
-      <!-- Glass-plate photo gallery (collapsible with mist-lift reveal) -->
-      <div class="glass-gallery" data-glass-collapsible>
-        <div class="glass-gallery-pane">
-          <div class="glass-gallery-clip">
-          <div class="glass-gallery-grid" data-glass-grid>
-            <button class="glass-tile glass-tile--feature" type="button" data-glass-index="0"><img src="./assets/about/gallery/existing-1.webp" alt="Personal photo" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--wide" type="button" data-glass-index="1"><img src="./assets/about/gallery/costarica4.webp" alt="Costa Rica" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--wide" type="button" data-glass-index="2"><img src="./assets/about/gallery/toronto.webp" alt="Toronto" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="3"><img src="./assets/about/gallery/existing-2.webp" alt="Personal photo" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--feature" type="button" data-glass-index="4"><img src="./assets/about/gallery/costarica.webp" alt="Costa Rica" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--tall" type="button" data-glass-index="5"><img src="./assets/about/gallery/costarica5.webp" alt="Costa Rica" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--tall" type="button" data-glass-index="6"><img src="./assets/about/gallery/tofino3.webp" alt="Tofino, BC" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--tall" type="button" data-glass-index="7"><img src="./assets/about/gallery/tofino.webp" alt="Tofino, BC" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="8"><img src="./assets/about/gallery/tofino2.webp" alt="Tofino, BC" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="9"><img src="./assets/about/gallery/costarica2.webp" alt="Costa Rica" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--feature" type="button" data-glass-index="10"><img src="./assets/about/gallery/costarica3.webp" alt="Costa Rica" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="11"><img src="./assets/about/gallery/sloth.webp" alt="A sloth" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--tall" type="button" data-glass-index="12"><img src="./assets/about/gallery/raven.webp" alt="A raven" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--wide" type="button" data-glass-index="13"><img src="./assets/about/gallery/caimen.webp" alt="A caiman" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--feature" type="button" data-glass-index="14"><img src="./assets/about/gallery/toronto3.webp" alt="Toronto" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="15"><img src="./assets/about/gallery/squirrel.webp" alt="A squirrel" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="16"><img src="./assets/about/gallery/img-8392.webp" alt="Personal photo" loading="lazy" decoding="async" style="object-position: center bottom;"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="17"><img src="./assets/about/gallery/bc.webp" alt="British Columbia" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--wide" type="button" data-glass-index="18"><img src="./assets/about/gallery/edmonton.webp" alt="Edmonton" loading="lazy" decoding="async" style="object-position: center bottom;"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--feature" type="button" data-glass-index="19"><img src="./assets/about/gallery/banff.webp" alt="Banff, Alberta" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--wide" type="button" data-glass-index="20"><img src="./assets/about/gallery/banff-alt.webp" alt="Banff, Alberta" loading="lazy" decoding="async" style="object-position: center 75%;"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="21"><img src="./assets/about/gallery/toronto2.webp" alt="Toronto" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="22"><img src="./assets/about/gallery/existing-3.webp" alt="Personal photo" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile" type="button" data-glass-index="23"><img src="./assets/about/gallery/northernlights.webp" alt="Northern lights" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-            <button class="glass-tile glass-tile--panorama" type="button" data-glass-index="24"><img src="./assets/about/gallery/banff2.webp" alt="Banff, Alberta" loading="lazy" decoding="async"><span class="glass-tile-band" aria-hidden="true"></span></button>
-          </div>
-          </div>
-          <!-- Frosted-glass panel = the expand button (visible only when collapsed) -->
-          <button class="glass-gallery-veil" type="button" data-glass-toggle aria-expanded="false" aria-controls="glass-gallery-grid">
-            <span class="glass-gallery-veil-inner">
-              <span class="glass-gallery-veil-label">Show More</span>
-              <svg class="glass-gallery-veil-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              </svg>
-            </span>
-          </button>
-        </div>
-        <!-- Small pill button = the collapse button (visible only when expanded) -->
-        <button class="glass-gallery-toggle" type="button" data-glass-toggle aria-hidden="true">
-          <span class="glass-gallery-toggle-label">Show Less</span>
-          <svg class="glass-gallery-toggle-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          </svg>
-        </button>
-      </div>
-
     </section>
 
-    <hr class="case-divider" aria-hidden="true">
+    <!-- Personal: about me outside work, fun fact, photos -->
+    <section class="section" aria-labelledby="human-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="human-heading">Personal</h2>
+        </div>
+        <div class="human-grid">
+          <div class="human-text glass">
+            <p>I&rsquo;m interested in how things work and how people experience them, and I love learning new things. Outside of UX you&rsquo;ll find me spending time with friends, gaming, exploring the city, or getting into a new series.</p>
+            <p>I lean toward minimalism and neutrals, but I very much enjoy bold ideas when they&rsquo;re executed with intention. I&rsquo;m comfortable in conversation and try to make the people around me feel included.</p>
+          </div>
+          <aside class="fact-card glass" aria-labelledby="fact-heading">
+            <p class="label">A fun fact</p>
+            <h3 id="fact-heading">Philosophy, of all things</h3>
+            <p>I took a philosophy course during my undergrad degree that ended up shaping me more than I expected. It changed how I approach questions, conversations, people, viewpoints, and more! I&rsquo;m convinced that everyone should try it at least once!</p>
+          </aside>
+        </div>
 
-    <!-- Fun Fact in a glass card -->
-    <section id="fun-fact" class="case-section" data-nav-label="Fun Fact">
-      <div class="content-full" style="padding-bottom:96px;">
-        <div class="about-card">
-          <h2 id="fun-fact-heading" style="font-family:var(--font-heading); font-size:32px; font-weight:700; letter-spacing:-0.72px; margin-bottom:16px;">A Fun Fact</h2>
-          <p>I took a philosophy course during my undergrad degree that ended up shaping me more than I expected. It changed how I approach questions, conversations, people, viewpoints, and more! I'm convinced that everyone should try it at least once!</p>
+        <!-- Photos: behind a frosted window that clears around the pointer; opening it shows the full grid -->
+        <button type="button" class="sleeve" id="photo-sleeve" aria-expanded="false" aria-controls="photo-tray">
+          <span class="sleeve-photos" aria-hidden="true">
+            <img src="./assets/about/gallery/existing-1.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/costarica4.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/toronto2.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/tofino2.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/raven.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/existing-2.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/northernlights.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/costarica5.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/toronto.webp" alt="" loading="lazy" decoding="async">
+            <img src="./assets/about/gallery/banff2.webp" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="sleeve-frost" aria-hidden="true"></span>
+          <span class="sleeve-front">
+            <span class="sleeve-title">Photos</span>
+            <span class="button sleeve-cta">View all 25</span>
+          </span>
+        </button>
+        <!-- Opened state: the same glass, unfolded to hold every photo -->
+        <div class="photo-tray glass" id="photo-tray" role="region" aria-labelledby="photo-tray-title" hidden>
+          <div class="tray-head">
+            <h3 id="photo-tray-title" class="sleeve-title" tabindex="-1">Photos <span class="tray-count">(25)</span></h3>
+            <button type="button" class="button" data-close-photos>Close</button>
+          </div>
+          <ul class="photo-grid">
+            <li><a class="photo" href="./assets/about/gallery/existing-1-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/existing-1.webp" alt="Sitting on a rock above a turquoise mountain lake" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/costarica4-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/costarica4.webp" alt="Costa Rica" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/toronto-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/toronto.webp" alt="Toronto" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/existing-2-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/existing-2.webp" alt="Three hikers standing on a rocky ridge" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/costarica-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/costarica.webp" alt="Costa Rica" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/costarica5-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/costarica5.webp" alt="Costa Rica" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/tofino3-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/tofino3.webp" alt="Tofino, BC" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/tofino-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/tofino.webp" alt="Tofino, BC" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/tofino2-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/tofino2.webp" alt="Tofino, BC" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/costarica2-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/costarica2.webp" alt="Costa Rica" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/costarica3-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/costarica3.webp" alt="Costa Rica" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/sloth-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/sloth.webp" alt="A sloth" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/raven-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/raven.webp" alt="A raven" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/caimen-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/caimen.webp" alt="A caiman" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/toronto3-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/toronto3.webp" alt="Toronto" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/squirrel-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/squirrel.webp" alt="A squirrel" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/img-8392-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/img-8392.webp" alt="A lake at dusk beside a cabin" loading="lazy" decoding="async" style="object-position: center bottom"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/bc-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/bc.webp" alt="British Columbia" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/edmonton-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/edmonton.webp" alt="Edmonton" loading="lazy" decoding="async" style="object-position: center bottom"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/banff-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/banff.webp" alt="Banff, Alberta" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/banff-alt-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/banff-alt.webp" alt="Banff, Alberta" loading="lazy" decoding="async" style="object-position: center 75%"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/toronto2-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/toronto2.webp" alt="Toronto" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/existing-3-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/existing-3.webp" alt="Four people posing with a whiteboard" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/northernlights-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/northernlights.webp" alt="Northern lights" loading="lazy" decoding="async"></a></li>
+            <li><a class="photo" href="./assets/about/gallery/banff2-full.webp" aria-haspopup="dialog"><img src="./assets/about/gallery/banff2.webp" alt="Banff, Alberta" loading="lazy" decoding="async"></a></li>
+          </ul>
+          <div class="tray-foot">
+            <button type="button" class="button" data-close-photos>Close photos</button>
+          </div>
+        </div>
+        <noscript><style>.photo-tray[hidden] { display: block; } .sleeve, .tray-head .button, .tray-foot { display: none; }</style></noscript>
+      </div>
+    </section>
+
+    <!-- Closing call to action (same as the homepage) -->
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-inner">
+            <h2 id="cta-heading">Let&rsquo;s talk</h2>
+            <p>Feel free to reach out!</p>
+            <p class="cta-email"><a class="ext icon-mail" href="mailto:crudnew@gmail.com">crudnew@gmail.com<span class="visually-hidden"> (opens your email app)</span></a></p>
+            <div class="hero-actions">
+              <a class="button button-on-accent ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+              <a class="button button-ghost-on-accent ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Glass photo viewer (lightbox replacement) -->
-  <div class="glass-viewer" data-glass-viewer aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="glass-viewer-close" type="button" aria-label="Close viewer">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6L18 18 M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-    </button>
-    <button class="glass-viewer-nav glass-viewer-nav--prev" type="button" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-    </button>
-    <button class="glass-viewer-nav glass-viewer-nav--next" type="button" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-    </button>
-    <figure class="glass-viewer-plate">
-      <img class="glass-viewer-img" src="" alt="" decoding="async">
-      <span class="glass-tile-band" aria-hidden="true"></span>
+  <!-- Photo viewer: a native dialog (focus trap, Esc to close, and the page behind goes inert) -->
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <form method="dialog"><button class="viewer-close" aria-label="Close photo viewer">&times;</button></form>
+    <button type="button" class="viewer-nav viewer-prev" aria-label="Previous photo">&lsaquo;</button>
+    <figure class="viewer-plate">
+      <img class="viewer-img" src="" alt="" decoding="async">
+      <figcaption class="viewer-count" aria-live="polite"></figcaption>
     </figure>
-  </div>
+    <button type="button" class="viewer-nav viewer-next" aria-label="Next photo">&rsaquo;</button>
+  </dialog>
 
-  <footer-component></footer-component>
+  <footer class="site-footer glass">
+    <div class="site-footer-inner">
+      <p class="footer-copy">&copy; 2026 Chris Rudnew</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="button" id="back-to-top">Back to top</button>
+    </div>
+  </footer>
 
-  <!-- Shared layout (header, footer, settings, cursor) -->
-  <script src="./layout.js?v=32"></script>
-
-  <!-- Rising-smoke WebGL animation — identical to index.html (runs for every .liquid-canvas on the page) -->
+  <script src="./v2/header.js"></script>
+  <script src="./v2/about.js"></script>
   <script>
-  document.querySelectorAll('.liquid-canvas').forEach(function (canvas) {
-    if (!canvas) return;
-    const gl = canvas.getContext('webgl2', {
-      alpha: false, antialias: false, premultipliedAlpha: false,
-      powerPreference: 'low-power',
+    document.getElementById('back-to-top').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: motionOk() ? 'smooth' : 'auto' });
     });
-    if (!gl) return;
-
-    const VS = `#version 300 es
-      in vec2 a_pos;
-      void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-    `;
-
-    /* Two background variants share the same hash→noise→fbm→palette pipeline:
-         'liquid' — original domain-warped pools drifting in place.
-         'smoke'  — sparse warm tendrils rising and dissipating upward
-                    (coffee-steam concept; ties to the brown palette origin).
-       Flip USE_SMOKE to switch between them so they can be compared 1:1. */
-    const USE_SMOKE = true;
-
-    const FS_COMMON = `#version 300 es
-      precision highp float;
-      precision highp int;
-      uniform vec2 u_resolution;
-      uniform float u_time;
-      uniform vec2 u_seed;
-      uniform sampler2D u_palette;
-      out vec4 outColor;
-
-      uint hashU(int ix, int iy) {
-        uint x = uint(ix);
-        uint y = uint(iy);
-        uint h = x * 374761393u + y * 668265263u;
-        h = (h ^ (h >> 13u)) * 1274126177u;
-        return h ^ (h >> 16u);
-      }
-      float hash(int ix, int iy) {
-        return float(hashU(ix, iy)) / 4294967295.0;
-      }
-      float noise(vec2 p) {
-        vec2 ip = floor(p);
-        vec2 fp = p - ip;
-        vec2 u = fp * fp * (3.0 - 2.0 * fp);
-        int ix = int(ip.x), iy = int(ip.y);
-        float a = hash(ix,     iy);
-        float b = hash(ix + 1, iy);
-        float c = hash(ix,     iy + 1);
-        float d = hash(ix + 1, iy + 1);
-        return a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y;
-      }
-      float fbm(vec2 p) {
-        return noise(p)       * 0.5000
-             + noise(p * 2.1) * 0.2500
-             + noise(p * 4.3) * 0.1250
-             + noise(p * 8.7) * 0.0625;
-      }
-      float liquid(vec2 p, float t) {
-        float a1 = t * 0.4;
-        float a2 = t * 0.3 + 1.9;
-        float q1x = fbm(p + vec2(cos(a1), sin(a1)) * 0.9);
-        float q1y = fbm(p + vec2(cos(a2), sin(a2)) * 0.9 + vec2(5.2, 1.3));
-        vec2 w = p + 2.8 * vec2(q1x, q1y);
-        float q2x = fbm(w + vec2( sin(t * 0.25), -cos(t * 0.20)) * 0.6);
-        float q2y = fbm(w + vec2(-cos(t * 0.22),  sin(t * 0.28)) * 0.6 + vec2(3.7, 7.1));
-        return fbm(p + 2.4 * vec2(q2x, q2y));
-      }
-
-      /* Softened ridged fbm — folds each octave with 1-|2n-1| (avoids smooth
-         rounded "liquid pool" shapes) but WITHOUT squaring the result, and
-         blended 60/40 with plain fbm. Squaring (an earlier pass) collapsed the
-         ridges into thin high-contrast filaments that read as veins/branches —
-         real smoke has no hard edges anywhere, so this keeps the shape softer
-         and fatter, closer to a blurred wisp than a drawn line. */
-      float fbmRidge(vec2 p) {
-        vec2 p0 = p;
-        float s = 0.0, a = 0.5, w = 0.0;
-        for (int i = 0; i < 4; i++) {
-          float n = 1.0 - abs(2.0 * noise(p) - 1.0);
-          s += a * n; w += a;
-          p *= 2.0; a *= 0.5;
-        }
-        return mix(s / w, fbm(p0), 0.4);
-      }
-
-      /* Rising smoke: sample coords drift downward over time (features appear to
-         rise), a domain-warp adds curl, and the field is read as ridged
-         filaments stretched vertically. Returns raw 0..1 density. */
-      float smoke(vec2 p, float t) {
-        float sway = sin(t * 0.13 + p.y * 0.5) * 0.12;
-        vec2 q = p + vec2(sway, -t * 0.50);
-        float w1 = fbm(q * 0.90 + vec2(0.0,      -t * 0.42));
-        float w2 = fbm(q * 0.90 + vec2(3.3, 1.7) - vec2(0.0,  t * 0.42));
-        vec2 warped = q + 1.30 * vec2(w1 - 0.5, w2 - 0.5);
-        /* Lower frequency than before — bigger, fatter wisps instead of fine
-           stringy detail. */
-        return fbmRidge(warped * vec2(0.95, 0.65));
-      }
-    `;
-
-    const FS_MAIN_LIQUID = `
-      void main() {
-        vec2 uv = gl_FragCoord.xy / u_resolution;
-        float aspect = u_resolution.x / u_resolution.y;
-        float yBoost = max(1.0, 1.6 / aspect);
-        vec2 p = uv * vec2(1.30, 1.00 * yBoost) + u_seed;
-        float v = liquid(p, u_time);
-        v = clamp(v, 0.0, 1.0);
-        v = 0.18 + v * 0.72;
-        outColor = vec4(texture(u_palette, vec2(v, 0.5)).rgb, 1.0);
-      }
-    `;
-
-    const FS_MAIN_SMOKE = `
-      void main() {
-        vec2 uv = gl_FragCoord.xy / u_resolution;
-        float aspect = u_resolution.x / u_resolution.y;
-        float yBoost = max(1.0, 1.6 / aspect);
-        vec2 p = uv * vec2(1.45, 1.05 * yBoost) + u_seed;
-        float d = smoke(p, u_time);
-        /* Wide soft falloff — no hard edge anywhere, so wisps blur into the
-           background gradually instead of reading as drawn lines. */
-        d = smoothstep(0.30, 0.95, d);
-        /* Soften only at the very top so the steam melts out under the header
-           rather than cutting off. (uv.y: 0 bottom → 1 top.) The CSS gradient
-           mask handles the bottom fade. */
-        d *= smoothstep(1.04, 0.78, uv.y);
-        /* Single-color alpha blend — cream base to ONE coffee-brown smoke tone. */
-        vec3 bg       = vec3(0.965, 0.949, 0.925);
-        vec3 smokeCol = vec3(0.58, 0.40, 0.27);
-        /* Cap max density short of 1.0 so the densest wisp stays translucent
-           coffee-haze rather than a flat opaque patch. */
-        vec3 col = mix(bg, smokeCol, d * 0.88);
-        outColor = vec4(col, 1.0);
-      }
-    `;
-
-    const FS = FS_COMMON + (USE_SMOKE ? FS_MAIN_SMOKE : FS_MAIN_LIQUID);
-
-    function compile(type, src) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        console.error(gl.getShaderInfoLog(s)); return null;
-      }
-      return s;
-    }
-    const vs = compile(gl.VERTEX_SHADER, VS);
-    const fs = compile(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return;
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.error(gl.getProgramInfoLog(prog)); return;
-    }
-    gl.useProgram(prog);
-
-    const vbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-      -1, -1,  1, -1, -1,  1,
-      -1,  1,  1, -1,  1,  1,
-    ]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    const PAL = new Uint8Array([
-       62, 40, 22,255,  80, 54, 30,255, 100, 70, 42,255, 124, 90, 58,255,
-      146,110, 76,255, 166,130, 96,255, 186,152,118,255, 208,178,148,255,
-      226,204,178,255, 238,218,196,255, 244,230,212,255, 228,206,178,255,
-      172,136,100,255,
-    ]);
-    const tex = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 13, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, PAL);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-    const uRes  = gl.getUniformLocation(prog, 'u_resolution');
-    const uTime = gl.getUniformLocation(prog, 'u_time');
-    const uSeed = gl.getUniformLocation(prog, 'u_seed');
-    gl.uniform1i(gl.getUniformLocation(prog, 'u_palette'), 0);
-    gl.uniform2f(uSeed, 58.0, 41.0);
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.round(canvas.offsetWidth  * dpr));
-      const h = Math.max(1, Math.round(canvas.offsetHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w; canvas.height = h;
-      }
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, w, h);
-    }
-    function render(t) {
-      gl.uniform1f(uTime, t);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-    }
-
-    resize();
-
-    if (typeof motionOk === 'function' && !motionOk()) {
-      requestAnimationFrame(() => {
-        render(0.0);
-        new ResizeObserver(() => { resize(); render(0.0); }).observe(canvas);
-      });
-      return;
-    }
-
-    let _rafId = 0;
-    let _running = false;
-    let _visible = !document.hidden;
-    let _inView = true;
-    let _resizeNeeded = false;
-
-    function tick(now) {
-      if (!_running) { _rafId = 0; return; }
-      if (_resizeNeeded) { _resizeNeeded = false; resize(); }
-      render(now * 0.00028);
-      _rafId = requestAnimationFrame(tick);
-    }
-    function start() {
-      if (_running) return;
-      _running = true;
-      _rafId = requestAnimationFrame(tick);
-    }
-    function stop() {
-      _running = false;
-      if (_rafId) cancelAnimationFrame(_rafId);
-      _rafId = 0;
-    }
-    function update() {
-      if (_visible && _inView) start(); else stop();
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      _visible = !document.hidden;
-      update();
-    });
-
-    new IntersectionObserver(entries => {
-      _inView = entries[0].isIntersecting;
-      update();
-    }, { rootMargin: '50px' }).observe(canvas);
-
-    new ResizeObserver(() => {
-      if (_running) {
-        _resizeNeeded = true;
-      } else {
-        resize();
-        render(performance.now() * 0.00028);
-      }
-    }).observe(canvas);
-
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); });
-
-    update();
-  });
-  </script>
-
-  <!-- GSAP + ScrollTrigger (locally bundled — no CDN round-trips) -->
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="./anim-io.js?v=2"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    /* Drop the FOUC pre-hide class before any tween reads computed styles —
-       gsap.from() would otherwise record the hidden state as its destination. */
-    document.documentElement.classList.remove('pre-anim');
-    const mm = gsap.matchMedia();
-
-    addCursorHover('.about-card, .reflection-card');
-
-    /* ==================== HERO SHEEN + 3D TILT ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      const backdrop = document.querySelector('.hero-text-backdrop');
-      const sheen    = document.querySelector('.hero-sheen-follow');
-      if (!backdrop || !sheen) return;
-      const TILT_MAX = 2;
-      gsap.set(backdrop, { transformPerspective: 1200, transformOrigin: '50% 50%' });
-      const rxTo = gsap.quickTo(backdrop, 'rotationX', { duration: 0.7, ease: 'power3.out' });
-      const ryTo = gsap.quickTo(backdrop, 'rotationY', { duration: 0.7, ease: 'power3.out' });
-      const setSheenPos = (nx, ny) => { sheen.style.setProperty('--sx', (nx*100)+'%'); sheen.style.setProperty('--sy', (ny*100)+'%'); };
-      function onMove(e)  { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); }
-      function onEnter(e) { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); gsap.to(sheen,{opacity:1,duration:0.5,ease:'power2.out'}); }
-      function onLeave()  { gsap.to(sheen,{opacity:0,duration:0.7,ease:'power3.out'}); rxTo(0); ryTo(0); }
-      backdrop.addEventListener('mousemove', onMove);
-      backdrop.addEventListener('mouseenter', onEnter);
-      backdrop.addEventListener('mouseleave', onLeave);
-    });
-
-    /* ==================== HERO ENTRANCE ==================== */
-    if (motionOk()) {
-      gsap.set('.hero-bg-zone', { opacity: 0 });
-      gsap.set('.hero', { opacity: 0, y: 60 });
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to('.hero-bg-zone', { opacity: 1, duration: 1.2, delay: 0.1 })
-        .to('.hero', { y: 0, opacity: 1, duration: 1 }, '<+0.1')
-        .from('.about-status-chip', { y: 20, opacity: 0, duration: 0.6 }, '-=0.55')
-        .from('.hero h1',       { y: 40, opacity: 0, duration: 0.8 }, '-=0.45')
-        .to('.underline-draw',  { width: '100%', duration: 0.9, ease: 'power2.inOut' }, '-=0.25');
-    }
-
-    /* ==================== DESKTOP SCROLL ANIMATIONS ==================== */
-    /* Handled by anim-io.js (CSS @keyframes + IntersectionObserver).
-       Zero per-frame JS — GPU-composited transform/opacity only. */
-
-    /* ==================== HERO PARALLAX ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      gsap.to('.hero-wrapper', {
-        yPercent: -4, ease: 'none',
-        scrollTrigger: { trigger: '.hero-wrapper', start: 'top top', end: 'bottom top', scrub: 1.5 }
-      });
-    });
-  </script>
-
-  <!-- ==================== GLASS GALLERY: sheen + viewer ==================== -->
-  <script>
-  (function () {
-    const grid    = document.querySelector('[data-glass-grid]');
-    const viewer  = document.querySelector('[data-glass-viewer]');
-    if (!grid || !viewer) return;
-
-    const tiles   = Array.from(grid.querySelectorAll('.glass-tile'));
-    const vImg    = viewer.querySelector('.glass-viewer-img');
-    const vClose  = viewer.querySelector('.glass-viewer-close');
-    const vPrev   = viewer.querySelector('.glass-viewer-nav--prev');
-    const vNext   = viewer.querySelector('.glass-viewer-nav--next');
-
-    const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = -1, lastFocus = null;
-
-    /* ---------- Cursor-reactive sheen ---------- */
-    if (motionOK && window.matchMedia('(hover: hover)').matches) {
-      tiles.forEach(tile => {
-        let raf = 0;
-        const onMove = (e) => {
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            const r = tile.getBoundingClientRect();
-            const x = ((e.clientX - r.left) / r.width)  * 100;
-            const y = ((e.clientY - r.top)  / r.height) * 100;
-            tile.style.setProperty('--sheen-x', x + '%');
-            tile.style.setProperty('--sheen-y', y + '%');
-            raf = 0;
-          });
-        };
-        tile.addEventListener('pointerenter', () => tile.addEventListener('pointermove', onMove));
-        tile.addEventListener('pointerleave', () => {
-          tile.removeEventListener('pointermove', onMove);
-          tile.style.removeProperty('--sheen-x');
-          tile.style.removeProperty('--sheen-y');
-        });
-      });
-    }
-
-    /* ---------- Viewer ---------- */
-    const getFullSrc = (tileImg) => tileImg.src.replace(/\.webp$/, '-full.webp');
-    const getAlt     = (tileImg) => tileImg.alt || '';
-
-    function open(idx) {
-      current = idx;
-      const tile = tiles[idx];
-      const img  = tile.querySelector('img');
-      vImg.src = getFullSrc(img);
-      vImg.alt = getAlt(img);
-      lastFocus = document.activeElement;
-      viewer.classList.add('is-open');
-      viewer.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      // focus close button for keyboard users
-      requestAnimationFrame(() => vClose.focus());
-    }
-    function close() {
-      viewer.classList.remove('is-open');
-      viewer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-      current = -1;
-    }
-    function step(delta) {
-      if (current < 0) return;
-      const next = (current + delta + tiles.length) % tiles.length;
-      open(next);
-    }
-
-    tiles.forEach((t, i) => t.addEventListener('click', () => open(i)));
-    vClose.addEventListener('click', close);
-    vPrev .addEventListener('click', () => step(-1));
-    vNext .addEventListener('click', () => step( 1));
-    viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
-
-    document.addEventListener('keydown', (e) => {
-      if (!viewer.classList.contains('is-open')) return;
-      if (e.key === 'Escape')      { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); step( 1); }
-    });
-
-    /* ---------- Collapse / expand toggle ---------- */
-    const collapsible = document.querySelector('[data-glass-collapsible]');
-    const toggleBtns  = document.querySelectorAll('[data-glass-toggle]');
-    const veilBtn     = collapsible ? collapsible.querySelector('.glass-gallery-veil') : null;
-    const pane        = collapsible ? collapsible.querySelector('.glass-gallery-pane') : null;
-
-    if (collapsible && toggleBtns.length && pane) {
-      const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const handleToggle = () => {
-        const wasExpanded = collapsible.classList.contains('is-expanded');
-
-        // If collapsing — kick off the scroll FIRST so it runs in parallel with the shrink
-        if (wasExpanded) {
-          const targetTop = collapsible.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top: targetTop, behavior: motionReduced ? 'auto' : 'smooth' });
-        }
-
-        const expanded = collapsible.classList.toggle('is-expanded');
-        if (veilBtn) veilBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-
-        if (expanded && !motionReduced && typeof gsap !== 'undefined') {
-          // Cascade-stagger the tiles that were previously clipped — slower for "flowy" feel
-          const clipEl = collapsible.querySelector('.glass-gallery-clip');
-          const collapsedH = parseInt(getComputedStyle(clipEl || pane).maxHeight) || 0;
-          const newlyVisible = tiles.filter(t => t.offsetTop >= collapsedH - 40);
-          if (newlyVisible.length) {
-            gsap.fromTo(newlyVisible,
-              { y: 22, scale: 0.975 },
-              { y: 0, scale: 1, duration: 1.25, stagger: 0.045, ease: 'expo.out', delay: 0.4, clearProps: 'transform' }
-            );
-          }
-        }
-      };
-
-      toggleBtns.forEach(btn => btn.addEventListener('click', handleToggle));
-    }
-  })();
   </script>
 
 </body>

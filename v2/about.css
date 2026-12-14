@@ -1,0 +1,330 @@
+/* ============================================================
+   v2/about.css — About page. Builds on home.css (hero, section heads,
+   .about-panel, .cta) and adds only what this page needs.
+   Load order: tokens.css, base.css, header.css, footer.css, home.css, about.css
+============================================================ */
+
+/* Shorter hero: same sky and glows, less room below the text */
+.hero--compact { --fade: clamp(150px, 18vw, 230px); }
+.hero--compact h1 { max-width: none; }
+
+/* Small uppercase label, shared with the homepage panels */
+.label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Glass without the frame, for halves of a joined card */
+.bio-text {
+  background-color: var(--glass-tint);
+  background-image: var(--glass-fill);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+
+/* ============================================================
+   BIO — one card: portrait flush against the text, split by a hairline
+   (same construction as the homepage project cards)
+============================================================ */
+.bio-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+.bio-photo {
+  position: relative;
+  isolation: isolate;
+  min-height: 420px;
+  background: var(--window-tint);
+  box-shadow: inset 0 0 36px var(--window-shade);
+}
+.bio-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.bio-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(24px, 4vw, 52px);
+  border-left: 1px solid var(--glass-line);
+}
+.bio-text h2 { margin: 0; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.01em; }
+.bio-text p { margin: 0; max-width: 60ch; }
+.bio-text .label { margin-top: 6px; }
+[data-contrast="high"] .bio-card { border-color: var(--border); box-shadow: none; }
+[data-contrast="high"] .bio-text { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .bio-text { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ============================================================
+   WHY ME — reuses .about-panel; adds list styling
+============================================================ */
+.about-col p { margin: 0; }
+.about-col p + p { margin-top: 10px; }
+.about-col h3 { margin-bottom: 4px; }
+.about-list { margin: 0; padding-left: 1.1em; }
+.about-list li + li { margin-top: 10px; }
+.about-list li::marker { color: var(--text-muted); }
+
+/* ============================================================
+   THE HUMAN PART — a text panel and a fun-fact panel, side by side
+============================================================ */
+.human-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  align-items: stretch;
+}
+.human-text,
+.fact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 3.4vw, 44px);
+}
+.human-text p,
+.fact-card p { margin: 0; }
+.fact-card h3 { margin: 0; font-size: clamp(26px, 2.8vw, 34px); }
+
+/* ============================================================
+   PHOTO WINDOW — photos behind frosted glass. The frost clears in a soft circle
+   around the pointer (about.js moves it); activating it opens every photo.
+============================================================ */
+.sleeve {
+  --band: 84px;   /* height of the label strip */
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: clamp(240px, 30vw, 320px);
+  margin-top: clamp(32px, 4.4vw, 52px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sleeve-photos {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+.sleeve-photos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.sleeve-frost {
+  --x: 50%;
+  --y: 40%;
+  --r: 0px;       /* radius of the cleared circle */
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--bg) 72%, transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--bg) 48%, transparent), color-mix(in srgb, var(--bg) 26%, transparent));
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) * 0.55), #000 var(--r));
+  mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--r) * 0.55), #000 var(--r));
+}
+.sleeve-front {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--band);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 0 clamp(18px, 3vw, 32px);
+}
+.sleeve-title { font-family: var(--font-heading); font-size: clamp(26px, 2.8vw, 34px); line-height: 1.2; }
+/* A soft halo keeps the label readable over a cleared patch */
+.sleeve .sleeve-title { text-shadow: 0 0 2px var(--bg), 0 0 5px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg), 0 0 14px var(--bg), 0 0 24px var(--bg); }
+.sleeve-cta { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.sleeve:hover .sleeve-cta { background: var(--text); color: var(--bg); }
+.sleeve:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* No pointer to defrost with: a lighter frost lets the photos read through */
+@media (hover: none) {
+  .sleeve-frost { -webkit-backdrop-filter: blur(6px) saturate(1.4); backdrop-filter: blur(6px) saturate(1.4); }
+}
+/* Where frost is unwanted or unavailable: clear photos, solid label strip */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sleeve-frost { display: none; }
+  .sleeve-front { background: var(--bg); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sleeve-frost { display: none; }
+  .sleeve-front { background: var(--bg); }
+}
+[data-contrast="high"] .sleeve { border-color: var(--border); box-shadow: none; }
+[data-contrast="high"] .sleeve-frost { display: none; }
+[data-contrast="high"] .sleeve-front { background: var(--bg); }
+.sleeve[hidden] { display: none; }
+
+/* ---- Opened: a glass panel holding every photo ---- */
+.photo-tray {
+  margin-top: clamp(32px, 4.4vw, 52px);
+  padding: clamp(14px, 2.4vw, 28px);
+  scroll-margin-top: 84px;   /* clear the sticky header */
+}
+.photo-tray[hidden] { display: none; }
+.tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+.tray-head h3 { margin: 0; }
+.tray-head h3:focus { outline: none; }   /* focus lands here only so it is announced */
+.tray-count { font-family: var(--font-body); font-size: 15px; opacity: 0.75; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px solid #FFFFFF;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+}
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Close stays in reach at the bottom of the screen while the photos scroll */
+.tray-foot {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(14px, 2vw, 22px);
+  pointer-events: none;
+}
+.tray-foot .button { pointer-events: auto; background: var(--bg); box-shadow: var(--shadow-md); }
+.tray-foot .button:hover { background: var(--text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .photo img { transition: scale 0.5s var(--ease); }
+  :root:not([data-motion="reduced"]) .photo:hover img { scale: 1.04; }
+}
+[data-contrast="high"] .photo { border-color: var(--border); box-shadow: none; }
+
+/* ============================================================
+   VIEWER — native <dialog>. Opaque enough that the photo is the focus.
+============================================================ */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+  padding: clamp(16px, 4vw, 48px);
+  box-sizing: border-box;
+}
+.viewer::backdrop {
+  background: rgba(20, 10, 5, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.viewer form { display: contents; }
+.viewer-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-height: 100%;
+  margin: 0;
+}
+.viewer-img {
+  max-width: 100%;
+  max-height: calc(100dvh - clamp(32px, 8vw, 96px) - 40px);
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.viewer-count { font-size: 14px; letter-spacing: 0.04em; }
+.viewer-close,
+.viewer-nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-btn);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.viewer-close { position: fixed; top: clamp(12px, 2vw, 24px); right: clamp(12px, 2vw, 24px); }
+.viewer-close:hover,
+.viewer-nav:hover { background: #FFFFFF; color: #2B150D; }
+.viewer :focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .bio-card { grid-template-columns: minmax(0, 1fr); }
+  .bio-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .bio-photo img { object-position: center 18%; }
+  .bio-text { border-left: 0; border-top: 1px solid var(--glass-line); }
+  .human-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .sleeve-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sleeve-photos img:nth-child(n + 7) { display: none; }
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .photo { border-width: 2px; border-radius: var(--radius-sm); }
+  .photo-grid li:last-child { grid-column: 1 / -1; }   /* 25 leaves one over: let it run full width */
+  .photo-grid li:last-child .photo { aspect-ratio: 16 / 7; }
+  .viewer[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .viewer-prev, .viewer-next { grid-row: 2; }
+  .viewer-prev { justify-self: start; }
+  .viewer-next { justify-self: end; }
+  .viewer-plate { grid-row: 1; }
+}

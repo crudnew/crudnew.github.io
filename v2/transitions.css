@@ -1,0 +1,25 @@
+/* ============================================================
+   v2/transitions.css — page changes, shared by every page.
+   Moving between pages cross-fades (cross-document view transition) while the
+   new page's content rises into place. Where the header and background match on
+   both pages, they read as staying still. Old and new must share one duration
+   and easing, or matching areas flash halfway through. The rise also plays on a
+   first visit. Browsers without support load the page as usual.
+============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: ease;
+  }
+  :root:not([data-motion="reduced"]) main {
+    animation: page-rise 280ms cubic-bezier(0, 0, 0.2, 1) backwards;
+  }
+  @keyframes page-rise { from { translate: 0 10px; } }
+}
+/* Display switch set to reduce motion: swap pages with no fade */
+:root[data-motion="reduced"]::view-transition-group(*),
+:root[data-motion="reduced"]::view-transition-old(*),
+:root[data-motion="reduced"]::view-transition-new(*) { animation: none !important; }

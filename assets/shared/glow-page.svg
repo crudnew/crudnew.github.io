@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <!-- Shape of the soft glows on the page backdrop. Used as a mask: the color comes from the glow color token. -->
+  <filter id="soft" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2600" height="2000">
+    <feGaussianBlur stdDeviation="70"/>
+  </filter>
+  <g filter="url(#soft)">
+    <path d="M1150 -90C1400 -170 1740 20 1710 270C1690 440 1510 330 1400 430C1270 540 1170 400 1220 270C1260 160 1030 30 1150 -90Z"/>
+    <path fill-opacity=".85" d="M-140 400C60 330 230 460 180 600C140 720 370 720 380 870C390 1040 110 1130 -100 1050Z"/>
+    <path fill-opacity=".7" d="M960 1100C1010 900 1200 930 1300 830C1430 700 1650 750 1740 910L1740 1120Z"/>
+  </g>
+</svg>

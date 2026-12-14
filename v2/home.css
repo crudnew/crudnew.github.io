@@ -1,0 +1,407 @@
+/* ============================================================
+   v2/home.css — homepage layout and components.
+   Colors come only from tokens.css. Running text sits either on the hero sky
+   (white, over the darker stops), on a glass surface, or on the closing band.
+   Load order: tokens.css, base.css, header.css, footer.css, home.css
+============================================================ */
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { padding-block: clamp(40px, 6vw, 80px); }
+
+.section-head { margin-bottom: clamp(20px, 3vw, 32px); }
+.section-head h2 { margin: 0; font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.01em; }
+
+/* ============================================================
+   HERO — Air-style: a full-bleed gradient, one big headline, grainy glows.
+   Slides up under the frosted header. White text only ever sits on the
+   darker part of the gradient; the bottom fades out into the page.
+============================================================ */
+.hero {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--header-height) * -1);
+  --fade: clamp(210px, 25vw, 320px);   /* empty space under the text, where it fades out */
+  padding: calc(var(--header-height) + clamp(48px, 8vw, 104px)) 0 var(--fade);
+  text-align: center;
+  color: var(--on-accent);
+  /* The fade into the page follows an S-curve, so it has no visible start or end */
+  background: linear-gradient(180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) calc(100% - var(--fade) * 1.5),
+    var(--sky-3) calc(100% - var(--fade)),
+    color-mix(in srgb, var(--sky-3) 97%, transparent) calc(100% - var(--fade) * 0.9),
+    color-mix(in srgb, var(--sky-3) 90%, transparent) calc(100% - var(--fade) * 0.8),
+    color-mix(in srgb, var(--sky-3) 78%, transparent) calc(100% - var(--fade) * 0.7),
+    color-mix(in srgb, var(--sky-3) 65%, transparent) calc(100% - var(--fade) * 0.6),
+    color-mix(in srgb, var(--sky-3) 50%, transparent) calc(100% - var(--fade) * 0.5),
+    color-mix(in srgb, var(--sky-3) 35%, transparent) calc(100% - var(--fade) * 0.4),
+    color-mix(in srgb, var(--sky-3) 22%, transparent) calc(100% - var(--fade) * 0.3),
+    color-mix(in srgb, var(--sky-3) 10%, transparent) calc(100% - var(--fade) * 0.2),
+    color-mix(in srgb, var(--sky-3) 3%, transparent) calc(100% - var(--fade) * 0.1),
+    transparent 100%);
+  overflow-x: clip;
+}
+[data-contrast="high"] .hero { background: #3A1D12; }
+
+/* Soft, uneven glows at the edges of the hero (never behind the text block),
+   plus a layer of light grain */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before { background: var(--glow-hero); }
+.hero::after {
+  background-image: var(--grain-light);
+  background-size: 200px 200px;
+  opacity: 0.14;
+}
+.hero::before,
+.hero::after {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgba(0, 0, 0, 0.78) calc(100% - var(--fade) * 0.7), rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.3), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade)), rgba(0, 0, 0, 0.78) calc(100% - var(--fade) * 0.7), rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.3), transparent 100%);
+}
+/* The glow is cut to its shape and also fades out with the hero */
+.hero::before {
+  -webkit-mask-image: url("../assets/shared/glow-hero.svg"), linear-gradient(180deg, #000 calc(100% - var(--fade)), rgba(0, 0, 0, 0.78) calc(100% - var(--fade) * 0.7), rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.3), transparent 100%);
+  mask-image: url("../assets/shared/glow-hero.svg"), linear-gradient(180deg, #000 calc(100% - var(--fade)), rgba(0, 0, 0, 0.78) calc(100% - var(--fade) * 0.7), rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.3), transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+[data-contrast="high"] .hero::before,
+[data-contrast="high"] .hero::after { display: none; }
+
+/* While a click ripple runs (ripple.js), a canvas draws these same layers,
+   bent. ripple.js repeats the gradient and mask stops above: change both. */
+.hero-ripple {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero.is-rippling { background: none; }
+.hero.is-rippling::before,
+.hero.is-rippling::after { display: none; }
+.hero.is-rippling .hero-ripple { display: block; }
+
+.hero :focus-visible { outline-color: var(--on-accent); }
+.hero a:not(.button) { color: inherit; }
+
+.eyebrow {
+  margin: 0 0 clamp(16px, 2.4vw, 28px);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow .sep { margin: 0 0.7em; opacity: 0.6; }
+.hero h1 {
+  margin: 0 auto;
+  max-width: 18ch;
+  font-size: clamp(42px, 7vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(25, 10, 4, 0.35);
+}
+.lede {
+  max-width: 50ch;
+  margin: clamp(18px, 2.6vw, 30px) auto 0;
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 3vw, 36px); }
+
+/* Quick facts: plain text under a hairline (nothing boxed, nothing clickable-looking) */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 0;
+  max-width: 62rem;
+  margin: clamp(32px, 4.4vw, 52px) auto 0;
+  padding: clamp(16px, 2vw, 22px) 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  list-style: none;
+}
+.facts li { padding: 0 20px; font-size: 15px; }
+.facts li + li { border-left: 1px solid rgba(255, 255, 255, 0.4); }
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   SELECTED WORK — bento: featured cards span the row, two sit side by side
+============================================================ */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-grid > li { display: grid; }
+.work-grid > li.wide { grid-column: 1 / -1; }
+
+/* One card = one object: a single outline, radius and shadow, with the clear
+   window and the frosted info panel sitting flush inside it, split by a hairline.
+   The card has no fill of its own (the glass is on the info panel only), so the
+   window still shows the backdrop straight through. */
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-areas: "media" "info";
+  grid-template-rows: auto 1fr;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+[data-contrast="high"] .project-card { border-color: var(--border); box-shadow: none; }
+
+/* The glass lives on a card-level layer that fills the info cell (a pseudo-element
+   is a grid item too). It can't sit on .project-info itself: backdrop-filter would
+   make that panel the anchor for the stretched link and shrink the click area. */
+.project-card::before {
+  content: "";
+  grid-area: info;
+  z-index: -1;
+  background-color: var(--glass-tint);
+  background-image: var(--glass-fill);
+  border-top: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+.wide .project-card::before { border-top: 0; border-right: 1px solid var(--glass-line); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .project-card::before { background: var(--bg); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .project-card::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+[data-contrast="high"] .project-card::before {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.wide .project-card {
+  grid-template-areas: "info media";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: auto;
+}
+
+.project-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 40px);
+}
+.project-meta {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.project-info h3 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -0.01em; }
+.project-blurb { margin: 0; max-width: 48ch; }
+
+/* Tags are plain text with thin dividers, so they never look like buttons */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.tags li { margin-right: 0.9em; padding-right: 0.9em; border-right: 1px solid var(--glass-line); }
+.tags li:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
+
+/* Whole card is one link: the button's ::after stretches over the card */
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.card-link:focus-visible { outline: none; }
+.card-link:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -6px; border-radius: var(--radius-lg); }   /* inset: the card clips anything outside it */
+.project-card:hover .card-link { background: var(--text); color: var(--bg); }
+
+/* Window: clear glass, flush with the card edges. No fill of its own beyond a
+   faint tint, so the grainy backdrop shows through; the screens live inside it,
+   and a soft inner shade makes it read as recessed. */
+.project-media {
+  grid-area: media;
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--window-tint);
+  box-shadow: inset 0 0 36px var(--window-shade);
+}
+.wide .project-media { min-height: 400px; }
+[data-contrast="high"] .project-media { box-shadow: none; background: var(--bg); }
+
+/* Without JS (or before the sprite is ready): the screens sit still, slightly tilted */
+.project-media img {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  width: min(70%, 380px);
+  height: auto;
+  transform: translateX(-50%) rotate(-6deg);
+  z-index: 1;
+}
+.wide .project-media img { width: min(74%, 430px); }
+
+/* Looping screens (set up by loop.js). The sprite is a seamless vertical strip
+   of phone screens, tiled and tilted. It is oversized so the tilt never shows a
+   corner, and one extra tile tall so a full-tile slide never runs out. */
+.project-media.is-looping img { opacity: 0; pointer-events: none; }
+.project-media.is-looping::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: calc(200% + var(--tile));
+  pointer-events: none;
+  background-image: var(--sprite);
+  background-repeat: repeat-y;
+  background-size: var(--sw) var(--sh);
+  background-position: center 0;
+  transform: rotate(-18deg);
+  transform-origin: 50% calc(50% - var(--tile) / 2);   /* rotate about the window's centre */
+}
+
+/* Hover (or keyboard focus) on the card scrolls the screens, one tile per loop.
+   Off entirely for reduced motion; on touch they simply stay put. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .project-media.is-looping::before {
+    animation: phones-scroll var(--dur, 20s) linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+  :root:not([data-motion="reduced"]) .project-card:hover .project-media.is-looping::before,
+  :root:not([data-motion="reduced"]) .project-card:has(.card-link:focus-visible) .project-media.is-looping::before {
+    animation-play-state: running;
+  }
+}
+@keyframes phones-scroll {
+  from { transform: rotate(-18deg) translateY(0); }
+  to   { transform: rotate(-18deg) translateY(calc(-1 * var(--tile))); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :root:not([data-motion="reduced"]) .project-card { transition: translate 0.4s var(--ease); }
+  :root:not([data-motion="reduced"]) .project-card:hover { translate: 0 -4px; }
+}
+
+/* ============================================================
+   BACKGROUND — one glass panel split into columns
+============================================================ */
+.about-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(8px, 1.4vw, 16px);
+}
+.about-panel--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(20px, 2.6vw, 34px);
+}
+.about-col + .about-col { border-left: 1px solid var(--glass-line); }
+.about-col .label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.about-col h3 { margin: 0; font-size: clamp(24px, 2.4vw, 30px); }
+.about-col .place { margin: 0; color: var(--text-muted); font-size: 15px; }
+.about-col p:last-child { margin: 8px 0 0; }
+
+/* ============================================================
+   CLOSING BAND — espresso to chestnut, white text, a soft glow in the corner
+============================================================ */
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 80px);
+  border-radius: var(--radius-lg);
+  background:
+    /* fixed colors (not theme tokens) so the white text on top keeps AA in both themes */
+    radial-gradient(46% 90% at 100% 110%, rgba(255, 255, 255, 0.18), transparent 70%),
+    linear-gradient(120deg, var(--cta-1), var(--cta-2) 58%, var(--cta-3));
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-lg);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 34rem; }
+.cta h2 { margin: 0 0 8px; font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.01em; text-wrap: balance; }
+.cta p { margin: 0; font-size: clamp(18px, 2vw, 22px); }
+.cta .cta-email {
+  margin-top: 16px;
+  font-size: clamp(16px, 4.6vw, 19px);   /* small enough that address + icons stay on one line */
+}
+.cta-email a { white-space: nowrap; color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cta-email a:hover { text-decoration-thickness: 2px; }
+.cta .hero-actions { justify-content: flex-start; }
+.cta :focus-visible { outline-color: var(--on-accent); }
+
+/* Buttons placed on the hero sky or the closing band */
+.button-on-accent { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.button-on-accent:hover { background: transparent; color: var(--on-accent); }
+.button-ghost-on-accent { background: transparent; border-color: var(--on-accent); color: var(--on-accent); }
+.button-ghost-on-accent:hover { background: var(--on-accent); color: var(--accent); }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .wide .project-card {
+    grid-template-areas: "media" "info";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wide .project-media { min-height: 320px; }
+  .wide .project-card::before { border-right: 0; border-top: 1px solid var(--glass-line); }
+  .about-panel { grid-template-columns: minmax(0, 1fr); }
+  .about-col + .about-col { border-left: 0; border-top: 1px solid var(--glass-line); }
+}
+@media (max-width: 700px) {
+  .facts { flex-direction: column; align-items: center; gap: 6px; }
+  .facts li { padding: 0; }
+  .facts li + li { border-left: 0; }
+}

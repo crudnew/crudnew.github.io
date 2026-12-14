@@ -2,49 +2,107 @@
    tokens.css — design tokens for the alt-version homepage
 
    Edit the BASE tokens in the first block of each theme.
-   Everything below "Derived tokens" is computed from them, so a
-   theme only ever needs to redefine a handful of values.
+   Everything below "Derived tokens" is computed from them.
+
+   Look: Air-inspired structure, one warm family: browns and creams. An espresso-
+   to-chestnut hero with big type and grainy amber glows, then cream behind glass
+   cards. Crisp small-radius controls, no pills.
 
    Themes are switched by attributes on <html>, set by the Display menu:
      data-theme="light | dark"      data-contrast="normal | high"
-   Load this file BEFORE header.css.
+   Load this file BEFORE base.css.
 ============================================================ */
 
-/* ---- Base tokens — light (default) ---- */
+/* ---- Base tokens — light (default): cream ---- */
 :root {
   --bg:         #F1E6D2;   /* cream */
   --text:       #2B150D;   /* warm umber */
-  --text-muted: #5E4136;   /* dates, tags, secondary lines */
+  --text-muted: #4E352B;   /* secondary lines; AA on glass over the stage */
+  --accent:     #3A1D12;   /* deep brown: text on the white buttons placed on the hero/band */
+  --on-accent:  #FFFFFF;   /* text placed on the hero or the closing band */
   --focus:      #2B150D;   /* keyboard focus ring */
-  --border:     color-mix(in srgb, var(--text) 28%, transparent);
+  --signal:     #7A4A24;   /* the little "available" dot (on glass) */
+  --border:     color-mix(in srgb, var(--text) 30%, transparent);
 
   --font-heading: 'Old Standard TT', Georgia, 'Times New Roman', serif;   /* 400 only */
   --font-body:    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --shadow-sm: 0 2px 8px  rgba(43, 21, 13, 0.10);
-  --shadow-md: 0 8px 28px rgba(43, 21, 13, 0.14);
-  --shadow-lg: 0 24px 56px rgba(43, 21, 13, 0.18);
+  --shadow-md: 0 10px 34px rgba(43, 21, 13, 0.16);
+  --shadow-lg: 0 28px 64px rgba(43, 21, 13, 0.22);
+
+  /* Hero (top to bottom): espresso into warm chestnut. White text sits on all
+     three stops; the bottom fades to transparent over the page stage. */
+  --sky-1: #24120B;
+  --sky-2: #3F2418;
+  --sky-3: #5E3A28;
+
+  /* Stage behind the glass cards: four grainy gradient blobs (amber, sienna,
+     butter, tan) on cream. Bold enough that glass has something to bend. */
+  --glow:      #E6CDA8;   /* page backdrop: one step deeper than the cream */
+  --glow-hero: #734A33;   /* hero: one step lighter than the dark brown */
+
+  /* Glass: a tint under a diagonal sheen. Text contrast is checked against these. */
+  --glass-tint:   rgba(255, 255, 255, 0);
+  --glass-fill:   linear-gradient(135deg, rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.48));
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-hi:     rgba(255, 255, 255, 0.9);    /* top-edge highlight */
+  --glass-line:   color-mix(in srgb, var(--text) 14%, transparent);   /* dividers inside glass */
+
+  /* Clear "windows" (project previews): barely-there tint, recessed edge shading */
+  --window-tint:  rgba(255, 255, 255, 0.12);
+  --window-shade: rgba(43, 21, 13, 0.18);
+
+  /* Closing band (same in both themes) */
+  --cta-1: #24120B;
+  --cta-2: #4A2B1C;
+  --cta-3: #5E3D2B;
+
+  --grain-opacity: 0.16;
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");   /* light specks, for the dark hero in both themes */
+  /* Static noise tile (SVG turbulence): dark specks on light themes, light specks on dark */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- Base tokens — dark ---- */
+/* ---- Base tokens — dark: deep umber ---- */
 [data-theme="dark"] {
-  --bg:         #1F0F09;   /* deep umber */
-  --text:       #F1E6D2;   /* cream */
-  --text-muted: #C2B39C;
+  --bg:         #1A0E09;
+  --text:       #F1E6D2;
+  --text-muted: #E2D4BC;
   --focus:      #F1E6D2;
+  --signal:     #D9A66B;
 
-  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.30);
-  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.46);
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 34px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
+
+  --sky-1: #120A06;
+  --sky-2: #2E1A10;
+  --sky-3: #523222;
+
+  --glow:      #2F1C0E;
+  --glow-hero: #5C3924;
+
+  --glass-tint:   rgba(26, 14, 9, 0.55);
+  --glass-fill:   linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-hi:     rgba(255, 255, 255, 0.35);
+
+  --window-tint:  rgba(255, 255, 255, 0.05);
+  --window-shade: rgba(0, 0, 0, 0.45);
+
+  --grain-opacity: 0.14;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- Base tokens — high contrast ---- */
+/* ---- Base tokens — high contrast: flat, no decoration ---- */
 [data-contrast="high"] {
   --bg:         #FFFFFF;
   --text:       #000000;
   --text-muted: #000000;
   --focus:      #000000;
   --border:     #000000;
+  --glass-line: #000000;
 }
 [data-theme="dark"][data-contrast="high"] {
   --bg:         #000000;
@@ -52,16 +110,14 @@
   --text-muted: #FFFFFF;
   --focus:      #FFFFFF;
   --border:     #FFFFFF;
+  --glass-line: #FFFFFF;
 }
 
-/* ---- Derived tokens (do not edit per theme) ----
-   Names below are the ones header.css already uses; they just point at the
-   base tokens above, so the header follows every theme automatically. */
+/* ---- Derived tokens (do not edit per theme) ---- */
 :root {
   --text-primary:   var(--text);
   --text-secondary: var(--text-muted);
   --accent-text:    var(--text);
-  --accent:         var(--text-muted);
   --accent-btn-bg:  var(--text);
   --surface-solid:  var(--bg);
   --surface:        color-mix(in srgb, var(--bg) 85%, transparent);
@@ -72,9 +128,11 @@
   --accent-lighter: color-mix(in srgb, var(--text) 7%, transparent);
   --focus-color:    var(--focus);
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  /* Shape system: crisp, small radii on controls; larger only on big surfaces. No pills. */
+  --radius-btn: 8px;    /* buttons, inputs */
+  --radius-sm: 8px;
+  --radius-md: 12px;    /* menus, small panels */
+  --radius-lg: 20px;    /* cards, closing band */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-clearance: 140px;   /* space reserved under the fixed header */
+  --header-height: 64px;   /* sticky header bar height (also anchor-scroll offset) */
 }

@@ -7,119 +7,216 @@
   <link rel="icon" type="image/png" href="./assets/shared/favicon.png">
   <meta name="description" content="Designing at the intersection of users, systems, and business.">
   <meta name="google-site-verification" content="n-jHWmmI1K4nUezTJBax3T-KvuJLvNYayX3gX0C7y6M" />
-  <!-- Fonts: Old Standard TT (headings, 400 only) + IBM Plex Sans (body) -->
+  <!-- Fonts: Old Standard TT (headings, 400 only) + IBM Plex Sans (body). Swap via --font-heading / --font-body in tokens.css -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- v2 design system -->
   <link rel="stylesheet" href="./v2/tokens.css">
   <link rel="stylesheet" href="./v2/base.css">
+  <link rel="stylesheet" href="./v2/transitions.css">
   <link rel="stylesheet" href="./v2/header.css">
   <link rel="stylesheet" href="./v2/footer.css">
+  <link rel="stylesheet" href="./v2/home.css">
   <!-- Restore saved display preferences before first paint (no flash) -->
   <script>(function(){function applyPrefs(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'light');d.setAttribute('data-contrast',localStorage.getItem('contrast')||'normal');d.setAttribute('data-motion',localStorage.getItem('motion')||'normal');}applyPrefs();window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
-  <style>
-    /* Homepage-only layout. Shared styles live in ./v2/. */
-    main { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-    section { margin-bottom: 48px; }
-    article { margin-bottom: 32px; }
-  </style>
 </head>
-<body data-page-tint="home">
+<body>
 
-  <a class="skip-link" href="#projects-heading">Skip to main content</a>
+  <div class="stage" aria-hidden="true"></div>
 
-  <header-component></header-component>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <main id="main-content">
+  <header class="site-header glass">
+    <div class="site-header-inner">
+      <a class="site-name" href="/">Chris Rudnew</a>
+      <div class="site-header-actions">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/#projects">Work</a></li>
+            <li><a href="/about" data-path="/about">About</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="button ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+        </nav>
+        <div class="display-menu">
+          <button type="button" class="display-btn" aria-expanded="false" aria-controls="display-panel" aria-label="Display preferences">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="display-label">Display</span>
+          </button>
+          <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="dark-toggle-btn"><span>Dark mode</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="contrast-toggle-btn"><span>High contrast</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="motion-toggle-btn"><span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+          </div>
+        </div>
+        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Intro -->
-    <section aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Welcome, I'm Chris</h1>
-      <p>UX/UI Design &amp; Research, Built on a Technical Foundation</p>
-      <p>Master of Information in UX Design @ University of Toronto</p>
-      <p>B.Sc. Computer Science &amp; Business</p>
+  <main id="main-content" tabindex="-1">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <p class="eyebrow">UX/UI <span class="sep" aria-hidden="true">|</span> Product Design <span class="sep" aria-hidden="true">|</span> UX Engineering</p>
+        <h1 id="hero-heading">Designing with users, systems, and business in mind.</h1>
+        <div class="hero-actions">
+          <a class="button button-on-accent" href="#projects">View selected work</a>
+        </div>
+        <ul class="facts" aria-label="Education and availability">
+          <li>Master of Information in UX Design @ University of Toronto</li>
+          <li>B.Sc. Computer Science &amp; Business</li>
+          <li><span class="dot" aria-hidden="true"></span>Available for UX/UI roles</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Selected Work</h2>
+    <!-- Selected work -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="projects-heading">Selected Work</h2>
+        </div>
 
-      <article aria-labelledby="proj-linger">
-        <h3 id="proj-linger">Linger</h3>
-        <p>2026 &middot; Speculative Design, UX/UI Design, Designathon, Figma</p>
-        <p>A speculative scent-oriented app prototype built around the relationship between smell and memory, with Alzheimer's and dementia as the core use case. Built in 83 hours at FigBuild 2026 by Figma.</p>
-        <a class="button" href="/linger" aria-label="View Linger case study">View case study</a>
-      </article>
+        <ul class="work-grid">
 
-      <article aria-labelledby="proj-weact">
-        <h3 id="proj-weact">WeAct</h3>
-        <p>2025 &middot; UX Research, Prototyping, Usability Testing</p>
-        <p>An app prototype that reduces the friction between finding a local volunteer opportunity and actually showing up.</p>
-        <a class="button" href="/weact" aria-label="View WeAct case study">View case study</a>
-      </article>
+          <li class="wide">
+            <article class="project-card" aria-labelledby="proj-linger">
+              <div class="project-info">
+                <p class="project-meta"><span>01</span><span>2026</span></p>
+                <h3 id="proj-linger">Linger</h3>
+                <ul class="tags" aria-label="Skills and tools">
+                  <li>Speculative Design</li><li>UX/UI Design</li><li>Designathon</li><li>Figma</li>
+                </ul>
+                <p class="project-blurb">A speculative scent-oriented app prototype built around the relationship between smell and memory, with Alzheimer's and dementia as the core use case. Built in 83 hours at FigBuild 2026 by Figma.</p>
+                <a class="button card-link" href="/linger" aria-label="View Linger case study">View case study</a>
+              </div>
+              <div class="project-media">
+                <img src="./assets/homepage/linger-phones.webp" alt="Screens from the Linger scent app prototype" width="1500" height="1914" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </li>
 
-      <article aria-labelledby="proj-portfolio">
-        <h3 id="proj-portfolio">AI-Assisted Portfolio</h3>
-        <p>ONGOING &middot; AI-Assisted Workflow, UX/UI Design, Accessibility, Front-End Dev</p>
-        <p>This site, built with Figma, Claude Code, and MCP as a working demonstration of a modern AI-assisted design and dev workflow, continuously refined and deployed to GitHub Pages.</p>
-        <a class="button" href="/portfolio" aria-label="View AI-Assisted Portfolio case study">View case study</a>
-      </article>
+          <li>
+            <article class="project-card" aria-labelledby="proj-weact">
+              <div class="project-info">
+                <p class="project-meta"><span>02</span><span>2025</span></p>
+                <h3 id="proj-weact">WeAct</h3>
+                <ul class="tags" aria-label="Skills and tools">
+                  <li>UX Research</li><li>Prototyping</li><li>Usability Testing</li>
+                </ul>
+                <p class="project-blurb">An app prototype that reduces the friction between finding a local volunteer opportunity and actually showing up.</p>
+                <a class="button card-link" href="/weact" aria-label="View WeAct case study">View case study</a>
+              </div>
+              <div class="project-media">
+                <img src="./assets/homepage/weact-phones.webp" alt="Screens from the WeAct volunteering app prototype" width="1500" height="1914" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </li>
 
-      <article aria-labelledby="proj-crimemap">
-        <h3 id="proj-crimemap">Crime Map</h3>
-        <p>2021 &middot; UI Design, Data Visualization, Front-End Dev</p>
-        <p>A real-time crime mapping site that surfaced police incident statistics, and user additions, so users could make safer, more informed decisions when traversing their city.</p>
-        <a class="button" href="/crimemap" aria-label="View Crime Map case study">View case study</a>
-      </article>
+          <li>
+            <article class="project-card" aria-labelledby="proj-portfolio">
+              <div class="project-info">
+                <p class="project-meta"><span>03</span><span>Ongoing</span></p>
+                <h3 id="proj-portfolio">AI-Assisted Portfolio</h3>
+                <ul class="tags" aria-label="Skills and tools">
+                  <li>AI-Assisted Workflow</li><li>UX/UI Design</li><li>Accessibility</li><li>Front-End Dev</li>
+                </ul>
+                <p class="project-blurb">This site, built with Figma, Claude Code, and MCP as a working demonstration of a modern AI-assisted design and dev workflow, continuously refined and deployed to GitHub Pages.</p>
+                <a class="button card-link" href="/portfolio" aria-label="View AI-Assisted Portfolio case study">View case study</a>
+              </div>
+              <div class="project-media">
+                <img src="./assets/homepage/portfolio-phones.webp" alt="Screens from this portfolio site on a phone" width="1500" height="2447" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </li>
+
+          <li class="wide">
+            <article class="project-card" aria-labelledby="proj-crimemap">
+              <div class="project-info">
+                <p class="project-meta"><span>04</span><span>2021</span></p>
+                <h3 id="proj-crimemap">Crime Map</h3>
+                <ul class="tags" aria-label="Skills and tools">
+                  <li>UI Design</li><li>Data Visualization</li><li>Front-End Dev</li>
+                </ul>
+                <p class="project-blurb">A real-time crime mapping site that surfaced police incident statistics, and user additions, so users could make safer, more informed decisions when traversing their city.</p>
+                <a class="button card-link" href="/crimemap" aria-label="View Crime Map case study">View case study</a>
+              </div>
+              <div class="project-media">
+                <img src="./assets/homepage/crimemap-phones.webp" alt="Screens from the Crime Map site on a phone" width="1500" height="2447" loading="lazy" decoding="async">
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
     </section>
 
     <!-- Background -->
-    <section id="background" aria-labelledby="background-heading">
-      <h2 id="background-heading">Background</h2>
+    <section class="section" id="background" aria-labelledby="background-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="background-heading">Background</h2>
+        </div>
 
-      <article aria-labelledby="bg-1">
-        <p>Design &amp; Research (Current)</p>
-        <h3 id="bg-1">Master of Information (UXD) @ UofT</h3>
-        <p>University of Toronto, Ontario</p>
-        <p>I focus on user-centered design and research, user interface design, and information architecture. I specialize in turning complex requirements into structured, accessible interfaces that prioritize user needs and task flow.</p>
-      </article>
+        <div class="about-panel about-panel--two glass-lite">
+          <article class="about-col" aria-labelledby="bg-1">
+            <p class="label">Design &amp; Research (Current)</p>
+            <h3 id="bg-1">Master of Information (UXD) @ UofT</h3>
+            <p class="place">University of Toronto, Ontario</p>
+            <p>I focus on user-centered design and research, user interface design, and information architecture. I specialize in turning complex requirements into structured, accessible interfaces that prioritize user needs and task flow.</p>
+          </article>
 
-      <article aria-labelledby="bg-2">
-        <p>Technical (2023)</p>
-        <h3 id="bg-2">B.Sc. Computer Science &amp; Business Studies</h3>
-        <p>MacEwan University, Alberta</p>
-        <p>My background is in software architecture and organizational logic. I design with an understanding of technical constraints and system requirements, ensuring that high-fidelity concepts are actually feasible for production.</p>
-      </article>
+          <article class="about-col" aria-labelledby="bg-2">
+            <p class="label">Technical (2023)</p>
+            <h3 id="bg-2">B.Sc. Computer Science &amp; Business Studies</h3>
+            <p class="place">MacEwan University, Alberta</p>
+            <p>My background is in full-stack development. I design with an understanding of technical constraints and system requirements, ensuring that high-fidelity concepts are actually feasible for production.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <article aria-labelledby="bg-3">
-        <p>Accessibility (A11y)</p>
-        <h3 id="bg-3">Inclusive Design</h3>
-        <p>WCAG &middot; Reduced Motion &middot; Keyboard</p>
-        <p>I think about who can't use the default experience. Accessibility isn't a final pass for me, it's something I consider throughout my process.</p>
-      </article>
+    <!-- Closing call to action -->
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <div class="cta">
+          <div class="cta-inner">
+            <h2 id="cta-heading">Let&rsquo;s talk</h2>
+            <p>Feel free to reach out!</p>
+            <p class="cta-email"><a class="ext icon-mail" href="mailto:crudnew@gmail.com">crudnew@gmail.com<span class="visually-hidden"> (opens your email app)</span></a></p>
+            <div class="hero-actions">
+              <a class="button button-on-accent ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+              <a class="button button-ghost-on-accent ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>Available for UX/UI roles</p>
-    <p>Feel free to reach out!</p>
-    <p><a class="button" href="mailto:crudnew@gmail.com">Get in touch</a></p>
-    <nav aria-label="Footer navigation">
-      <ul>
-        <li><a href="/about">About Me</a></li>
-        <li><a href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
-        <li><a href="mailto:crudnew@gmail.com">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Chris Rudnew</p>
+  <footer class="site-footer glass">
+    <div class="site-footer-inner">
+      <p class="footer-copy">&copy; 2026 Chris Rudnew</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+        </ul>
+      </nav>
       <button type="button" class="button" id="back-to-top">Back to top</button>
     </div>
   </footer>
 
   <script src="./v2/header.js"></script>
+  <script src="./v2/loop.js"></script>
+  <script src="./v2/ripple.js"></script>
   <script>
     document.getElementById('back-to-top').addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: motionOk() ? 'smooth' : 'auto' });

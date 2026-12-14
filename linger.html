@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-contrast="normal" data-motion="normal">
+<html lang="en" class="linger" data-theme="light" data-contrast="normal" data-motion="normal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,1137 +8,253 @@
   <meta name="description" content="Linger case study — A speculative wearable-integrated mobile ecosystem for scent-mapping. FigBuild 2026 Designathon by Figma. UX Design by Chris Rudnew.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=171">
-  <link rel="stylesheet" href="./linger.css?v=8">
-  <style>
-    /* Hero card breathing room, side padding, button alignment */
-    .case-main .hero-wrapper {
-      margin-top: var(--header-clearance) !important; margin-bottom: 48px !important;
-      width: calc(100% - 88px) !important;
-    }
-    @media (max-width: 1023px) { .case-main .hero-wrapper { width: calc(100% - 56px) !important; } }
-    @media (max-width: 799px)  { .case-main .hero-wrapper { width: calc(100% - 36px) !important; } }
-    .hero-wrapper .case-btn { margin-top: 0; }
-    /* Outer glass card — near-invisible, let the gradient mesh show */
-    .hero-wrapper .case-hero {
-      background: rgba(255,255,255,0.05) !important;
-      border: 1px solid rgba(255,255,255,0.55) !important;
-      box-shadow: 0 8px 40px rgba(80,100,160,0.10), inset 0 1px 0 rgba(255,255,255,0.70) !important;
-    }
-    /* Inner panel — see-through frost (blur removed); 0.74 lets the animation
-       show faintly while keeping dark text WCAG-safe. */
-    .hero-wrapper .case-hero .hero-text-backdrop {
-      background: rgba(255,255,255,0.54);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(255,255,255,0.55);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 4px 24px rgba(80,100,160,0.08);
-    }
-    /* WCAG AA (light) — eyebrow tag needs darkening at 28% opacity (~4.2→5.2:1) */
-    .hero-wrapper .case-hero .hero-text-backdrop .case-tag {
-      color: #0A4F8A !important;
-    }
-
-    /* ── Dark mode — deep navy/midnight blue, not grey ────── */
-    /* Outer card — deep navy glass */
-    [data-theme="dark"] .hero-wrapper .case-hero {
-      background: rgba(6, 20, 62, 0.58) !important;
-      border-color: rgba(100, 165, 255, 0.18) !important;
-      box-shadow: 0 6px 48px rgba(2,8,30,0.55), 0 2px 12px rgba(2,8,30,0.35), inset 0 1px 0 rgba(120,180,255,0.14) !important;
-    }
-    /* Inner panel — midnight blue frosted glass */
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop {
-      background: rgba(5, 16, 52, 0.54);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(100, 165, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(120,180,255,0.12), 0 2px 20px rgba(2,8,30,0.40);
-    }
-    /* WCAG AA (dark) — light text on midnight blue */
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop .case-tag {
-      color: #8bbfee !important; /* light periwinkle — 5.2:1 */
-    }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop h1 {
-      color: #e8f2ff !important; /* near-white blue — 15:1 */
-    }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop .hero-tagline,
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop p {
-      color: #c2d8f5 !important; /* light blue — 8.5:1 */
-    }
-
-    /* High contrast: always dark hero, white border */
-    [data-contrast="high"] .hero-wrapper .case-hero { background: rgba(0,0,0,0.85) !important; border: 2px solid #FFFFFF !important; box-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop { background: rgba(0,0,0,0.94) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 1px solid rgba(255,255,255,0.80) !important; box-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .case-tag { color: #FFD9CC !important; text-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero h1 { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; background: none !important; background-clip: initial !important; -webkit-background-clip: initial !important; text-shadow: none !important; }
-    [data-theme="dark"][data-contrast="high"] .hero-wrapper .case-hero h1 { color: #EEEEEE !important; -webkit-text-fill-color: #EEEEEE !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-tagline,
-    [data-contrast="high"] .hero-wrapper .case-hero p { color: #EEEEEE !important; text-shadow: none !important; }
-    /* Drop shadows on all case study images */
-    .phone-pair img       { box-shadow: var(--shadow-lg); }
-    .image-col img        { box-shadow: var(--shadow-md); border-radius: var(--radius-md); max-height: 420px; width: auto; max-width: 100%; }
-
-    /* List alignment in full-width sections (also in style.css for other pages) */
-    .content-full ul, .content-full ol { padding-left: 24px; margin-bottom: 8px; }
-    .content-full ul { list-style: disc; }
-    .content-full ol { list-style: decimal; }
-    .content-full li { font-size: 16px; line-height: 1.65; color: var(--text-secondary); letter-spacing: -0.09px; margin-bottom: 6px; }
-    .content-full li strong { color: var(--text-primary); }
-
-    /* Overview section wrapper — pure spacing, no border line.
-       Page uses one divider style only: <hr class="case-divider">. */
-    .linger-overview-section {
-      padding-bottom: 0;
-      margin-bottom: 40px;
-      border-bottom: none;
-    }
-    .linger-overview-section .overview-grid { margin-bottom: 0; }
-
-    /* Sprint timeline */
-    .sprint-timeline {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 16px; width: 100%; max-width: 1212px;
-      padding: 20px 64px 40px;
-    }
-    .sprint-day {
-      background: var(--surface);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .sprint-day-label {
-      font-family: var(--font-heading);
-      font-size: 17px; font-weight: 600; color: var(--text-primary);
-      border-bottom: 1px solid var(--border); padding-bottom: 12px;
-    }
-    .sprint-day ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    .sprint-day li {
-      font-size: 13px; font-weight: 500; color: var(--text-secondary);
-      background: var(--accent-lighter); border-radius: var(--radius-sm);
-      padding: 6px 12px;
-    }
-    @media (max-width: 900px) {
-      .sprint-timeline { grid-template-columns: repeat(2, 1fr); padding: 20px 28px 32px; }
-    }
-    @media (max-width: 600px) {
-      .sprint-timeline { grid-template-columns: 1fr; padding: 16px 18px 24px; }
-    }
-
-    /* Showcase row — logo left, phones right, both scale with viewport */
-    .linger-showcase-row {
-      width: 100%; max-width: 1212px;
-      padding: 40px 64px 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: stretch;
-    }
-    .linger-showcase-row .linger-brand-cell,
-    .linger-showcase-row .phone-pair {
-      margin: 0;
-      display: flex; align-items: center; justify-content: center;
-      min-width: 0; /* allow grid cell to shrink below intrinsic content */
-    }
-    /* Logo image — fills cell width, height follows */
-    .linger-showcase-row .linger-brand-cell img {
-      width: 100%; height: auto; display: block;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-    }
-    /* Phone pair — override fixed 500px height from style.css.
-       Each phone takes ~48% of cell width; height auto-scales via aspect ratio. */
-    .linger-showcase-row .phone-pair { position: relative; }
-    .linger-showcase-row .phone-pair img {
-      height: auto;
-      width: 48%;
-      max-width: 260px;
-      object-fit: contain;
-    }
-    @media (max-width: 900px) {
-      .linger-showcase-row { grid-template-columns: 1fr; gap: 32px; padding: 32px 28px 0; }
-      .linger-showcase-row .phone-pair img { width: 40%; max-width: 240px; }
-    }
-    @media (max-width: 600px) {
-      .linger-showcase-row { padding: 24px 18px 0; gap: 24px; }
-      .linger-showcase-row .phone-pair img { width: 44%; max-width: 200px; }
-    }
-
-    /* ── Vertical rhythm refinements (linger only) ───────────────
-       Uniform spacing pass: section-to-section breathing ~80–96px,
-       in-section rhythm ~32–48px. Overrides the shared case page CSS. */
-    .speculative-note            { padding-bottom: 32px !important; }
-    .case-meta                   { padding-bottom: 32px !important; }
-    .linger-showcase-row         { padding-top: 32px !important; padding-bottom: 8px !important; }
-    .case-band                   { padding: 64px 0 56px !important; margin-top: 64px !important; }
-    .linger-overview-section     { padding-bottom: 0 !important; margin-bottom: 40px !important; border-bottom: none !important; }
-    .case-divider                { margin: 32px 0 !important; }
-    .section-eyebrow             { padding-top: 56px !important; }
-
-    /* ── Lede paragraph for §01 (merged Challenge card content) ── */
-    .content-full p.lede {
-      font-size: 19px; line-height: 1.55;
-      color: var(--text-primary); font-weight: 500;
-      letter-spacing: -0.2px; margin-bottom: 20px;
-    }
-    @media (max-width: 600px) {
-      .content-full p.lede { font-size: 17px; }
-    }
-
-    /* ── My Role card — premium full-width treatment with chip tags ── */
-    .overview-grid.overview-grid--3 { grid-template-columns: 1fr !important; }
-    .overview-card--role {
-      padding: 36px 40px;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .overview-card--role .overview-eyebrow {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 1.5px; text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .overview-card--role h3 { margin-bottom: 4px; }
-    .role-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .role-chip {
-      font-family: var(--font-body);
-      font-size: 13px; font-weight: 500;
-      color: var(--text-primary);
-      background: var(--accent-light);
-      border: 1px solid var(--border-hi);
-      padding: 6px 14px;
-      border-radius: 999px;
-      letter-spacing: -0.05px;
-      transition:
-        transform 0.4s cubic-bezier(.34, 1.56, .64, 1),
-        background 0.2s ease,
-        border-color 0.2s ease;
-    }
-    .role-chip:hover {
-      transform: translateY(-2px);
-      background: var(--accent-lighter);
-      border-color: var(--accent);
-    }
-    @media (max-width: 600px) {
-      .overview-card--role { padding: 28px 24px; }
-    }
-
-    /* ── Stat orbs — bump size to fit number / unit / label uniformly ── */
-    /* Override linger.css orb sizing (was 175×175, padding 0 12%, gap 3px) */
-    .stat-card {
-      max-width: 210px !important;
-      max-height: 210px !important;
-      padding: 0 13% !important;
-      gap: 2px !important;
-    }
-    .stat-number {
-      font-size: clamp(28px, 3.4vw, 40px) !important;
-      margin-bottom: 0 !important;
-    }
-    .stat-unit {
-      font-family: var(--font-body);
-      font-size: 12px; font-weight: 600;
-      color: rgba(40, 80, 140, 0.85);
-      letter-spacing: 0.5px;
-      text-transform: lowercase;
-      margin-bottom: 6px;
-      text-shadow: 0 1px 6px rgba(255,255,255,0.6);
-    }
-    [data-theme="dark"] .stat-unit {
-      color: rgba(180, 215, 255, 0.85);
-      text-shadow: 0 1px 8px rgba(0,20,80,0.45);
-    }
-    .stat-label {
-      font-size: clamp(10px, 1.05vw, 11.5px) !important;
-      line-height: 1.25 !important;
-      max-width: 100%;
-    }
-    @media (max-width: 900px) {
-      .stat-card { max-width: 190px !important; max-height: 190px !important; }
-    }
-    @media (max-width: 600px) {
-      .stat-card { max-width: 170px !important; max-height: 170px !important; padding: 0 12% !important; }
-      .stat-number { font-size: 32px !important; }
-      .stat-unit { font-size: 11px; }
-    }
-
-    /* ── Sprint timeline as integrated process strip inside §01 ── */
-    .linger-process-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      width: 100%; max-width: 1212px;
-      padding: 8px 64px 32px;
-      box-sizing: border-box;
-    }
-    .process-day-card {
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-filter); -webkit-backdrop-filter: var(--glass-filter);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-t);
-      border-bottom-color: var(--glass-border-b);
-      box-shadow: var(--glass-shadow);
-      border-radius: var(--radius-md);
-      padding: 18px 18px 16px;
-      display: flex; flex-direction: column; gap: 10px;
-      transition:
-        transform 0.4s cubic-bezier(.34, 1.56, .64, 1),
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-    }
-    .process-day-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-    .process-day-head {
-      display: flex; align-items: center; gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-    .process-day-num {
-      font-family: var(--font-heading);
-      font-size: 11px; font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-    }
-    .process-day-name {
-      font-family: var(--font-heading);
-      font-size: 16px; font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: -0.2px;
-    }
-    .process-day-activities {
-      display: flex; flex-direction: column; gap: 4px;
-      font-family: var(--font-body);
-      font-size: 13px; font-weight: 500;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-    @media (max-width: 900px) {
-      .linger-process-strip { grid-template-columns: repeat(2, 1fr); padding: 8px 28px 28px; gap: 12px; }
-    }
-    @media (max-width: 600px) {
-      .linger-process-strip { grid-template-columns: 1fr; padding: 4px 18px 24px; gap: 10px; }
-    }
-
-    /* ── Bubbly "pop" hover for stat orbs ──────────────────────── */
-    /* linger.css already styles .stat-card as a 175px circular orb with
-       its own gradient + hover. Layer a bouncy spring on top, and let
-       the orb's bloom shadow stay. */
-    .stat-card {
-      transition:
-        transform 0.55s cubic-bezier(.34, 1.56, .64, 1),
-        box-shadow 0.45s ease !important;
-    }
-    .stat-card:hover {
-      transform: translateY(-8px) scale(1.06) !important;
-    }
-
-    /* ── Zoomable phone images + lightbox ──────────────────────── */
-    .zoomable-img {
-      cursor: zoom-in;
-      transition:
-        transform 0.55s cubic-bezier(.34, 1.56, .64, 1),
-        box-shadow 0.35s ease !important;
-    }
-    .zoomable-img:hover {
-      transform: translateY(-6px) scale(1.035) !important;
-      box-shadow: 0 20px 44px rgba(80,120,180,0.26), 0 6px 14px rgba(80,120,180,0.14) !important;
-    }
-    [data-theme="dark"] .zoomable-img:hover {
-      box-shadow: 0 20px 50px rgba(2,8,30,0.60), 0 6px 16px rgba(2,8,30,0.38) !important;
-    }
-    /* Phone pair: preserve the -2.5deg rotation on the second image while hovering */
-    .linger-showcase-row .phone-pair img:nth-child(2).zoomable-img:hover {
-      transform: translateY(-6px) scale(1.035) rotate(-2.5deg) !important;
-    }
-
-    .img-lightbox {
-      position: fixed; inset: 0;
-      background: rgba(8,16,40,0.82);
-      backdrop-filter: blur(18px) saturate(1.1);
-      -webkit-backdrop-filter: blur(18px) saturate(1.1);
-      display: none;
-      align-items: center; justify-content: center;
-      z-index: 9999;
-      padding: 48px;
-      box-sizing: border-box;
-    }
-    .img-lightbox.open { display: flex; animation: lb-fade 0.28s ease; }
-    .img-lightbox-img {
-      max-width: 92vw; max-height: 86vh;
-      width: auto; height: auto;
-      border-radius: 18px;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 4px 20px rgba(0,0,0,0.35);
-      object-fit: contain;
-      animation: lb-pop 0.42s cubic-bezier(.34, 1.56, .64, 1);
-      cursor: zoom-out;
-    }
-    .img-lightbox-close {
-      position: absolute; top: 24px; right: 24px;
-      width: 48px; height: 48px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.30);
-      border-radius: 50%;
-      color: #fff; font-size: 26px; line-height: 1;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(10px);
-      transition: background 0.2s ease, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
-    }
-    .img-lightbox-close:hover {
-      background: rgba(255,255,255,0.28);
-      transform: scale(1.12);
-    }
-    @keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes lb-pop  { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
-    @media (prefers-reduced-motion: reduce) {
-      .img-lightbox.open, .img-lightbox-img { animation: none; }
-      .stat-card, .zoomable-img { transition: none !important; }
-    }
-
-    /* Mobile rhythm — keep proportions tight on small viewports */
-    @media (max-width: 900px) {
-      .case-band                 { padding: 56px 0 48px !important; margin-top: 48px !important; }
-      .section-eyebrow           { padding-top: 40px !important; }
-      .case-divider              { margin: 24px 0 !important; }
-    }
-    @media (max-width: 600px) {
-      .case-band                 { padding: 44px 0 36px !important; margin-top: 36px !important; }
-      .section-eyebrow           { padding-top: 32px !important; }
-      .case-meta                 { padding-bottom: 24px !important; }
-      .case-divider              { margin: 20px 0 !important; }
-    }
-  </style>
-  <script>(function(){function applyPrefs(){var t=localStorage.getItem('theme')||'light',c=localStorage.getItem('contrast')||'normal',m=localStorage.getItem('motion')||'normal';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-contrast',c);document.documentElement.setAttribute('data-motion',m);}applyPrefs();var motionOn=(localStorage.getItem('motion')||'normal')!=='reduced'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(motionOn){document.documentElement.classList.add('pre-anim');setTimeout(function(){document.documentElement.classList.remove('pre-anim');},1500);}window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- v2 design system -->
+  <link rel="stylesheet" href="./v2/tokens.css">
+  <link rel="stylesheet" href="./v2/base.css">
+  <link rel="stylesheet" href="./v2/transitions.css">
+  <link rel="stylesheet" href="./v2/header.css">
+  <link rel="stylesheet" href="./v2/footer.css">
+  <link rel="stylesheet" href="./v2/home.css">
+  <link rel="stylesheet" href="./v2/linger.css">
+  <!-- Restore saved display preferences before first paint (no flash) -->
+  <script>(function(){function applyPrefs(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'light');d.setAttribute('data-contrast',localStorage.getItem('contrast')||'normal');d.setAttribute('data-motion',localStorage.getItem('motion')||'normal');}applyPrefs();window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
 </head>
-<body data-page-tint="linger">
+<body>
+
+  <div class="stage" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header-component></header-component>
 
-  <main id="main-content" class="case-main">
-
-    <!-- ===== HERO ===== -->
-    <div class="hero-wrapper">
-      <div class="hero-liquid-bg" aria-hidden="true">
-        <canvas class="liquid-canvas"></canvas>
-      </div>
-      <section class="case-hero" aria-labelledby="case-heading">
-        <div class="hero-text-backdrop">
-          <div class="hero-sheen-follow" aria-hidden="true"></div>
-          <p class="case-eyebrow">FigBuild 2026 &middot; Designathon</p>
-          <h1 id="case-heading">Linger</h1>
-          <p class="case-tagline">Because some moments should linger.</p>
-          <p class="subtitle">A multi-feature mobile app for scent-mapping, with a speculative wearable concept, designed in 83 hours.</p>
-          <a href="https://devpost.com/software/s-jkcvdn" class="case-btn" target="_blank" rel="noopener noreferrer" aria-label="View Linger on Devpost">
-            View on Devpost
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-          </a>
-        </div>
-      </section>
-      <div class="hero-glass-sheen" aria-hidden="true"></div>
-    </div>
-
-    <!-- Speculative design note -->
-    <p class="speculative-note">&#42; Some features discussed are speculative and not all are implemented in the prototype. Speculative design was central to the FigBuild 2026 brief by Figma.</p>
-
-    <!-- Project Meta -->
-    <div class="case-meta" aria-label="Project details">
-      <div class="meta-item">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">March 2026 &middot; 83 Hours</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">4 Designers</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">UX &amp; UI Design</span>
-      </div>
-    </div>
-
-    <!-- Hero Showcase — logo left, phones right -->
-    <section class="linger-showcase-row" aria-label="Linger app showcase">
-      <div class="linger-brand-cell">
-        <img src="./assets/projects/linger/linger-logo.webp" alt="Linger brand">
-      </div>
-      <div class="phone-pair">
-        <img src="./assets/projects/linger/linger-screen-1.webp" alt="Linger app — scent detection screen">
-        <img src="./assets/projects/linger/linger-screen-2.webp" alt="Linger app — sensory library screen">
-      </div>
-    </section>
-
-    <!-- ===== OVERVIEW BAND ===== -->
-    <section id="my-role" class="case-band" aria-label="Project overview" data-nav-label="My Role">
-      <div class="case-band-inner">
-        <div class="linger-overview-section">
-          <div class="overview-grid overview-grid--3">
-            <div class="overview-card overview-card--role">
-              <span class="overview-eyebrow">My Contributions</span>
-              <h3>UX &amp; UI Design</h3>
-              <div class="role-chips">
-                <span class="role-chip">UX/UI Design</span>
-                <span class="role-chip">Visual Design</span>
-                <span class="role-chip">UX Research</span>
-                <span class="role-chip">Concept Strategy</span>
-                <span class="role-chip">Ideation</span>
-                <span class="role-chip">Prototyping</span>
-                <span class="role-chip">Presentation</span>
-                <span class="role-chip">Collaboration</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-stats">
-          <div class="stat-card">
-            <span class="stat-number">83</span>
-            <span class="stat-unit">hrs</span>
-            <span class="stat-label">Concept &rarr; Submission</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">4</span>
-            <span class="stat-unit">flows</span>
-            <span class="stat-label">Prototyped in Figma</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">4</span>
-            <span class="stat-unit">safeguards</span>
-            <span class="stat-label">Ensuring Responsibility</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">3</span>
-            <span class="stat-unit">features</span>
-            <span class="stat-label">+1 Wearable Concept</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="case-divider" aria-hidden="true">
-
-    <!-- ===== 01 / OVERVIEW ===== -->
-    <section id="overview" class="case-section" aria-label="Project Overview" data-nav-label="Overview">
-      <div class="section-eyebrow"><span class="section-num">01</span>Overview</div>
-      <div class="content-full">
-        <h2>83 hours to quantify a sense</h2>
-        <p class="lede">FigBuild 2026 asked us to quantify a human sense. We picked <strong>smell</strong>.</p>
-        <p>We were a team of 4, and 2 of us had never partaken in a designathon. As we brainstormed, we decided that smell was not only intriguing, but also fun to speculate about.</p>
-        <p>I pushed, consistently, for ideas that could benefit someone in a serious way. For smell, that meant Alzheimer's and dementia: accessing memories through a sense, on command.</p>
-      </div>
-
-      <!-- Sprint timeline — folded into the Overview as a process strip -->
-      <div class="linger-process-strip" aria-label="83-hour sprint timeline">
-        <div class="process-day-card">
-          <div class="process-day-head">
-            <span class="process-day-num">01</span>
-            <span class="process-day-name">Friday</span>
-          </div>
-          <div class="process-day-activities">
-            <span>Brainstorming</span>
-            <span>Ideation</span>
-            <span>Research</span>
-          </div>
-        </div>
-        <div class="process-day-card">
-          <div class="process-day-head">
-            <span class="process-day-num">02</span>
-            <span class="process-day-name">Saturday</span>
-          </div>
-          <div class="process-day-activities">
-            <span>Design</span>
-          </div>
-        </div>
-        <div class="process-day-card">
-          <div class="process-day-head">
-            <span class="process-day-num">03</span>
-            <span class="process-day-name">Sunday</span>
-          </div>
-          <div class="process-day-activities">
-            <span>Design</span>
-            <span>Slide Deck</span>
-            <span>Video</span>
-          </div>
-        </div>
-        <div class="process-day-card">
-          <div class="process-day-head">
-            <span class="process-day-num">04</span>
-            <span class="process-day-name">Monday</span>
-          </div>
-          <div class="process-day-activities">
-            <span>Final Touches</span>
-            <span>Submission</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 02 / CONCEPT ===== -->
-    <section id="concept" class="case-section" aria-label="How we landed on smell">
-      <div class="section-eyebrow"><span class="section-num">02</span>Concept</div>
-      <div class="content-full">
-        <h2>Two ideas we scrapped first</h2>
-        <p>Before scent, we had two ambitious concepts on the table.</p>
-        <ul>
-          <li><strong>Biophilic AR.</strong> A speculative space-station UI that would swap sterile surroundings for responsive natural scenery, calibrated to your biophilic response. Scope consumed too many resources. AR was a skill gap, and the problem space was too open.</li>
-          <li><strong>A sensory-deprivation cloak.</strong> An app-controlled wearable that compresses your sense of time, built around pain and boredom: MRIs for chronic-pain patients, and long boring flights. The team didn't align, and the vision of our app prototype felt lackluster.</li>
-        </ul>
-        <p>We returned to scent. It was feasible in 83 hours, and we had a shared visual excitement about what scent could <em>look</em> like. The use case shifted early: our first instinct was a scanner for identifying someone's perfume, but it didn't feel weighty or useful enough. A niche idea like that was good, but we wanted to use this opportunity to think outside the box. Once we reframed around helping someone with Alzheimer's re-access a memory, the project earned its scope.</p>
-      </div>
-    </section>
-
-    <hr class="case-divider" aria-hidden="true">
-
-    <!-- ===== 03 / THE APP ===== -->
-    <section id="app" class="case-section" aria-label="The App">
-      <div class="section-eyebrow"><span class="section-num">03</span>The App</div>
-      <div class="content-full">
-        <h2>A scent app, and the wearable it would need to exist</h2>
-        <p>The app does four things: detect, archive, map, and emit (we consider detection and archiving to be part of 1 feature). A speculative wearable then entered the picture, because we had to emit from somewhere. A brain chip felt too easy (as it could be argued for any project in this designathon). A nose-worn attachment was the most honest delivery mechanism for our concept, it might seem basic, but we wanted it to feel like a product you could easily imagine. Most of our time, though, was spent on the app.</p>
-      </div>
-
-      <div class="content-row">
-        <div class="text-col">
-          <h2>A. Detect</h2>
-          <p>The wearable senses ambient chemical compounds in real-time. Users capture a scent as a "memory signal", represented by an orb whose color reflects its chemical family, and whose texture and vibrancy reflect the state of the moment it was captured (by default, but customizable).</p>
-        </div>
-        <div class="image-col">
-          <img src="./assets/projects/linger/linger-detect.png" alt="Linger wearable interface showing scent detection and orb visualization">
-        </div>
-      </div>
-
-      <div class="content-row reverse">
-        <div class="text-col">
-          <h2>B. Archive</h2>
-          <p>A personal library of olfactory history. Each entry logs date, location, mood, and scent intensity, letting users revisit moments through a non-linear, sensory lens.</p>
-        </div>
-        <div class="image-col">
-          <img src="./assets/projects/linger/linger-library.webp" alt="Linger sensory library showing scent history entries with mood and location data">
-        </div>
-      </div>
-
-      <div class="content-row">
-        <div class="text-col">
-          <h2>C. Map</h2>
-          <p>A spatial visualization of the user's scent-scape. View saved signals, discover similar scents in the environment, or follow scent trails through a place.</p>
-        </div>
-        <div class="image-col">
-          <img src="./assets/projects/linger/linger-map.webp" alt="Linger olfactory map showing spatial scent visualization and trails">
-        </div>
-      </div>
-    </section>
-
-    <hr class="case-divider" aria-hidden="true">
-
-    <!-- ===== 04 / PROTOTYPE ===== -->
-    <section class="case-section" aria-label="Prototype">
-      <div class="section-eyebrow"><span class="section-num">04</span>Prototype</div>
-
-      <div class="content-full">
-        <h2>Orbs as a diegetic interface</h2>
-        <p>Before orbs, we tried perfume-bottles, gradients, and a few other directions. The orbs just felt right to all four of us. We all felt like we knew what they were attempting to portray, through speculation. They stayed customizable in color, they felt abstract enough to hold meaning without prescribing it, and they doubled as a living home screen where favorite scents grow with each scan.</p>
-        <ul>
-          <li><strong>Vibrancy</strong> = scent intensity</li>
-          <li><strong>Hue</strong> = chemical family</li>
-          <li><strong>Diffusion</strong> = scent longevity and range</li>
-        </ul>
-      </div>
-
-      <!-- Demo Video -->
-      <div class="content-full">
-        <h2>Demo</h2>
-        <video
-          controls
-          style="width:100%;border-radius:var(--radius-md);background:var(--bg-secondary);"
-          aria-label="Linger prototype demo video">
-          <source src="./assets/projects/linger/linger-demo.mp4" type="video/mp4">
-          Your browser does not support the video element.
-        </video>
-      </div>
-
-      <!-- Figma Prototype Embed -->
-      <div id="prototype" class="content-full" data-nav-label="Prototype">
-        <h2>Interactive Prototype</h2>
-        <p>Select a flow to explore below.</p>
-
-        <div class="proto-tabs" role="tablist" aria-label="Prototype flows">
-          <button class="proto-tab active" role="tab" aria-selected="true" data-cursor="view" data-src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=468-12312%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=468%3A12312">Scent Detection</button>
-          <button class="proto-tab" data-cursor="view"        role="tab" aria-selected="false" data-src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=267-541%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=267%3A541">Scent Mapping</button>
-          <button class="proto-tab" data-cursor="view"        role="tab" aria-selected="false" data-src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=362-8240%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=362%3A8240">Scent Archive</button>
-          <button class="proto-tab" data-cursor="view"        role="tab" aria-selected="false" data-src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=620-2574%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=620%3A2574">Scent Emission</button>
-          <span class="proto-tab-indicator" aria-hidden="true"></span>
-        </div>
-
-        <div class="proto-embed-wrap">
-          <button class="proto-poster" id="proto-poster" type="button" aria-label="Load interactive prototype">
-            <img class="proto-poster-shot" src="./assets/projects/linger/linger-screen-1.webp" alt="" aria-hidden="true">
-            <span class="proto-poster-cta">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              Try interactive prototype
-            </span>
+  <header class="site-header glass">
+    <div class="site-header-inner">
+      <a class="site-name" href="/">Chris Rudnew</a>
+      <div class="site-header-actions">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/#projects">Work</a></li>
+            <li><a href="/about" data-path="/about">About</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="button ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+        </nav>
+        <div class="display-menu">
+          <button type="button" class="display-btn" aria-expanded="false" aria-controls="display-panel" aria-label="Display preferences">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="display-label">Display</span>
           </button>
-          <div class="proto-loader" id="proto-loader" aria-hidden="true">
-            <div class="proto-loader-shimmer"></div>
-            <div class="proto-loader-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="17" r="1"/></svg>
-              <span>Loading prototype…</span>
-            </div>
+          <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="dark-toggle-btn"><span>Dark mode</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="contrast-toggle-btn"><span>High contrast</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="motion-toggle-btn"><span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
           </div>
-          <iframe
-            id="proto-iframe"
-            title="Linger interactive prototype"
-            allowfullscreen
-          ></iframe>
         </div>
-
-        <p class="proto-embed-fallback">
-          <a id="proto-open-link" href="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&node-id=468-12312&scaling=scale-down&content-scaling=fixed&starting-point-node-id=468%3A12312" class="case-btn" target="_blank" rel="noopener noreferrer" aria-label="Open prototype in Figma">
-            Open in Figma
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-          </a>
-        </p>
+        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
+    </div>
+  </header>
 
-      <script>
-        (function () {
-          const openLinks = {
-            'Scent Detection': 'https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&node-id=468-12312&scaling=scale-down&content-scaling=fixed&starting-point-node-id=468%3A12312',
-            'Scent Mapping':   'https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&node-id=267-541&scaling=scale-down&content-scaling=fixed&starting-point-node-id=267%3A541',
-            'Scent Archive':   'https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&node-id=362-8240&scaling=scale-down&content-scaling=fixed&starting-point-node-id=362%3A8240',
-            'Scent Emission':  'https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&node-id=620-2574&scaling=scale-down&content-scaling=fixed&starting-point-node-id=620%3A2574',
-          };
-          const tabs      = document.querySelectorAll('.proto-tab');
-          const iframe    = document.getElementById('proto-iframe');
-          const loader    = document.getElementById('proto-loader');
-          const poster    = document.getElementById('proto-poster');
-          const openLink  = document.getElementById('proto-open-link');
-          const indicator = document.querySelector('.proto-tab-indicator');
-          let armed = false;
+  <main id="main-content" tabindex="-1">
 
-          function moveIndicator(tab) {
-            indicator.style.left  = tab.offsetLeft + 'px';
-            indicator.style.width = tab.offsetWidth + 'px';
-          }
-
-          function loadFlow(tab) {
-            // Show loader, unload previous
-            loader.classList.add('visible');
-            iframe.classList.remove('loaded');
-            iframe.src = 'about:blank';
-
-            // Small tick lets about:blank settle before new src
-            requestAnimationFrame(function () {
-              iframe.src = tab.dataset.src;
-              openLink.href = openLinks[tab.textContent.trim()];
-            });
-          }
-
-          iframe.addEventListener('load', function () {
-            if (iframe.src === 'about:blank' || iframe.src === '') return;
-            loader.classList.remove('visible');
-            iframe.classList.add('loaded');
-          });
-
-          // Init indicator on first tab
-          moveIndicator(tabs[0]);
-
-          // Click-to-load: the iframe runs a full React/canvas app, so it stays
-          // unloaded until the user explicitly asks for it. This avoids the
-          // baseline CPU cost, the ~hundreds of KB of Figma JS, and the
-          // browser-history pollution that an auto-loaded embed causes on a
-          // section many visitors never interact with.
-          function arm(tab) {
-            if (armed) return;
-            armed = true;
-            poster.classList.add('hidden');
-            loadFlow(tab);
-          }
-
-          poster.addEventListener('click', function () {
-            arm(document.querySelector('.proto-tab.active') || tabs[0]);
-          });
-
-          // Pre-warm the Figma connection once the section nears the viewport so
-          // the eventual click feels instant — without loading the heavy iframe.
-          const protoSection = document.getElementById('prototype');
-          if ('IntersectionObserver' in window && protoSection) {
-            const io = new IntersectionObserver(function (entries) {
-              if (entries[0].isIntersecting) {
-                io.disconnect();
-                ['https://www.figma.com', 'https://www.gstatic.com'].forEach(function (href) {
-                  const l = document.createElement('link');
-                  l.rel = 'preconnect'; l.href = href; l.crossOrigin = '';
-                  document.head.appendChild(l);
-                });
-              }
-            }, { rootMargin: '500px 0px' });
-            io.observe(protoSection);
-          }
-
-          tabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-              if (tab.classList.contains('active') && armed) return;
-              tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-              tab.classList.add('active');
-              tab.setAttribute('aria-selected', 'true');
-              moveIndicator(tab);
-              if (!armed) { arm(tab); } else { loadFlow(tab); }
-            });
-          });
-        })();
-      </script>
-    </section>
-
-    <hr class="case-divider" aria-hidden="true">
-
-    <!-- ===== 05 / RESPONSIBILITY ===== -->
-    <section class="case-section" aria-label="Responsibility">
-      <div class="section-eyebrow"><span class="section-num">05</span>Responsibility</div>
-      <div class="content-full">
-        <h2>Designing around responsibility</h2>
-        <p>Olfactory data felt deeply personal. When I think of my favorite scent, I feel as if it's a memory that belongs only to me. The brief pushed us to heavily consider this. Four safeguards built into the product:</p>
-        <ul>
-          <li><strong>Ghost zones:</strong> user-defined areas where scent detection is automatically turned off, so others around you aren't quietly being scanned.</li>
-          <li><strong>Cognitive-overload prevention:</strong> the app caps scent intensity and how many signals surface at once, so users aren't overwhelmed.</li>
-          <li><strong>Palette-cleanser:</strong> a quick way to clear lingering scents between emissions, so one memory doesn't bleed into the next.</li>
-          <li><strong>Ambient-scent filter:</strong> a way to block unwanted scents from the environment, so users control what they take in (could be considered an additional feature, in the future).</li>
-        </ul>
-      </div>
-    </section>
-
-    <hr class="case-divider" aria-hidden="true">
-
-    <!-- ===== 06 / REFLECTION ===== -->
-    <section id="reflection" class="case-section" aria-label="Reflection" data-nav-label="Reflection">
-      <div class="section-eyebrow"><span class="section-num">06</span>Reflection</div>
-      <div class="content-full">
-        <h2>What 83 hours with a strange sense taught me</h2>
-
-        <div class="reflection-grid">
-          <div class="reflection-card reflection-card--wide">
-            <h3>Kill ideas faster</h3>
-            <p>Day 1 brainstorming ran long, and we nearly lost our pacing trying to settle on a concept. Next time: hard time caps per phase, everyone's top ideas on the table up front, and someone actively flagging when we're drifting past the deadline.</p>
-          </div>
-
-          <div class="reflection-card">
-            <h3>One question I'd keep workshopping</h3>
-            <p><em>"Do users need to see the chemistry behind a scent like 'rain on asphalt,' or is naming the orb enough?"</em></p>
-            <p style="margin-top: 16px;">We didn't have time to resolve this. The app shows both, and neither felt fully right. Honest answer: I don't know yet.</p>
-          </div>
-
-          <div class="reflection-card">
-            <h3>What I'd push for next time</h3>
-            <ul>
-              <li><strong>Animation fidelity:</strong> the orb-float behavior we prototyped and cut.</li>
-              <li><strong>Tool evaluation:</strong> we tried Figma Make. At our scale, building the prototype manually was faster and more controllable.</li>
-              <li><strong>Usability testing:</strong> not possible in 83 hours, but this product needs it before any serious next step.</li>
-            </ul>
-          </div>
-
-          <div class="reflection-card">
-            <h3>Tools used</h3>
-            <ul>
-              <li>Figma: UI design, prototyping, and components.</li>
-              <li>FigJam: collaborative ideation.</li>
-              <li>Google Gemini: brainstorming and concept acceleration.</li>
-            </ul>
-          </div>
+    <section class="hero hero--compact" aria-labelledby="case-heading">
+      <div class="orbs" aria-hidden="true"><span class="orb orb-teal h1a"></span><span class="orb orb-pink h2a"></span><span class="orb orb-rain h3a"></span><span class="orb orb-pink h4a"></span><span class="orb orb-teal h5a"></span><span class="orb orb-rain h6a"></span><span class="orb orb-rain h7a"></span></div>
+      <div class="wrap">
+        <p class="eyebrow">FigBuild 2026 &middot; Designathon</p>
+        <h1 id="case-heading">Linger</h1>
+        <p class="lede">Because some moments should linger.</p>
+        <p class="hero-sub">A multi-feature mobile app for scent-mapping, with a speculative wearable concept, designed in 83 hours.</p>
+        <div class="hero-actions">
+          <a class="button button-on-accent ext" href="https://devpost.com/software/s-jkcvdn" target="_blank" rel="noopener noreferrer">View on Devpost<span class="visually-hidden"> (opens in new tab)</span></a>
         </div>
       </div>
     </section>
 
+    <div class="case-body">
+      <div class="orbs" aria-hidden="true"><span class="orb orb-pink p1"></span><span class="orb orb-teal p2"></span><span class="orb orb-rain p3"></span><span class="orb orb-teal p4"></span><span class="orb orb-pink p5"></span><span class="orb orb-rain p6"></span><span class="orb orb-teal p7"></span><span class="orb orb-pink p8"></span><span class="orb orb-rain p9"></span><span class="orb orb-teal p10"></span><span class="orb orb-rain p11"></span><span class="orb orb-rain p12"></span><span class="orb orb-rain p13"></span><span class="orb orb-rain p14"></span><span class="orb orb-rain p15"></span><span class="orb orb-rain p16"></span><span class="orb orb-rain p17"></span><span class="orb orb-rain p18"></span><span class="orb orb-rain p19"></span><span class="orb orb-rain p20"></span></div>
+
+      <!-- Temporary containers (.temp): content only, to be restyled section by section -->
+      <div class="wrap case-stack">
+
+        <p class="glass temp">&#42; Some features discussed are speculative and not all are implemented in the prototype. Speculative design was central to the FigBuild 2026 brief by Figma.</p>
+
+        <dl class="glass temp temp-row" aria-label="Project details">
+          <div><dt>Timeline</dt><dd>March 2026 &middot; 83 Hours</dd></div>
+          <div><dt>Team</dt><dd>4 Designers</dd></div>
+          <div><dt>Role</dt><dd>UX &amp; UI Design</dd></div>
+        </dl>
+
+        <section class="showcase" aria-label="Linger app showcase">
+          <img class="brand" src="./assets/projects/linger/linger-logo.webp" alt="Linger logo with the tagline &ldquo;Because some moments should linger.&rdquo;" width="1200" height="675">
+          <button type="button" class="zoom" aria-label="View larger: Linger app — scent detection screen"><img src="./assets/projects/linger/linger-screen-1.webp" alt="Linger app — scent detection screen" width="1000" height="2168" loading="lazy" decoding="async"></button>
+          <button type="button" class="zoom" aria-label="View larger: Linger app — sensory library screen"><img src="./assets/projects/linger/linger-screen-2.webp" alt="Linger app — sensory library screen" width="1000" height="2168" loading="lazy" decoding="async"></button>
+        </section>
+
+        <section id="my-role" class="glass temp" aria-label="Project overview">
+          <p class="section-label">My Contributions</p>
+          <h2>UX &amp; UI Design</h2>
+          <ul class="plain-list">
+            <li>UX/UI Design</li><li>Visual Design</li><li>UX Research</li><li>Concept Strategy</li>
+            <li>Ideation</li><li>Prototyping</li><li>Presentation</li><li>Collaboration</li>
+          </ul>
+          <ul class="temp-grid">
+            <li><strong>83 hrs</strong> Concept &rarr; Submission</li>
+            <li><strong>4 flows</strong> Prototyped in Figma</li>
+            <li><strong>4 safeguards</strong> Ensuring Responsibility</li>
+            <li><strong>3 features</strong> +1 Wearable Concept</li>
+          </ul>
+        </section>
+
+        <section id="overview" class="glass temp" aria-label="Project Overview">
+          <p class="section-label"><span>01</span>Overview</p>
+          <h2>83 hours to quantify a sense</h2>
+          <p>FigBuild 2026 asked us to quantify a human sense. We picked <strong>smell</strong>.</p>
+          <p>We were a team of 4, and 2 of us had never partaken in a designathon. As we brainstormed, we decided that smell was not only intriguing, but also fun to speculate about.</p>
+          <p>I pushed, consistently, for ideas that could benefit someone in a serious way. For smell, that meant Alzheimer's and dementia: accessing memories through a sense, on command.</p>
+          <ol class="temp-grid" aria-label="83-hour sprint timeline">
+            <li><strong>01 Friday</strong> Brainstorming<br>Ideation<br>Research</li>
+            <li><strong>02 Saturday</strong> Design</li>
+            <li><strong>03 Sunday</strong> Design<br>Slide Deck<br>Video</li>
+            <li><strong>04 Monday</strong> Final Touches<br>Submission</li>
+          </ol>
+        </section>
+
+        <section id="concept" class="glass temp" aria-label="How we landed on smell">
+          <p class="section-label"><span>02</span>Concept</p>
+          <h2>Two ideas we scrapped first</h2>
+          <p>Before scent, we had two ambitious concepts on the table.</p>
+          <ul>
+            <li><strong>Biophilic AR.</strong> A speculative space-station UI that would swap sterile surroundings for responsive natural scenery, calibrated to your biophilic response. Scope consumed too many resources. AR was a skill gap, and the problem space was too open.</li>
+            <li><strong>A sensory-deprivation cloak.</strong> An app-controlled wearable that compresses your sense of time, built around pain and boredom: MRIs for chronic-pain patients, and long boring flights. The team didn't align, and the vision of our app prototype felt lackluster.</li>
+          </ul>
+          <p>We returned to scent. It was feasible in 83 hours, and we had a shared visual excitement about what scent could <em>look</em> like. The use case shifted early: our first instinct was a scanner for identifying someone's perfume, but it didn't feel weighty or useful enough. A niche idea like that was good, but we wanted to use this opportunity to think outside the box. Once we reframed around helping someone with Alzheimer's re-access a memory, the project earned its scope.</p>
+        </section>
+
+        <section id="app" class="glass temp" aria-label="The App">
+          <p class="section-label"><span>03</span>The App</p>
+          <h2>A scent app, and the wearable it would need to exist</h2>
+          <p>The app does four things: detect, archive, map, and emit (we consider detection and archiving to be part of 1 feature). A speculative wearable then entered the picture, because we had to emit from somewhere. A brain chip felt too easy (as it could be argued for any project in this designathon). A nose-worn attachment was the most honest delivery mechanism for our concept, it might seem basic, but we wanted it to feel like a product you could easily imagine. Most of our time, though, was spent on the app.</p>
+        </section>
+
+        <section class="glass temp temp-split" aria-labelledby="detect-heading">
+          <div>
+            <h2 id="detect-heading">A. Detect</h2>
+            <p>The wearable senses ambient chemical compounds in real-time. Users capture a scent as a "memory signal", represented by an orb whose color reflects its chemical family, and whose texture and vibrancy reflect the state of the moment it was captured (by default, but customizable).</p>
+          </div>
+          <button type="button" class="zoom" aria-label="View larger: Linger wearable interface showing scent detection and orb visualization"><img src="./assets/projects/linger/linger-detect.png" alt="Linger wearable interface showing scent detection and orb visualization" width="1572" height="3408" loading="lazy" decoding="async"></button>
+        </section>
+
+        <section class="glass temp temp-split" aria-labelledby="archive-heading">
+          <div>
+            <h2 id="archive-heading">B. Archive</h2>
+            <p>A personal library of olfactory history. Each entry logs date, location, mood, and scent intensity, letting users revisit moments through a non-linear, sensory lens.</p>
+          </div>
+          <button type="button" class="zoom" aria-label="View larger: Linger sensory library showing scent history entries with mood and location data"><img src="./assets/projects/linger/linger-library.webp" alt="Linger sensory library showing scent history entries with mood and location data" width="1000" height="2168" loading="lazy" decoding="async"></button>
+        </section>
+
+        <section class="glass temp temp-split" aria-labelledby="map-heading">
+          <div>
+            <h2 id="map-heading">C. Map</h2>
+            <p>A spatial visualization of the user's scent-scape. View saved signals, discover similar scents in the environment, or follow scent trails through a place.</p>
+          </div>
+          <button type="button" class="zoom" aria-label="View larger: Linger olfactory map showing spatial scent visualization and trails"><img src="./assets/projects/linger/linger-map.webp" alt="Linger olfactory map showing spatial scent visualization and trails" width="1000" height="2168" loading="lazy" decoding="async"></button>
+        </section>
+
+        <section class="glass temp" aria-label="Prototype">
+          <p class="section-label"><span>04</span>Prototype</p>
+          <h2>Orbs as a diegetic interface</h2>
+          <p>Before orbs, we tried perfume-bottles, gradients, and a few other directions. The orbs just felt right to all four of us. We all felt like we knew what they were attempting to portray, through speculation. They stayed customizable in color, they felt abstract enough to hold meaning without prescribing it, and they doubled as a living home screen where favorite scents grow with each scan.</p>
+          <ul>
+            <li><strong>Vibrancy</strong> = scent intensity</li>
+            <li><strong>Hue</strong> = chemical family</li>
+            <li><strong>Diffusion</strong> = scent longevity and range</li>
+          </ul>
+        </section>
+
+        <section class="glass temp" aria-labelledby="demo-heading">
+          <h2 id="demo-heading">Demo</h2>
+          <video controls preload="metadata" aria-label="Linger prototype demo video">
+            <source src="./assets/projects/linger/linger-demo.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </section>
+
+        <section id="prototype" class="glass temp" aria-labelledby="proto-heading">
+          <h2 id="proto-heading">Interactive Prototype</h2>
+          <p>Select a flow to explore below.</p>
+          <div class="proto-tabs" role="group" aria-label="Prototype flows">
+          <button type="button" class="button proto-tab" aria-pressed="true" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=468-12312%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=468%3A12312" data-open="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=468-12312&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=468%3A12312">Scent Detection</button>
+          <button type="button" class="button proto-tab" aria-pressed="false" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=267-541%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=267%3A541" data-open="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=267-541&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=267%3A541">Scent Mapping</button>
+          <button type="button" class="button proto-tab" aria-pressed="false" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=362-8240%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=362%3A8240" data-open="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=362-8240&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=362%3A8240">Scent Archive</button>
+          <button type="button" class="button proto-tab" aria-pressed="false" data-src="https://www.figma.com/embed?embed_host=share&amp;url=https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1%26node-id=620-2574%26scaling=scale-down%26content-scaling=fixed%26starting-point-node-id=620%3A2574" data-open="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=620-2574&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=620%3A2574">Scent Emission</button>
+          </div>
+          <div class="proto-frame">
+            <button type="button" class="button button-primary" id="proto-poster">Try interactive prototype</button>
+            <iframe id="proto-iframe" title="Linger interactive prototype" allowfullscreen hidden></iframe>
+          </div>
+          <p><a id="proto-open-link" class="button ext" href="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=468-12312&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=468%3A12312" target="_blank" rel="noopener noreferrer">Open in Figma<span class="visually-hidden"> (opens in new tab)</span></a></p>
+        </section>
+
+        <section class="glass temp" aria-label="Responsibility">
+          <p class="section-label"><span>05</span>Responsibility</p>
+          <h2>Designing around responsibility</h2>
+          <p>Olfactory data felt deeply personal. When I think of my favorite scent, I feel as if it's a memory that belongs only to me. The brief pushed us to heavily consider this. Four safeguards built into the product:</p>
+          <ul>
+            <li><strong>Ghost zones:</strong> user-defined areas where scent detection is automatically turned off, so others around you aren't quietly being scanned.</li>
+            <li><strong>Cognitive-overload prevention:</strong> the app caps scent intensity and how many signals surface at once, so users aren't overwhelmed.</li>
+            <li><strong>Palette-cleanser:</strong> a quick way to clear lingering scents between emissions, so one memory doesn't bleed into the next.</li>
+            <li><strong>Ambient-scent filter:</strong> a way to block unwanted scents from the environment, so users control what they take in (could be considered an additional feature, in the future).</li>
+          </ul>
+        </section>
+
+        <section id="reflection" class="glass temp" aria-label="Reflection">
+          <p class="section-label"><span>06</span>Reflection</p>
+          <h2>What 83 hours with a strange sense taught me</h2>
+          <h3>Kill ideas faster</h3>
+          <p>Day 1 brainstorming ran long, and we nearly lost our pacing trying to settle on a concept. Next time: hard time caps per phase, everyone's top ideas on the table up front, and someone actively flagging when we're drifting past the deadline.</p>
+          <h3>One question I'd keep workshopping</h3>
+          <p><em>"Do users need to see the chemistry behind a scent like 'rain on asphalt,' or is naming the orb enough?"</em></p>
+          <p>We didn't have time to resolve this. The app shows both, and neither felt fully right. Honest answer: I don't know yet.</p>
+          <h3>What I'd push for next time</h3>
+          <ul>
+            <li><strong>Animation fidelity:</strong> the orb-float behavior we prototyped and cut.</li>
+            <li><strong>Tool evaluation:</strong> we tried Figma Make. At our scale, building the prototype manually was faster and more controllable.</li>
+            <li><strong>Usability testing:</strong> not possible in 83 hours, but this product needs it before any serious next step.</li>
+          </ul>
+          <h3>Tools used</h3>
+          <ul>
+            <li>Figma: UI design, prototyping, and components.</li>
+            <li>FigJam: collaborative ideation.</li>
+            <li>Google Gemini: brainstorming and concept acceleration.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
   </main>
 
-  <!-- Image lightbox for phone screens -->
-  <div id="img-lightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
-    <button class="img-lightbox-close" type="button" aria-label="Close preview">&times;</button>
-    <img class="img-lightbox-img" alt="">
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Image preview">
+    <button type="button" class="button" id="lightbox-close">Close</button>
+    <img alt="" id="lightbox-img">
+  </dialog>
 
-  <script>
-    (function () {
-      const selector = '.linger-showcase-row .phone-pair img, .image-col img';
-      const imgs    = document.querySelectorAll(selector);
-      const box     = document.getElementById('img-lightbox');
-      const boxImg  = box.querySelector('.img-lightbox-img');
-      const closeBt = box.querySelector('.img-lightbox-close');
-      let lastFocus = null;
+  <footer class="site-footer glass">
+    <div class="site-footer-inner">
+      <p class="footer-copy">&copy; 2026 Chris Rudnew</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="button" id="back-to-top">Back to top</button>
+    </div>
+  </footer>
 
-      function openLB(img) {
-        lastFocus = document.activeElement;
-        boxImg.src = img.src;
-        boxImg.alt = img.alt || '';
-        box.classList.add('open');
-        box.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        closeBt.focus();
-      }
-      function closeLB() {
-        box.classList.remove('open');
-        box.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-      }
-
-      imgs.forEach(img => {
-        img.classList.add('zoomable-img');
-        img.setAttribute('tabindex', '0');
-        img.setAttribute('role', 'button');
-        img.setAttribute('aria-label', 'View larger: ' + (img.alt || 'image'));
-        img.addEventListener('click', () => openLB(img));
-        img.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLB(img); }
-        });
-      });
-
-      closeBt.addEventListener('click', closeLB);
-      box.addEventListener('click', e => { if (e.target === box || e.target === boxImg) closeLB(); });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && box.classList.contains('open')) closeLB();
-      });
-    })();
-  </script>
-
-  <footer-component></footer-component>
-
-  <script src="./layout.js?v=32"></script>
-
-  <!-- Linger: Frutiger Aero — shimmery light water bg, glassy orbs bouncing -->
-  <script>
-  (function () {
-    const canvas = document.querySelector('.liquid-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    // ── Soft disk shapes — app palette: teal + dusty-pink + periwinkle ──
-    const DISKS = [
-      // Teal/cyan blob, upper-left
-      { nx:0.16, ny:0.22, rx:0.28, ry:0.18, rot:-0.20, c:'28,168,192',  a:0.55, spd:0.42, ph:0.0 },
-      // Soft dusty-pink, right side
-      { nx:0.84, ny:0.27, rx:0.11, ry:0.43, rot: 0.06, c:'215,148,165', a:0.52, spd:0.35, ph:1.8 },
-      // Periwinkle/lavender, lower-left
-      { nx:0.24, ny:0.90, rx:0.33, ry:0.18, rot: 0.14, c:'172,178,228', a:0.68, spd:0.38, ph:4.2 },
-      // Medium blue, lower-centre
-      { nx:0.52, ny:0.84, rx:0.24, ry:0.13, rot: 0.22, c:'148,178,222', a:0.55, spd:0.32, ph:5.4 },
-      // Light sky-blue, top-right
-      { nx:0.65, ny:0.15, rx:0.20, ry:0.12, rot:-0.08, c:'155,215,235', a:0.48, spd:0.48, ph:3.0 },
-      // Periwinkle oval, left-centre
-      { nx:0.08, ny:0.52, rx:0.22, ry:0.14, rot:-0.30, c:'100,140,210', a:0.50, spd:0.40, ph:2.6 },
-    ];
-
-    // ── Large glass orbs — teal-dominant, matching app orb colours ──
-    const LARGE_ORBS = [
-      // Big teal sphere, lower-right
-      { nx:0.92, ny:0.95, r:0.28, spd:0.38, ph:0.0,
-        s0:'255,255,255', s1:'188,232,225', s2:'38,172,195', s3:'88,142,205' },
-      // Pale periwinkle partial orb, lower-centre
-      { nx:0.30, ny:1.08, r:0.38, spd:0.30, ph:2.5,
-        s0:'255,255,255', s1:'215,218,245', s2:'178,188,235', s3:'195,178,238' },
-    ];
-
-    // ── Small glass dots — teal and dusty-pink to match app orb palette ──
-    const DOTS = [
-      { nx:0.13, ny:0.12, r: 8, c:'210,138,155', ph:0.0 }, // dusty pink
-      { nx:0.75, ny:0.13, r:10, c:'38,178,205',  ph:1.5 }, // teal
-      { nx:0.22, ny:0.50, r: 7, c:'38,178,205',  ph:3.0 }, // teal
-      { nx:0.93, ny:0.46, r: 7, c:'210,138,155', ph:4.5 }, // dusty pink
-      { nx:0.09, ny:0.84, r: 7, c:'38,178,205',  ph:2.2 }, // teal
-    ];
-
-    function resize() {
-      canvas.width  = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    }
-
-    function draw(ts) {
-      const t = (ts || 0) * 0.001;
-      const w = canvas.width, h = canvas.height;
-      const s = Math.min(w, h);
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-
-      if (isDark) {
-        // Dark navy background — shapes draw at full opacity, clearly visible
-        ctx.fillStyle = '#060E22';
-        ctx.fillRect(0, 0, w, h);
-      } else {
-      // ── Background: sky-blue fading to lavender (matches ref) ──
-      const bgG = ctx.createLinearGradient(0, 0, w, h);
-      bgG.addColorStop(0,   '#b8d6ec');
-      bgG.addColorStop(0.45,'#c4d4ec');
-      bgG.addColorStop(1,   '#d2cce8');
-      ctx.fillStyle = bgG; ctx.fillRect(0, 0, w, h);
-      } // end light mode background
-
-      // ── Soft disk shapes — gradient ellipses, NO ctx.filter for 60fps ──
-      // Each disk: scale CTM to rx×ry, draw radial gradient unit-circle
-      DISKS.forEach(d => {
-        // Drift: two independent sine waves per axis for organic figure-8 feel
-        const ox = Math.sin(t * d.spd        + d.ph)         * 0.10
-                 + Math.sin(t * d.spd * 0.61 + d.ph + 2.1)   * 0.04;
-        const oy = Math.cos(t * d.spd * 0.78 + d.ph + 1.1)   * 0.08
-                 + Math.cos(t * d.spd * 0.53 + d.ph + 3.7)   * 0.03;
-        // Gentle rotation sway
-        const ra = d.rot + Math.sin(t * d.spd * 0.4 + d.ph)  * 0.14;
-        // Subtle scale breathe
-        const sc = 1 + Math.sin(t * d.spd * 0.5 + d.ph * 1.3) * 0.06;
-        const rx = d.rx * w * sc;
-        const ry = d.ry * h * sc;
-        ctx.save();
-        ctx.translate((d.nx + ox) * w, (d.ny + oy) * h);
-        ctx.rotate(ra);
-        ctx.scale(rx, ry);
-        // Radial gradient in local (unit) space — soft falloff at edge
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        g.addColorStop(0,    `rgba(${d.c},${d.a})`);
-        g.addColorStop(0.55, `rgba(${d.c},${(d.a * 0.75).toFixed(2)})`);
-        g.addColorStop(1,    `rgba(${d.c},0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      });
-
-      // ── Large glass orbs — sharp, gradient like ref orb image ──
-      LARGE_ORBS.forEach(o => {
-        const px = (o.nx + Math.sin(t * o.spd        + o.ph) * 0.05) * w;
-        const py = (o.ny + Math.cos(t * o.spd * 0.78 + o.ph) * 0.04) * h;
-        const r  = o.r * Math.min(w, h);
-        // Outer glow halo
-        const glow = ctx.createRadialGradient(px, py, r * 0.5, px, py, r * 1.8);
-        glow.addColorStop(0, `rgba(${o.s2},0.18)`);
-        glow.addColorStop(1, `rgba(${o.s2},0)`);
-        ctx.fillStyle = glow; ctx.fillRect(px-r*1.8, py-r*1.8, r*3.6, r*3.6);
-        // Glass body: specular → warm highlight → main → lavender rim
-        const hx = px - r*0.34, hy = py - r*0.28;
-        const sg = ctx.createRadialGradient(hx, hy, 0, px, py, r);
-        sg.addColorStop(0,    `rgba(${o.s0},0.96)`);
-        sg.addColorStop(0.12, `rgba(${o.s1},0.92)`);
-        sg.addColorStop(0.40, `rgba(${o.s2},0.88)`);
-        sg.addColorStop(0.72, `rgba(${o.s3},0.62)`);
-        sg.addColorStop(1,    `rgba(${o.s2},0.06)`);
-        ctx.fillStyle = sg;
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      // ── Small glass dots — iridescent spheres, ref positions ──
-      DOTS.forEach(d => {
-        const px = d.nx * w + Math.sin(t * 0.22 + d.ph) * 4;
-        const py = d.ny * h + Math.cos(t * 0.18 + d.ph) * 3;
-        const r  = d.r;
-        const gl = ctx.createRadialGradient(px, py, 0, px, py, r * 3);
-        gl.addColorStop(0, `rgba(${d.c},0.22)`); gl.addColorStop(1, `rgba(${d.c},0)`);
-        ctx.fillStyle = gl; ctx.fillRect(px-r*3, py-r*3, r*6, r*6);
-        const sp = ctx.createRadialGradient(px-r*0.32, py-r*0.28, 0, px, py, r);
-        sp.addColorStop(0,    'rgba(255,255,255,0.96)');
-        sp.addColorStop(0.18, `rgba(${d.c},0.92)`);
-        sp.addColorStop(0.68, `rgba(${d.c},0.50)`);
-        sp.addColorStop(1,    `rgba(${d.c},0.10)`);
-        ctx.fillStyle = sp;
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      if (!canvas._stopped) requestAnimationFrame(draw);
-    }
-
-    resize();
-    canvas._stopped = true;
-    requestAnimationFrame(() => {
-      draw(5000);
-      new ResizeObserver(() => { resize(); draw(5000); }).observe(canvas);
-    });
-    document.addEventListener('themechange', () => draw(5000));
-  })();
-  </script>
-
-  <!-- GSAP + ScrollTrigger (locally bundled — no CDN round-trips) -->
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="./anim-io.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    /* Drop the FOUC pre-hide class before any tween reads computed styles —
-       gsap.from() would otherwise record the hidden state as its destination. */
-    document.documentElement.classList.remove('pre-anim');
-    const mm = gsap.matchMedia();
-
-    // Extend cursor hover to page-specific elements
-    addCursorHover('.process-icon, .overview-card, .stat-card, .reflection-card');
-
-    /* ==================== HERO SHEEN + 3D TILT ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      const backdrop = document.querySelector('.hero-text-backdrop');
-      const sheen    = document.querySelector('.hero-sheen-follow');
-      if (!backdrop || !sheen) return;
-      const TILT_MAX = 2;
-      gsap.set(backdrop, { transformPerspective: 1200, transformOrigin: '50% 50%' });
-      const rxTo = gsap.quickTo(backdrop, 'rotationX', { duration: 0.7, ease: 'power3.out' });
-      const ryTo = gsap.quickTo(backdrop, 'rotationY', { duration: 0.7, ease: 'power3.out' });
-      const setSheenPos = (nx, ny) => { sheen.style.setProperty('--sx', (nx*100)+'%'); sheen.style.setProperty('--sy', (ny*100)+'%'); };
-      function onMove(e)  { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); }
-      function onEnter(e) { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); gsap.to(sheen,{opacity:1,duration:0.5,ease:'power2.out'}); }
-      function onLeave()  { gsap.to(sheen,{opacity:0,duration:0.7,ease:'power3.out'}); rxTo(0); ryTo(0); }
-      backdrop.addEventListener('mousemove', onMove);
-      backdrop.addEventListener('mouseenter', onEnter);
-      backdrop.addEventListener('mouseleave', onLeave);
-    });
-
-    /* ==================== HERO ENTRANCE ==================== */
-    if (motionOk()) {
-      gsap.set(['.hero-liquid-bg', '.hero-glass-sheen', '.case-hero'], { opacity: 0, y: 60 });
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to(['.hero-liquid-bg', '.hero-glass-sheen', '.case-hero'], { y: 0, opacity: 1, duration: 1, delay: 0.2 })
-        .from('.case-eyebrow',        { y: 20, opacity: 0, duration: 0.6 }, '-=0.55')
-        .from('.case-hero h1',        { y: 50, opacity: 0, duration: 0.9 }, '-=0.45')
-        .from('.case-tagline',        { y: 30, opacity: 0, duration: 0.7 }, '-=0.45')
-        .from('.case-hero .subtitle', { y: 25, opacity: 0, duration: 0.6 }, '-=0.35')
-        .from('.case-btn',            { y: 20, opacity: 0, duration: 0.5 }, '-=0.25');
-    }
-
-    /* ==================== DESKTOP SCROLL ANIMATIONS ==================== */
-    /* Handled by anim-io.js (CSS @keyframes + IntersectionObserver).
-       Header hide/show handled by layout.js RAF handler.
-       Zero per-frame JS — GPU-composited transform/opacity only. */
-
-    /* ==================== MARQUEE — seamless infinite scroll ==================== */
-    document.querySelectorAll('.marquee-track').forEach(track => {
-      const wrap = track.closest('.marquee-wrap');
-      const origChildren = Array.from(track.children);
-      const measureClone = track.cloneNode(true);
-      measureClone.style.position = 'absolute';
-      measureClone.style.visibility = 'hidden';
-      document.body.appendChild(measureClone);
-      const oneSetWidth = measureClone.scrollWidth;
-      document.body.removeChild(measureClone);
-
-      const copies = Math.ceil(window.innerWidth / oneSetWidth) + 2;
-      for (let i = 0; i < copies; i++) {
-        origChildren.forEach(child => track.appendChild(child.cloneNode(true)));
-      }
-
-      const speed = 30;
-      let offset = 0, paused = false, lastTime = null;
-
-      wrap.addEventListener('mouseenter', () => { paused = true; });
-      wrap.addEventListener('mouseleave', () => { paused = false; lastTime = null; });
-
-      function animate(now) {
-        if (!paused && motionOk()) {
-          if (lastTime !== null) {
-            const dt = (now - lastTime) / 1000;
-            offset -= speed * dt;
-            if (Math.abs(offset) >= oneSetWidth) offset += oneSetWidth;
-            track.style.transform = 'translateX(' + offset + 'px)';
-          }
-          lastTime = now;
-        } else { lastTime = null; }
-        requestAnimationFrame(animate);
-      }
-      requestAnimationFrame(animate);
-    });
-  </script>
-
+  <script src="./v2/header.js"></script>
+  <script src="./v2/linger-rays.js"></script>
+  <script src="./v2/linger.js"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <!-- Shape of the soft glows in the hero. Kept to the edges so the text sits on plain color.
+       Used as a mask: the color comes from the glow-hero color token. -->
+  <filter id="soft" filterUnits="userSpaceOnUse" x="-500" y="-500" width="2600" height="2000">
+    <feGaussianBlur stdDeviation="80"/>
+  </filter>
+  <g filter="url(#soft)">
+    <path d="M-160 250C40 170 280 300 240 450C210 570 420 610 370 740C300 900 20 830 -160 790Z"/>
+    <path d="M1760 360C1560 300 1420 420 1410 540C1400 660 1190 640 1220 780C1260 930 1580 900 1760 830Z"/>
+    <path fill-opacity=".55" d="M880 -160C1030 -40 1180 90 1320 50C1470 10 1480 -110 1400 -200Z"/>
+    <path fill-opacity=".6" d="M470 930C600 790 780 880 930 820C1100 750 1220 900 1130 1010L540 1030Z"/>
+  </g>
+</svg>

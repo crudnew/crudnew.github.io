@@ -1,19 +1,48 @@
 /* ============================================================
    v2/footer.css — footer styles for the v2 design system.
-   Markup lives in each page (see index.html <footer>). Uses .button from base.css.
+   Mirrors the header: a flat, full-width frosted bar (a .glass surface; class
+   set in the markup) with the same 1100px inner column, links and button.
+   Markup lives in each page (see index.html <footer>).
 ============================================================ */
 
-footer {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 24px 32px;
-  border-top: 1px solid var(--text);
+.site-footer {
+  margin-top: clamp(40px, 6vw, 80px);
+  border-radius: 0;
+  border-width: 1px 0 0;     /* hairline on top, like the header's under it */
+  box-shadow: none;
 }
 
-.footer-bottom {
+.site-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: var(--header-height);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 16px 24px;
+}
+
+.footer-copy { margin: 0; color: var(--text-muted); }
+
+.footer-nav { margin-left: auto; }
+.footer-nav ul {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-nav a { color: var(--text); text-decoration: none; }
+.footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.site-footer .button { padding: 6px 14px; }
+
+/* Small screens: stack, still left-aligned like the header's menu */
+@media (max-width: 760px) {
+  .site-footer-inner { flex-wrap: wrap; padding-block: 16px; }
+  .footer-nav { margin-left: 0; order: 1; width: 100%; }
+  .footer-copy { order: 2; margin-right: auto; }
+  .site-footer .button { order: 3; }
 }
