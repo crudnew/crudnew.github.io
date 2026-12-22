@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-contrast="normal" data-motion="normal">
+<html lang="en" class="weact" data-theme="light" data-contrast="normal" data-motion="normal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,133 +8,96 @@
   <link rel="icon" type="image/png" href="./assets/shared/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=172">
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- v2 design system -->
+  <link rel="stylesheet" href="./v2/tokens.css">
+  <link rel="stylesheet" href="./v2/base.css">
   <link rel="stylesheet" href="./v2/transitions.css">
-  <link rel="stylesheet" href="./weact.css?v=8">
-  <script>(function(){function applyPrefs(){var t=localStorage.getItem('theme')||'light',c=localStorage.getItem('contrast')||'normal',m=localStorage.getItem('motion')||'normal';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-contrast',c);document.documentElement.setAttribute('data-motion',m);}applyPrefs();var motionOn=(localStorage.getItem('motion')||'normal')!=='reduced'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(motionOn){document.documentElement.classList.add('pre-anim');setTimeout(function(){document.documentElement.classList.remove('pre-anim');},1500);}window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
-  <style>
-    /* Hero card breathing room */
-    .case-main .hero-wrapper { margin-top: var(--header-clearance) !important; margin-bottom: 48px !important; width: calc(100% - 88px) !important; }
-    @media (max-width: 1023px) { .case-main .hero-wrapper { width: calc(100% - 56px) !important; } }
-    @media (max-width: 799px)  { .case-main .hero-wrapper { width: calc(100% - 36px) !important; } }
-    .hero-wrapper .case-btn { margin-top: 0; }
-
-    /* Outer glass card — civic blue tint */
-    .hero-wrapper .case-hero {
-      background: rgba(235, 243, 255, 0.08) !important;
-      border: 1px solid rgba(180, 210, 255, 0.50) !important;
-      box-shadow: 0 8px 40px rgba(10,40,120,0.14), inset 0 1px 0 rgba(255,255,255,0.72) !important;
-    }
-    /* Inner frosted panel — see-through frost (blur removed); 0.74 keeps the
-       animation faintly visible while holding dark text WCAG-safe. */
-    .hero-wrapper .case-hero .hero-text-backdrop {
-      background: rgba(235, 243, 255, 0.54);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(180, 210, 255, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 4px 24px rgba(10,40,120,0.08);
-    }
-    .hero-wrapper .case-hero .hero-text-backdrop .case-eyebrow { color: #0D3B82 !important; }
-
-    /* Dark mode hero glass */
-    [data-theme="dark"] .hero-wrapper .case-hero {
-      background: rgba(8, 18, 55, 0.58) !important;
-      border-color: rgba(60, 120, 220, 0.20) !important;
-      box-shadow: 0 6px 48px rgba(0,5,20,0.55), 0 2px 12px rgba(0,5,20,0.35), inset 0 1px 0 rgba(80,150,255,0.12) !important;
-    }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop {
-      background: rgba(6, 14, 44, 0.54);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1px solid rgba(60, 120, 220, 0.16);
-      box-shadow: inset 0 1px 0 rgba(80,150,255,0.12), 0 2px 20px rgba(0,5,20,0.40);
-    }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop .case-eyebrow { color: #7AAEE0 !important; }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop h1 { color: #E8F0FC !important; }
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop .case-tagline,
-    [data-theme="dark"] .hero-wrapper .case-hero .hero-text-backdrop p { color: #9DBBE8 !important; }
-
-    /* Image shadows */
-    .phone-pair img       { box-shadow: var(--shadow-lg); }
-    .image-col img        { box-shadow: var(--shadow-md); border-radius: var(--radius-md); max-height: 420px; width: auto; max-width: 100%; }
-    /* High contrast: always dark hero, white border */
-    [data-contrast="high"] .hero-wrapper .case-hero { background: rgba(0,0,0,0.85) !important; border: 2px solid #FFFFFF !important; box-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop { background: rgba(0,0,0,0.94) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 1px solid rgba(255,255,255,0.80) !important; box-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop .case-eyebrow { color: #FFD9CC !important; text-shadow: none !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop h1 { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; background: none !important; background-clip: initial !important; -webkit-background-clip: initial !important; text-shadow: none !important; }
-    [data-theme="dark"][data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop h1 { color: #EEEEEE !important; -webkit-text-fill-color: #EEEEEE !important; }
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop .case-tagline,
-    [data-contrast="high"] .hero-wrapper .case-hero .hero-text-backdrop p { color: #EEEEEE !important; text-shadow: none !important; }
-  </style>
+  <link rel="stylesheet" href="./v2/header.css">
+  <link rel="stylesheet" href="./v2/footer.css">
+  <link rel="stylesheet" href="./v2/home.css">
+  <link rel="stylesheet" href="./v2/weact.css">
+  <!-- Restore saved display preferences before first paint (no flash) -->
+  <script>(function(){function applyPrefs(){var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'light');d.setAttribute('data-contrast',localStorage.getItem('contrast')||'normal');d.setAttribute('data-motion',localStorage.getItem('motion')||'normal');}applyPrefs();window.addEventListener('pageshow',function(e){if(e.persisted)applyPrefs();});})();</script>
 </head>
-<body data-page-tint="weact">
+<body>
+
+  <div class="stage" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header-component></header-component>
 
-  <main id="main-content" class="case-main">
-
-    <!-- ===== HERO ===== -->
-    <div class="hero-wrapper">
-      <div class="hero-liquid-bg" aria-hidden="true">
-        <canvas class="liquid-canvas"></canvas>
-      </div>
-      <section class="case-hero" aria-labelledby="case-heading">
-        <div class="hero-text-backdrop">
-          <div class="hero-sheen-follow" aria-hidden="true"></div>
-          <p class="case-eyebrow">UofT &middot; UX Research &amp; Design</p>
-          <h1 id="case-heading">WeAct</h1>
-          <p class="case-tagline">Reimagining Local Volunteering</p>
-          <p class="subtitle">Making local volunteering easier to find and commit to.</p>
-          <a href="https://drive.google.com/file/d/1oeNJXXVI3CQq3b7DsUA_jdK6QgXrs4yU/view?usp=drive_link" class="case-btn" target="_blank" rel="noopener noreferrer" aria-label="Open Google Drive Case Study">
-            Open Full Case Study
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-          </a>
+  <header class="site-header glass">
+    <div class="site-header-inner">
+      <a class="site-name" href="/">Chris Rudnew</a>
+      <div class="site-header-actions">
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/#projects">Work</a></li>
+            <li><a href="/about" data-path="/about">About</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a class="button ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          </ul>
+        </nav>
+        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <div class="display-menu">
+          <button type="button" class="display-btn" aria-expanded="false" aria-controls="display-panel" aria-label="Display preferences">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="display-label">Display</span>
+          </button>
+          <div class="display-panel" id="display-panel" role="group" aria-label="Display preferences" hidden>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="dark-toggle-btn"><span>Dark mode</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="contrast-toggle-btn"><span>High contrast</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="motion-toggle-btn"><span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
+          </div>
         </div>
-      </section>
-      <div class="hero-glass-sheen" aria-hidden="true"></div>
-    </div>
-
-    <!-- Project Meta -->
-    <div class="case-meta" aria-label="Project details">
-      <div class="meta-item">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">Fall 2025 · 12 Weeks</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">4 Members</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">UX Research &amp; Design</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Context</span>
-        <span class="meta-value">University of Toronto</span>
       </div>
     </div>
+  </header>
 
-    <!-- Phone Mockups + Logo -->
-    <section class="case-showcase" aria-label="WeAct app showcase">
-      <div class="phone-pair">
-        <img src="./assets/projects/weact/weact-phone-volunteer.png" alt="WeAct app volunteer screen on iPhone">
-        <img src="./assets/projects/weact/weact-phone-listview.png" alt="WeAct app list view screen on iPhone">
+  <main id="main-content" tabindex="-1">
+
+    <section class="hero hero--compact" aria-labelledby="case-heading">
+      <div class="hero-map" aria-hidden="true"></div>
+      <div class="pins" aria-hidden="true"><span class="pin pin-1"></span><span class="pin pin-2"></span><span class="pin pin-3"></span><span class="pin pin-4"></span><span class="pin pin-5"></span><span class="pin pin-6"></span><span class="pin pin-7"></span></div>
+      <div class="wrap">
+        <p class="eyebrow">UofT &middot; UX Research &amp; Design</p>
+        <h1 id="case-heading">WeAct</h1>
+        <p class="lede">Reimagining Local Volunteering</p>
+        <p class="hero-sub">Making local volunteering easier to find and commit to.</p>
+        <div class="hero-actions">
+          <a class="button button-on-accent ext" href="https://drive.google.com/file/d/1oeNJXXVI3CQq3b7DsUA_jdK6QgXrs4yU/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Open Google Drive Case Study">Open Full Case Study</a>
+        </div>
       </div>
-      <img class="case-logo-img" src="./assets/projects/weact/weact-logo.png" alt="WeAct logo">
     </section>
 
-    <!-- ===== OVERVIEW BAND ===== -->
-    <section class="case-band" aria-label="Project overview">
-      <div class="case-band-inner">
-        <div class="overview-grid">
-          <div class="overview-card">
-            <h3>The Problem</h3>
+    <div class="wrap case-stack">
+
+      <div class="glass intro">
+        <dl class="details" aria-label="Project details">
+          <div><dt>Timeline</dt><dd>Fall 2025 &middot; 12 Weeks</dd></div>
+          <div><dt>Team</dt><dd>4 Members</dd></div>
+          <div><dt>Role</dt><dd>UX Research &amp; Design</dd></div>
+          <div><dt>Context</dt><dd>University of Toronto</dd></div>
+        </dl>
+
+        <section class="showcase" aria-label="WeAct app showcase">
+          <button type="button" class="zoom zoom-phone" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-phone-volunteer.png" alt="WeAct app volunteer screen on iPhone" width="453" height="912"></button>
+          <button type="button" class="zoom zoom-phone" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-phone-listview.png" alt="WeAct app list view screen on iPhone" width="453" height="912"></button>
+          <img class="logo" src="./assets/projects/weact/weact-logo.png" alt="WeAct logo" width="616" height="308">
+        </section>
+      </div>
+
+      <section class="glass overview" aria-label="Project overview">
+        <div class="overview-head">
+          <div class="problem">
+            <h2>The Problem</h2>
             <p>Locals want to volunteer, but can't easily find opportunities that fit their schedules, interests, and life-goals.</p>
           </div>
-          <div class="overview-card">
-            <h3>My Role</h3>
+          <div>
+            <h2>My Role</h2>
             <div class="role-columns">
               <ul>
                 <li>UX Research</li>
@@ -152,92 +115,32 @@
             </div>
           </div>
         </div>
+        <ul class="stats">
+          <li><strong>8</strong> <span>User Interviews</span></li>
+          <li><strong>8</strong> <span>Usability Tests</span></li>
+          <li><strong>4</strong> <span>Team Members</span></li>
+          <li><strong>12</strong> <span>Week Timeline</span></li>
+        </ul>
+      </section>
 
-        <div class="case-stats">
-          <div class="stat-card">
-            <span class="stat-number">8</span>
-            <span class="stat-label">User Interviews</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">8</span>
-            <span class="stat-label">Usability Tests</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">4</span>
-            <span class="stat-label">Team Members</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number">12</span>
-            <span class="stat-label">Week Timeline</span>
-          </div>
-        </div>
+      <div class="glass route">
+        <ol class="steps">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Research</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="16" height="6" rx="1"/><rect x="6" y="8" width="12" height="6" rx="1"/><rect x="8" y="2" width="8" height="6" rx="1"/></svg>Synthesis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Ideation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="5"/><line x1="16" y1="2" x2="16" y2="5"/><line x1="8" y1="19" x2="8" y2="22"/><line x1="16" y1="19" x2="16" y2="22"/><line x1="2" y1="8" x2="5" y2="8"/><line x1="2" y1="16" x2="5" y2="16"/><line x1="19" y1="8" x2="22" y2="8"/><line x1="19" y1="16" x2="22" y2="16"/><rect x="5" y="5" width="14" height="14" rx="1"/></svg>Prototyping</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Testing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>Iteration</li>
+        </ol>
       </div>
-    </section>
 
-    <!-- Process Pipeline -->
-    <div class="process-pipeline">
-      <div class="process-pipeline-card">
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <section id="research" class="glass case-window" aria-label="Research, Synthesis and Ideation">
+        <div class="sec-head">
+          <div>
+            <p class="section-label"><span>01</span>Research &amp; Discovery</p>
+            <h2>Research, Synthesis and Ideation...</h2>
           </div>
-          <span class="process-label">Research</span>
-        </div>
-        <span class="process-arrow">
-          <svg viewBox="0 0 28 18" fill="none"><path d="M2 9h24M20 3l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="14" width="16" height="6" rx="1"/><rect x="6" y="8" width="12" height="6" rx="1"/><rect x="8" y="2" width="8" height="6" rx="1"/></svg>
-          </div>
-          <span class="process-label">Synthesis</span>
-        </div>
-        <span class="process-arrow">
-          <svg viewBox="0 0 28 18" fill="none"><path d="M2 9h24M20 3l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-          </div>
-          <span class="process-label">Ideation</span>
-        </div>
-        <span class="process-arrow">
-          <svg viewBox="0 0 28 18" fill="none"><path d="M2 9h24M20 3l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="2" x2="8" y2="5"/><line x1="16" y1="2" x2="16" y2="5"/><line x1="8" y1="19" x2="8" y2="22"/><line x1="16" y1="19" x2="16" y2="22"/><line x1="2" y1="8" x2="5" y2="8"/><line x1="2" y1="16" x2="5" y2="16"/><line x1="19" y1="8" x2="22" y2="8"/><line x1="19" y1="16" x2="22" y2="16"/><rect x="5" y="5" width="14" height="14" rx="1"/></svg>
-          </div>
-          <span class="process-label">Prototyping</span>
-        </div>
-        <span class="process-arrow">
-          <svg viewBox="0 0 28 18" fill="none"><path d="M2 9h24M20 3l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <span class="process-label">Testing</span>
-        </div>
-        <span class="process-arrow">
-          <svg viewBox="0 0 28 18" fill="none"><path d="M2 9h24M20 3l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <div class="process-step">
-          <div class="process-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-          </div>
-          <span class="process-label">Iteration</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== 01 / RESEARCH ===== -->
-    <section id="research" class="case-section" aria-label="Research, Synthesis and Ideation" data-nav-label="Research">
-      <div class="section-eyebrow"><span class="section-num">01</span>Research &amp; Discovery</div>
-      <div class="content-row">
-        <div class="text-col">
-          <h2>Research, Synthesis and Ideation...</h2>
-          <ul>
+          <ul class="ticks">
             <li>Comparative/Competitor Analysis</li>
             <li>Pain Points &amp; Motivations</li>
             <li>Journey Mapping</li>
@@ -245,479 +148,184 @@
             <li>User Interviews</li>
           </ul>
         </div>
-        <div class="image-col">
-          <img src="./assets/projects/weact/weact-journey-map.png" alt="WeAct user journey map showing the volunteer discovery and commitment flow">
-        </div>
-      </div>
-    </section>
+        <button type="button" class="zoom sheet" data-zoom="full" aria-haspopup="dialog" aria-describedby="desc-journey"><img src="./assets/projects/weact/weact-journey-map.png" alt="WeAct user journey map showing the volunteer discovery and commitment flow" width="3120" height="3360" loading="lazy" decoding="async"></button>
+        <p class="visually-hidden" id="desc-journey">Five stages: Discover, Evaluate and Decide, Join and Prep, Participate, and Reflect and Continue. Feelings rise from curious to empowered, with a small dip just before taking part. Remaining pain points: few options during exam weeks, unfamiliar small organizations, last-minute slot changes, uneven on-site instructions, and little follow-up, with challenges that feel static.</p>
+      </section>
 
-    <!-- ===== 02 / INSIGHTS ===== -->
-    <section id="insights" class="case-section" aria-label="Key Insights" data-nav-label="Insights">
-      <div class="section-eyebrow"><span class="section-num">02</span>Key Insights</div>
-      <div class="content-row reverse">
-        <div class="text-col">
+      <section id="insights" class="glass case-window" aria-label="Key Insights">
+        <div class="sec-head">
+          <p class="section-label"><span>02</span>Key Insights</p>
           <h2>People are Very Busy...</h2>
-          <p>In both our primary and secondary research, time constraints were the dominant barrier to motivation and engagement with local causes.</p>
+          <p class="sec-lede">In both our primary and secondary research, time constraints were the dominant barrier to motivation and engagement with local causes.</p>
         </div>
-        <div class="image-col">
-          <div class="persona-carousel" aria-label="User personas carousel">
+        <div class="persona-carousel" role="group" aria-label="User personas carousel">
+          <div class="persona-viewport">
             <div class="persona-track">
-              <img src="./assets/projects/weact/weact-persona1.png" alt="User persona 1">
-              <img src="./assets/projects/weact/weact-persona2.png" alt="User persona 2">
-              <img src="./assets/projects/weact/weact-persona3.png" alt="User persona 3">
-            </div>
-            <div class="carousel-btns">
-              <button class="carousel-btn" aria-label="Previous persona" data-dir="-1">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button class="carousel-btn" aria-label="Next persona" data-dir="1">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
+              <div class="persona-slide">
+                <button type="button" class="zoom crop" data-zoom="full" aria-haspopup="dialog" aria-describedby="desc-persona1"><img src="./assets/projects/weact/weact-persona1.png" alt="User persona: Donor Dan" width="3054" height="2088" loading="lazy" decoding="async"></button>
+                <p class="visually-hidden" id="desc-persona1">A PhD student with a part-time job who donates and volunteers in his free time. He needs flexible, quick ways to help causes he cares about. He has little spare time, finds getting involved too self-driven, and dislikes performative social media metrics. High tech confidence, low time flexibility, and a preference for donating over volunteering.</p>
+              </div>
+              <div class="persona-slide">
+                <button type="button" class="zoom crop" data-zoom="full" aria-haspopup="dialog" aria-describedby="desc-persona2"><img src="./assets/projects/weact/weact-persona2.png" alt="User persona: Anna the Advocate" width="3057" height="2088" loading="lazy" decoding="async"></button>
+                <p class="visually-hidden" id="desc-persona2">A suburban student whose family was helped by a cancer foundation. She wants to support patients and families, and needs flexible options, filters by location, cause and time, and clear impact reporting. A long commute, few local listings and doubts about legitimacy hold her back. Very high motivation, low location flexibility.</p>
+              </div>
+              <div class="persona-slide">
+                <button type="button" class="zoom crop" data-zoom="full" aria-haspopup="dialog" aria-describedby="desc-persona3"><img src="./assets/projects/weact/weact-persona3.png" alt="User persona: Elisa, the time-boxed community builder" width="3054" height="2088" loading="lazy" decoding="async"></button>
+                <p class="visually-hidden" id="desc-persona3">A PhD student looking for flexible, local volunteering. She wants meaningful work that builds her skills and CV, simple sign-up and visible results. Coursework and teaching limit her weekdays, and long applications put her off. Very high motivation, limited time flexibility, high tech confidence.</p>
+              </div>
             </div>
           </div>
+          <div class="carousel-btns">
+            <button type="button" class="button carousel-btn" aria-label="Previous persona" data-dir="-1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="button carousel-btn" aria-label="Next persona" data-dir="1">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
-      </div>
-
-      <div class="content-row">
-        <div class="text-col">
-          <h2>Insights to Design...</h2>
-          <p>We wanted to ensure that our users were <em>heard</em>, so we took our data and collaborated to design the best outcomes.</p>
-          <ol>
-            <li>Opportunities rarely align with schedule/location.</li>
-            <li>Applying takes too long and has too much repetition.</li>
-            <li>Users struggle to see the impact of their contributions.</li>
-            <li>Scheduling reminders are fragmented and tiresome.</li>
-          </ol>
+        <div class="split">
+          <div>
+            <h2>Insights to Design...</h2>
+            <p class="sec-lede">We wanted to ensure that our users were <em>heard</em>, so we took our data and collaborated to design the best outcomes.</p>
+            <ol class="findings" role="list">
+              <li>Opportunities rarely align with schedule/location.</li>
+              <li>Applying takes too long and has too much repetition.</li>
+              <li>Users struggle to see the impact of their contributions.</li>
+              <li>Scheduling reminders are fragmented and tiresome.</li>
+            </ol>
+          </div>
+          <button type="button" class="zoom sheet" data-zoom="full" data-min="700" aria-haspopup="dialog" aria-describedby="desc-transcript"><img src="./assets/projects/weact/weact-transcript.png" alt="Interview transcript analysis" width="761" height="415" loading="lazy" decoding="async"></button>
+          <p class="visually-hidden" id="desc-transcript">A partly blurred excerpt. Asked how they used the internet to learn about organizations, participant P2 says many work with phone apps, and that they usually reach them through an email or someone's website, which helps organizations spread the word.</p>
         </div>
-        <div class="image-col">
-          <img src="./assets/projects/weact/weact-transcript.png" alt="Interview transcript analysis">
+      </section>
+
+      <section class="glass case-window" aria-label="Prototyping">
+        <div class="sec-head">
+          <p class="section-label"><span>03</span>Design &amp; Prototyping</p>
+          <h2>Prototyping...</h2>
+          <p class="sec-lede">Iteration based on research, ideation and feedback.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== 03 / PROTOTYPING ===== -->
-    <section class="case-section" aria-label="Prototyping">
-      <div class="section-eyebrow"><span class="section-num">03</span>Design &amp; Prototyping</div>
-      <div class="content-full">
-        <h2>Prototyping...</h2>
-        <p>Iteration based on research, ideation and feedback.</p>
-      </div>
-      <div class="proto-compare" aria-label="Lo-fi to Hi-fi comparison">
-        <img src="./assets/projects/weact/weact-lofi.png" alt="Lo-fidelity wireframes">
-        <span class="proto-brace" aria-hidden="true">}</span>
-        <img src="./assets/projects/weact/weact-hifi.png" alt="Hi-fidelity prototype screens">
-      </div>
-    </section>
-
-    <!-- ===== 04 / TESTING ===== -->
-    <section id="testing" class="case-section" aria-label="Testing" data-nav-label="Testing">
-      <div class="section-eyebrow"><span class="section-num">04</span>Usability Testing</div>
-      <div class="content-row reverse">
-        <div class="text-col">
-          <h2>Testing...</h2>
-          <p>Prior to the final Hi-Fi prototype, each group member conducted 2 Usability Testing sessions while observing an additional session whilst taking notes.</p>
+        <div class="proto-compare" role="group" aria-label="Lo-fi to Hi-fi comparison">
+          <button type="button" class="zoom" data-zoom="full" data-min="700" data-stage="navy" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-lofi.png" alt="Lo-fidelity wireframes" width="909" height="1146" loading="lazy" decoding="async"></button>
+          <span class="proto-brace" aria-hidden="true">}</span>
+          <button type="button" class="zoom" data-zoom="full" data-min="700" data-stage="navy" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-hifi.png" alt="Hi-fidelity prototype screens" width="1007" height="1146" loading="lazy" decoding="async"></button>
         </div>
-        <div class="image-col">
-          <img src="./assets/projects/weact/weact-interview-questions.png" alt="Interview questions and usability testing materials">
+      </section>
+
+      <section id="testing" class="glass case-window" aria-label="Testing">
+        <div class="split split--solo">
+          <div>
+            <p class="section-label"><span>04</span>Usability Testing</p>
+            <h2>Testing...</h2>
+            <p class="sec-lede">Prior to the final Hi-Fi prototype, each group member conducted 2 Usability Testing sessions while observing an additional session whilst taking notes.</p>
+          </div>
+          <button type="button" class="zoom sheet" data-zoom="full" data-min="700" aria-haspopup="dialog" aria-describedby="desc-questions"><img src="./assets/projects/weact/weact-interview-questions.png" alt="Interview questions and usability testing materials" width="860" height="565" loading="lazy" decoding="async"></button>
+          <p class="visually-hidden" id="desc-questions">Five questions: Did the information after applying meet your expectations? Was anything missing? What was the most difficult part? Would you change anything about the design? How was the overall experience? The timestamped answers are blurred.</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===== 05 / OUTCOMES ===== -->
-    <section id="outcomes" class="case-section" aria-label="Key Outcomes" data-nav-label="Outcomes">
-      <div class="section-eyebrow"><span class="section-num">05</span>Outcomes &amp; Impact</div>
-      <div class="content-full" style="text-align: center;">
-        <h2>Key Outcomes &amp; Deliverables...</h2>
-        <p>Hi-Fidelity deliverables &mdash; created by me.</p>
-        <img class="deliverables-img" src="./assets/projects/weact/weact-deliverables.webp" alt="Hi-fidelity prototype deliverables showing multiple app screens">
-      </div>
+      <section id="outcomes" class="glass case-window" aria-label="Key Outcomes">
+        <div class="sec-head">
+          <p class="section-label"><span>05</span>Outcomes &amp; Impact</p>
+          <h2>Key Outcomes &amp; Deliverables...</h2>
+          <p class="sec-lede">Hi-Fidelity deliverables &mdash; created by me.</p>
+        </div>
+        <button type="button" class="zoom screens" data-zoom="full" data-min="900" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-deliverables.webp" alt="Hi-fidelity prototype deliverables showing multiple app screens" width="2000" height="1103" loading="lazy" decoding="async"></button>
+        <h2 class="sub-head">What Was Solved?</h2>
+        <ul class="solved" role="list">
+          <li>Opportunities to get involved are now easy to find and sign-up for.</li>
+          <li>Reduction in friction from the application process.</li>
+          <li>Volunteers can now commit to opportunities, schedule them with ease, and track their impact with confidence.</li>
+        </ul>
+        <button type="button" class="zoom screens" data-zoom="full" data-min="900" aria-haspopup="dialog"><img src="./assets/projects/weact/weact-outcomes.webp" alt="Final app outcome screens" width="2000" height="1425" loading="lazy" decoding="async"></button>
+      </section>
 
-      <div class="content-row">
-        <div class="text-col">
-          <h2>What Was Solved?</h2>
+      <section class="glass case-window" aria-label="Skills and Reflection">
+        <div class="sec-head">
+          <p class="section-label"><span>06</span>Reflection</p>
+          <h2>Skills Built &amp; Reflection...</h2>
+          <p class="sec-lede">I am <em>proud</em> to have worked on a project focused on community wellbeing and encouraging people to support one another.</p>
+        </div>
+
+        <h3>Skills Built...</h3>
+        <ul class="skills" role="list">
+          <li><strong>Research &amp; Insight Synthesis</strong>
+            <ul>
+              <li>Interviewing, testing, pattern extraction, and forming actionable insights.</li>
+            </ul>
+          </li>
+          <li><strong>User-Centered Design</strong>
+            <ul>
+              <li>Translating needs and pain points to direction and flows.</li>
+            </ul>
+          </li>
+          <li><strong>Interaction Design</strong>
+            <ul>
+              <li>Reducing friction, clarifying navigation, and designing efficient flows.</li>
+            </ul>
+          </li>
+          <li><strong>Collaboration and Communication</strong>
+            <ul>
+              <li>2 presentations, skill sharing, meetings, and project collaboration.</li>
+            </ul>
+          </li>
+          <li><strong>Design Tools</strong>
+            <ul>
+              <li>Figma &mdash; prototyping, wireframes, components and assets.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="notes">
+          <div class="note">
+          <h3>Things I Learned...</h3>
           <ul>
-            <li>Opportunities to get involved are now easy to find and sign-up for.</li>
-            <li>Reduction in friction from the application process.</li>
-            <li>Volunteers can now commit to opportunities, schedule them with ease, and track their impact with confidence.</li>
+            <li>How to balance user needs with real-world constraints, both in terms of organizational factors (such as time and expectations) and practical limitations (such as technical feasibility and scope).</li>
+            <li>Grounding decisions in solid evidence.</li>
           </ul>
-        </div>
-        <div class="image-col">
-          <img class="outcomes-img" src="./assets/projects/weact/weact-outcomes.webp" alt="Final app outcome screens">
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 06 / REFLECTION ===== -->
-    <section class="case-section" aria-label="Skills and Reflection">
-      <div class="section-eyebrow"><span class="section-num">06</span>Reflection</div>
-      <div class="content-full">
-        <h2>Skills Built &amp; Reflection...</h2>
-        <p>I am <em>proud</em> to have worked on a project focused on community wellbeing and encouraging people to support one another.</p>
-
-        <div class="reflection-grid">
-          <div class="reflection-card reflection-card--wide">
-            <h3>Skills Built...</h3>
-            <ul>
-              <li><strong>Research &amp; Insight Synthesis</strong>
-                <ul class="skill-detail">
-                  <li>Interviewing, testing, pattern extraction, and forming actionable insights.</li>
-                </ul>
-              </li>
-              <li><strong>User-Centered Design</strong>
-                <ul class="skill-detail">
-                  <li>Translating needs and pain points to direction and flows.</li>
-                </ul>
-              </li>
-              <li><strong>Interaction Design</strong>
-                <ul class="skill-detail">
-                  <li>Reducing friction, clarifying navigation, and designing efficient flows.</li>
-                </ul>
-              </li>
-              <li><strong>Collaboration and Communication</strong>
-                <ul class="skill-detail">
-                  <li>2 presentations, skill sharing, meetings, and project collaboration.</li>
-                </ul>
-              </li>
-              <li><strong>Design Tools</strong>
-                <ul class="skill-detail">
-                  <li>Figma &mdash; prototyping, wireframes, components and assets.</li>
-                </ul>
-              </li>
-            </ul>
           </div>
-
-          <div class="reflection-card">
-            <h3>Things I Learned...</h3>
-            <ul>
-              <li>How to balance user needs with real-world constraints, both in terms of organizational factors (such as time and expectations) and practical limitations (such as technical feasibility and scope).</li>
-              <li>Grounding decisions in solid evidence.</li>
-            </ul>
+          <div class="note">
+          <h3>Challenges...</h3>
+          <ul>
+            <li>Balancing different user needs and assigning priorities, such as focusing more on discovery layout over impact visualization.</li>
+          </ul>
           </div>
-
-          <div class="reflection-card">
-            <h3>Challenges...</h3>
-            <ul>
-              <li>Balancing different user needs and assigning priorities, such as focusing more on discovery layout over impact visualization.</li>
-            </ul>
-          </div>
-
-          <div class="reflection-card">
-            <h3>Improvements for Next Time...</h3>
-            <ul>
-              <li>Conduct usability testing earlier to determine a better prioritization order.</li>
-              <li>Expand the diversity of testing participants to catch edge cases.</li>
-            </ul>
+          <div class="note">
+          <h3>Improvements for Next Time...</h3>
+          <ul>
+            <li>Conduct usability testing earlier to determine a better prioritization order.</li>
+            <li>Expand the diversity of testing participants to catch edge cases.</li>
+          </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
+    </div>
   </main>
 
-  <footer-component></footer-component>
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button type="button" class="button" id="lightbox-close" aria-label="Close image viewer">&times;</button>
+    <p class="visually-hidden" id="lightbox-desc"></p>
+    <div class="lightbox-view" id="lightbox-view">
+      <img alt="" id="lightbox-img">
+    </div>
+  </dialog>
 
-  <script src="./layout.js?v=32"></script>
+  <footer class="site-footer glass">
+    <div class="site-footer-inner">
+      <p class="footer-copy">&copy; 2026 Chris Rudnew</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a class="ext icon-linkedin" href="https://linkedin.com/in/chris-rudnew" rel="noopener noreferrer" target="_blank">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          <li><a class="ext icon-mail" href="mailto:crudnew@gmail.com">Contact<span class="visually-hidden"> (opens your email app)</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="button" id="back-to-top">Back to top</button>
+    </div>
+  </footer>
 
-  <!-- WeAct: Calming → Strengthening → Active gradient animation -->
-  <script>
-  (function () {
-    const canvas = document.querySelector('.liquid-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    // Drifting cloud layers — elliptical, slow, atmospheric. No shafts (too underwater).
-    // bx/by = base centre (0–1), rx/ry = radii as fraction of canvas,
-    // ox/oy = drift amplitude, spd = breath speed, base/pulse = opacity range
-    const DRIFT_CLOUDS = [
-      // Large bright source near top — the "sky opening"
-      { bx:0.50, by:0.00, rx:0.88, ry:0.58, base:0.62, pulse:0.14, spd:0.26, ph:0.0, ox:0.05, oy:0.03 },
-      // Left wandering puff
-      { bx:0.16, by:0.30, rx:0.58, ry:0.38, base:0.32, pulse:0.12, spd:0.18, ph:1.8, ox:0.10, oy:0.05 },
-      // Right wandering puff
-      { bx:0.84, by:0.26, rx:0.55, ry:0.34, base:0.28, pulse:0.10, spd:0.15, ph:3.5, ox:0.09, oy:0.04 },
-      // Mid soft glow — drifts gently
-      { bx:0.50, by:0.55, rx:0.62, ry:0.36, base:0.20, pulse:0.08, spd:0.21, ph:5.1, ox:0.06, oy:0.03 },
-      // Top-right wisp
-      { bx:0.76, by:0.07, rx:0.42, ry:0.26, base:0.24, pulse:0.10, spd:0.23, ph:2.3, ox:0.11, oy:0.04 },
-    ];
-
-    // Fewer nodes, slower, with repulsion to stop clustering
-    const MAX_V = 0.00010;
-    const NODES = Array.from({length: 9}, () => ({
-      nx: 0.1 + Math.random() * 0.8,
-      ny: 0.1 + Math.random() * 0.8,
-      vx: (Math.random() - 0.5) * MAX_V * 0.8,
-      vy: (Math.random() - 0.5) * MAX_V * 0.8,
-      phase: Math.random() * Math.PI * 2,
-    }));
-    let sparks = [];
-
-    function maybeSpark() {
-      if (sparks.length >= 2 || Math.random() > 0.004) return;
-      for (let i = 0; i < NODES.length; i++) {
-        for (let j = i + 1; j < NODES.length; j++) {
-          const dx = NODES[j].nx - NODES[i].nx, dy = NODES[j].ny - NODES[i].ny;
-          if (Math.sqrt(dx*dx + dy*dy) < 0.35 && Math.random() < 0.12) {
-            sparks.push({ from: i, to: j, p: 0, spd: 0.003 + Math.random()*0.004 });
-            return;
-          }
-        }
-      }
-    }
-
-    function resize() {
-      canvas.width  = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    }
-
-    function draw(ts) {
-      const t = ts * 0.001;
-      const w = canvas.width, h = canvas.height;
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-
-      if (isDark) {
-        // Dark navy background — nodes/connections stay full white opacity, clearly visible
-        ctx.fillStyle = '#060E22';
-        ctx.fillRect(0, 0, w, h);
-      } else {
-      // ── Base gradient: airy/open (top) → deep/committed (bottom) ──
-      // Mid-tone shifted to warm grey-blue to break the ocean feel.
-      const base = ctx.createLinearGradient(0, 0, 0, h);
-      base.addColorStop(0,    '#FAFCFF');   // near-white, barely tinted
-      base.addColorStop(0.20, '#DBE8F2');   // soft overcast sky
-      base.addColorStop(0.50, '#7D8E9A');   // warm grey-blue — foggy, not oceanic
-      base.addColorStop(0.78, '#274F72');   // deepening, purposeful
-      base.addColorStop(1,    '#094A84');   // WeAct deep blue
-      ctx.fillStyle = base;
-      ctx.fillRect(0, 0, w, h);
-
-      // ── Drifting elliptical cloud blobs ──
-      DRIFT_CLOUDS.forEach(c => {
-        const b = (Math.sin(t * c.spd + c.ph) + 1) * 0.5;
-        const alpha = c.base + c.pulse * b;
-        // Sinusoidal drift so clouds slowly wander
-        const cx = (c.bx + Math.sin(t * c.spd * 0.45 + c.ph) * c.ox) * w;
-        const cy = (c.by + Math.cos(t * c.spd * 0.33 + c.ph + 1.1) * c.oy) * h;
-        const rx = c.rx * w;
-        const ry = c.ry * h;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(1, ry / rx);   // squish circle into ellipse (wider than tall)
-        const cloud = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-        cloud.addColorStop(0,    `rgba(255,255,255,${alpha})`);
-        cloud.addColorStop(0.30, `rgba(255,255,255,${alpha * 0.50})`);
-        cloud.addColorStop(0.65, `rgba(255,255,255,${alpha * 0.15})`);
-        cloud.addColorStop(1,    'rgba(255,255,255,0)');
-        ctx.fillStyle = cloud;
-        ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
-        ctx.restore();
-      });
-      } // end else (light mode background)
-
-      // ── Update nodes: move + repel each other to prevent clustering ──
-      for (let i = 0; i < NODES.length; i++) {
-        for (let j = i + 1; j < NODES.length; j++) {
-          const dx = NODES[j].nx - NODES[i].nx, dy = NODES[j].ny - NODES[i].ny;
-          const dist = Math.sqrt(dx*dx + dy*dy) || 0.001;
-          if (dist < 0.22) {
-            const f = (0.22 - dist) * 0.000012 / dist;
-            NODES[i].vx -= dx * f; NODES[i].vy -= dy * f;
-            NODES[j].vx += dx * f; NODES[j].vy += dy * f;
-          }
-        }
-      }
-      NODES.forEach(n => {
-        n.vx = Math.max(-MAX_V, Math.min(MAX_V, n.vx));
-        n.vy = Math.max(-MAX_V, Math.min(MAX_V, n.vy));
-        n.nx += n.vx; n.ny += n.vy;
-        if (n.nx < 0) { n.nx = 0; n.vx =  Math.abs(n.vx); }
-        if (n.nx > 1) { n.nx = 1; n.vx = -Math.abs(n.vx); }
-        if (n.ny < 0) { n.ny = 0; n.vy =  Math.abs(n.vy); }
-        if (n.ny > 1) { n.ny = 1; n.vy = -Math.abs(n.vy); }
-      });
-
-      // ── Topographic arcs — curved bezier connections ──
-      const CDIST = 0.42;
-      ctx.lineWidth = 1.1;
-      for (let i = 0; i < NODES.length; i++) {
-        for (let j = i + 1; j < NODES.length; j++) {
-          const dx = NODES[j].nx - NODES[i].nx, dy = NODES[j].ny - NODES[i].ny;
-          const dist = Math.sqrt(dx*dx + dy*dy);
-          if (dist < CDIST) {
-            const x1 = NODES[i].nx*w, y1 = NODES[i].ny*h;
-            const x2 = NODES[j].nx*w, y2 = NODES[j].ny*h;
-            const len = Math.sqrt((x2-x1)**2 + (y2-y1)**2);
-            const perpX = -(y2-y1) / len, perpY = (x2-x1) / len;
-            const curve = (20 + (i*3+j)%4*14) * ((i+j)%2===0 ? 1 : -1);
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.quadraticCurveTo((x1+x2)*0.5+perpX*curve, (y1+y2)*0.5+perpY*curve, x2, y2);
-            ctx.strokeStyle = `rgba(255,255,255,${(1-dist/CDIST)*0.40})`;
-            ctx.stroke();
-          }
-        }
-      }
-
-      // ── Sparks ──
-      maybeSpark();
-      sparks = sparks.filter(s => s.p <= 1);
-      sparks.forEach(s => {
-        s.p += s.spd;
-        const a = NODES[s.from], b = NODES[s.to];
-        const px = (a.nx+(b.nx-a.nx)*s.p)*w, py = (a.ny+(b.ny-a.ny)*s.p)*h;
-        const g = ctx.createRadialGradient(px, py, 0, px, py, 7);
-        g.addColorStop(0, 'rgba(255,255,255,0.95)');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI*2);
-        ctx.fillStyle = g; ctx.fill();
-      });
-
-      // ── Nodes — purely gradient-based cloudy puffs, no hard edges ──
-      NODES.forEach(n => {
-        const px = n.nx*w, py = n.ny*h;
-        // Outer large aura — wide, very faint
-        const aura = ctx.createRadialGradient(px, py, 0, px, py, 92);
-        aura.addColorStop(0,    'rgba(255,255,255,0.28)');
-        aura.addColorStop(0.38, 'rgba(255,255,255,0.12)');
-        aura.addColorStop(0.72, 'rgba(255,255,255,0.03)');
-        aura.addColorStop(1,    'rgba(255,255,255,0)');
-        ctx.beginPath(); ctx.arc(px, py, 92, 0, Math.PI*2);
-        ctx.fillStyle = aura; ctx.fill();
-        // Inner bright puff — soft centre, no hard dot
-        const puff = ctx.createRadialGradient(px, py, 0, px, py, 26);
-        puff.addColorStop(0,    'rgba(255,255,255,0.60)');
-        puff.addColorStop(0.45, 'rgba(255,255,255,0.22)');
-        puff.addColorStop(1,    'rgba(255,255,255,0)');
-        ctx.beginPath(); ctx.arc(px, py, 26, 0, Math.PI*2);
-        ctx.fillStyle = puff; ctx.fill();
-      });
-
-      if (running) rafId = requestAnimationFrame(draw);
-    }
-
-    let rafId = 0, running = false, inView = true, visible = true;
-    function start() { if (running) return; running = true; rafId = requestAnimationFrame(draw); }
-    function stop()  { running = false; if (rafId) cancelAnimationFrame(rafId); rafId = 0; }
-    function update(){ if (inView && visible) start(); else stop(); }
-
-    resize();
-    if (!motionOk()) {
-      requestAnimationFrame(() => {
-        draw(5000);
-        new ResizeObserver(() => { resize(); draw(5000); }).observe(canvas);
-      });
-      document.addEventListener('themechange', () => draw(5000));
-    } else {
-      new ResizeObserver(resize).observe(canvas);
-      document.addEventListener('visibilitychange', () => { visible = !document.hidden; update(); });
-      new IntersectionObserver(e => { inView = e[0].isIntersecting; update(); }, { rootMargin: '50px' }).observe(canvas);
-      update();
-    }
-  })();
-  </script>
-
-  <!-- GSAP + ScrollTrigger (locally bundled — no CDN round-trips) -->
-  <script src="./assets/vendor/gsap.min.js"></script>
-  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="./anim-io.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    /* Drop the FOUC pre-hide class before any tween reads computed styles —
-       gsap.from() would otherwise record the hidden state as its destination. */
-    document.documentElement.classList.remove('pre-anim');
-    const mm = gsap.matchMedia();
-
-    // Extend cursor hover to page-specific elements
-    addCursorHover('.process-icon, .overview-card, .stat-card, .reflection-card');
-
-    /* ==================== HERO SHEEN + 3D TILT ==================== */
-    if (motionOk()) mm.add("(min-width: 800px) and (prefers-reduced-motion: no-preference)", () => {
-      const backdrop = document.querySelector('.hero-text-backdrop');
-      const sheen    = document.querySelector('.hero-sheen-follow');
-      if (!backdrop || !sheen) return;
-      const TILT_MAX = 2;
-      gsap.set(backdrop, { transformPerspective: 1200, transformOrigin: '50% 50%' });
-      const rxTo = gsap.quickTo(backdrop, 'rotationX', { duration: 0.7, ease: 'power3.out' });
-      const ryTo = gsap.quickTo(backdrop, 'rotationY', { duration: 0.7, ease: 'power3.out' });
-      const setSheenPos = (nx, ny) => { sheen.style.setProperty('--sx', (nx*100)+'%'); sheen.style.setProperty('--sy', (ny*100)+'%'); };
-      function onMove(e)  { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); }
-      function onEnter(e) { const r=backdrop.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height; setSheenPos(nx,ny); ryTo((nx-.5)*2*TILT_MAX); rxTo((ny-.5)*-2*TILT_MAX); gsap.to(sheen,{opacity:1,duration:0.5,ease:'power2.out'}); }
-      function onLeave()  { gsap.to(sheen,{opacity:0,duration:0.7,ease:'power3.out'}); rxTo(0); ryTo(0); }
-      backdrop.addEventListener('mousemove', onMove);
-      backdrop.addEventListener('mouseenter', onEnter);
-      backdrop.addEventListener('mouseleave', onLeave);
-    });
-
-    /* ==================== HERO ENTRANCE ==================== */
-    if (motionOk()) {
-      gsap.set(['.hero-liquid-bg', '.hero-glass-sheen', '.case-hero'], { opacity: 0, y: 60 });
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to(['.hero-liquid-bg', '.hero-glass-sheen', '.case-hero'], { y: 0, opacity: 1, duration: 1, delay: 0.2 })
-        .from('.case-eyebrow',        { y: 20, opacity: 0, duration: 0.6 }, '-=0.55')
-        .from('.case-hero h1',        { y: 40, opacity: 0, duration: 0.8 }, '-=0.45')
-        .from('.case-tagline',        { y: 30, opacity: 0, duration: 0.7 }, '-=0.45')
-        .from('.case-hero .subtitle', { y: 25, opacity: 0, duration: 0.6 }, '-=0.35')
-        .from('.case-btn',            { y: 20, opacity: 0, duration: 0.5 }, '-=0.25');
-    }
-
-    /* ==================== DESKTOP SCROLL ANIMATIONS ==================== */
-    /* Handled by anim-io.js (CSS @keyframes + IntersectionObserver).
-       Header hide/show handled by layout.js RAF handler.
-       Zero per-frame JS — GPU-composited transform/opacity only. */
-
-    /* ==================== PERSONA CAROUSEL ==================== */
-    (function() {
-      const track = document.querySelector('.persona-track');
-      if (!track) return;
-      const images = track.querySelectorAll('img');
-      let current = 0;
-
-      document.querySelectorAll('.carousel-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const dir = parseInt(btn.getAttribute('data-dir'));
-          current = (current + dir + images.length) % images.length;
-          track.style.transform = `translateX(-${current * 100}%)`;
-        });
-      });
-    })();
-  </script>
-
-  <!-- Lightbox -->
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <button id="lightbox-close" aria-label="Close image viewer">&times;</button>
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    (function () {
-      const lb     = document.getElementById('lightbox');
-      const lbImg  = document.getElementById('lightbox-img');
-      const lbClose = document.getElementById('lightbox-close');
-
-      function open(src, alt) {
-        lbImg.src = src;
-        lbImg.alt = alt || '';
-        lb.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function close() {
-        lb.classList.remove('active');
-        document.body.style.overflow = '';
-        lbImg.src = '';
-      }
-
-      // Target imgs inside case sections, plus the hero phone showcase
-      document.querySelectorAll('.case-section img, .content-full img, .case-showcase .phone-pair img').forEach(function (img) {
-        img.classList.add('zoomable');
-        img.addEventListener('click', function () { open(img.src, img.alt); });
-      });
-
-      lbClose.addEventListener('click', close);
-      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    })();
-  </script>
-
+  <script src="./v2/header.js"></script>
+  <script src="./v2/weact.js"></script>
 </body>
 </html>

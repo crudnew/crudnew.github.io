@@ -1,0 +1,522 @@
+/* ============================================================
+   v2/weact.css — WeAct case study.
+   Builds on home.css (hero, .wrap). Wears the WeAct app's colors.
+   Load order: tokens.css, base.css, header.css, footer.css, home.css, weact.css
+============================================================ */
+
+/* ---- Theme ----
+   This page wears the app's own colors (navy and pale blue on soft white) in
+   place of the site's browns. Scoped to <html class="weact">. High contrast is
+   left to tokens.css. */
+:root.weact:not([data-contrast="high"]) {
+  --bg:         #F5F8FD;
+  --text:       #0C2340;
+  --text-muted: #2F4766;
+  --accent:     #073766;
+  --focus:      #0C2340;
+  --signal:     #0D50A0;   /* the app's blue */
+  --app-navy:   #0A4A86;   /* the logo */
+  --app-tint:   #DDEDFD;   /* the app's pale blue chips */
+
+  --shadow-sm: 0 2px 8px  rgba(10, 52, 100, 0.09);
+  --shadow-md: 0 10px 30px rgba(10, 52, 100, 0.12);
+  --shadow-lg: 0 28px 64px rgba(10, 52, 100, 0.20);
+
+  --sky-1: #041D3A;
+  --sky-2: #073766;
+  --sky-3: #0A4A86;
+  --fade-1: #4F86BF;
+  --fade-2: #BAD7F5;
+  --glow:      #DAEAFC;
+  --glow-hero: #1C62AC;
+  --grain-opacity: 0.07;   /* brown-page strength greys a pale page */
+
+  --glass-fill:   linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.66));
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-hi:     #FFFFFF;
+
+  --map-ink: rgba(221, 237, 253, 0.30);
+  --pin:     #DDEDFD;
+}
+:root.weact[data-theme="dark"]:not([data-contrast="high"]) {
+  --bg:         #06121F;
+  --text:       #E8F1FC;
+  --text-muted: #BFD3EC;
+  --focus:      #E8F1FC;
+  --signal:     #8FBDF5;
+
+  --shadow-sm: 0 2px 8px  rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 34px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
+
+  --sky-1: #020C18;
+  --sky-2: #05203D;
+  --sky-3: #083562;
+  --fade-1: #0A2E55;
+  --fade-2: rgba(8, 34, 64, 0.6);
+  --glow:      #0D2846;
+  --glow-hero: #134578;
+  --grain-opacity: 0.11;
+
+  --glass-tint:   rgba(6, 18, 31, 0.55);
+  --glass-fill:   linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-hi:     rgba(255, 255, 255, 0.28);
+}
+
+/* ---- Hero: the neighbourhood ----
+   Back to front: glow, street map, grain, map pins. The map fades out behind
+   the text and into the page. */
+.hero--compact { --fade: clamp(150px, 18vw, 230px); }
+.hero-sub { max-width: 52ch; margin: 12px auto 0; }
+.weact:not([data-contrast="high"]) .hero {
+  background: linear-gradient(180deg,
+    var(--sky-1) 0%,
+    var(--sky-2) calc(100% - var(--fade) * 1.5),
+    var(--sky-3) calc(100% - var(--fade)),
+    var(--fade-1) calc(100% - var(--fade) * 0.62),
+    var(--fade-2) calc(100% - var(--fade) * 0.3),
+    transparent 100%);
+}
+.weact .hero h1 { text-shadow: 0 2px 24px rgba(2, 16, 34, 0.45); }
+.weact .hero::before { z-index: -4; }
+.weact .hero::after { z-index: -2; }
+
+.hero-map {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade) * 1.4), transparent calc(100% - var(--fade) * 0.4));
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--fade) * 1.4), transparent calc(100% - var(--fade) * 0.4));
+}
+/* The streets are cleared away from behind the words */
+.hero-map::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 34% 46% at 50% 40%, transparent 30%, var(--map-ink) 100%);
+  -webkit-mask: url("../assets/projects/weact/weact-street-map.svg") center top / max(1600px, 100%) auto no-repeat;
+  mask: url("../assets/projects/weact/weact-street-map.svg") center top / max(1600px, 100%) auto no-repeat;
+}
+
+/* Pins like the app's Map View: a few in the neighbourhood, one picked out */
+.pins { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pin { position: absolute; width: var(--size, 30px); aspect-ratio: 24 / 30; translate: -50% -100%; }
+.pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pin);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath fill-rule='evenodd' d='M12 0C5.400 0 0 5.200 0 11.700 0 20 12 30 12 30s12-10 12-18.300C24 5.200 18.600 0 12 0zm0 7.500a4.300 4.300 0 1 1 0 8.600 4.300 4.300 0 0 1 0-8.600z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath fill-rule='evenodd' d='M12 0C5.400 0 0 5.200 0 11.700 0 20 12 30 12 30s12-10 12-18.300C24 5.200 18.600 0 12 0zm0 7.500a4.300 4.300 0 1 1 0 8.600 4.300 4.300 0 0 1 0-8.600z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Where each pin meets the ground */
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 2.6;
+  border-radius: 50%;
+  background: rgba(221, 237, 253, 0.35);
+  translate: -50% 50%;   /* centred on the pin's tip */
+  z-index: -1;
+}
+.pin-1 { left: 12%; top: 34%; --size: 34px; opacity: 0.6; }
+.pin-2 { left: 22%; top: 57%; --size: 24px; opacity: 0.45; }
+.pin-3 { left: 7%;  top: 62%; --size: 20px; opacity: 0.35; }
+.pin-4 { left: 82%; top: 38%; --size: 52px; }
+.pin-4::after { width: 150%; background: none; border: 1px solid rgba(221, 237, 253, 0.55); box-shadow: 0 0 0 9px rgba(221, 237, 253, 0.10); }
+.pin-5 { left: 91%; top: 57%; --size: 26px; opacity: 0.5; }
+.pin-6 { left: 74%; top: 63%; --size: 20px; opacity: 0.35; }
+.pin-7 { left: 88%; top: 25%; --size: 22px; opacity: 0.4; }
+@media (max-width: 900px) {
+  /* No side room: the pins gather under the button */
+  .pin-1 { left: 14%; top: 79%; --size: 26px; }
+  .pin-2 { left: 33%; top: 84%; --size: 18px; }
+  .pin-4 { left: 74%; top: 82%; --size: 36px; }
+  .pin-5 { left: 90%; top: 76%; --size: 20px; }
+  .pin-3, .pin-6, .pin-7 { display: none; }
+}
+
+/* The app's pale blue button */
+.weact:not([data-contrast="high"]) .hero .button-on-accent { background: var(--app-tint); border-color: var(--app-tint); }
+.weact:not([data-contrast="high"]) .hero .button-on-accent:hover { background: transparent; color: var(--on-accent); }
+
+[data-contrast="high"].weact { --accent: #062A4F; }   /* button text on the hero: navy, not brown */
+[data-contrast="high"].weact .hero { background: #062A4F; }
+[data-contrast="high"] .hero-map, [data-contrast="high"] .pins { display: none; }
+
+/* ---- Page layout ---- */
+.case-stack { display: grid; gap: 24px; padding-block: 24px clamp(48px, 7vw, 96px); max-width: 900px; }
+.case-stack > * { min-width: 0; }
+.case-stack [id] { scroll-margin-top: 16px; }
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* The section number sits in a map pin */
+.section-label span {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 7px;   /* room for the pin's tip */
+  color: #FFF;
+  letter-spacing: 0;
+}
+.section-label span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50% 50% 50% 2px;
+  rotate: -45deg;
+  background: #0A4A86;
+}
+[data-theme="dark"] .section-label span { color: #06121F; }
+[data-theme="dark"] .section-label span::before { background: #8FBDF5; }
+[data-contrast="high"] .section-label span { color: var(--bg); }
+[data-contrast="high"] .section-label span::before { background: var(--text); }
+
+/* ---- Wide section windows ---- */
+.case-window {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+}
+.case-window h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.sec-head { margin-bottom: clamp(20px, 3vw, 32px); }
+/* A short list under a heading reads like a map legend: one row, wrapping */
+.ticks { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 16px 0 0; padding: 0; list-style: none; }
+@media (max-width: 640px) { .ticks { flex-direction: column; } }
+
+.case-window .sec-lede { max-width: 62ch; margin: 12px 0 0; text-wrap: pretty; }
+/* Two halves of one window */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px clamp(24px, 4vw, 48px);
+  align-items: center;
+  margin-top: clamp(28px, 4vw, 44px);
+  padding-top: clamp(28px, 4vw, 44px);
+  border-top: 1px solid var(--glass-line);
+}
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.split--solo { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Numbered findings: the number in the same pale blue box as the stats */
+.findings { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: finding; }
+.findings li { display: flex; align-items: center; gap: 14px; counter-increment: finding; }
+.findings li::before {
+  content: counter(finding);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-btn);
+  background: var(--app-tint);
+  color: var(--app-navy);
+  font: 400 20px / 1 var(--font-heading);
+}
+[data-theme="dark"] .findings li::before { background: #15395F; color: #DDEDFD; }
+[data-contrast="high"] .findings li::before { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+
+.case-window .sub-head { margin: clamp(32px, 4vw, 48px) 0 18px; }
+/* Final screens sit on the app's pale blue */
+.zoom.screens { padding: clamp(10px, 2.5vw, 32px); border-radius: var(--radius-md); background: #DDEDFD; }
+[data-theme="dark"] .zoom.screens { background: #15395F; }
+[data-contrast="high"] .zoom.screens { background: #FFF; }
+/* What was solved: three cards, ticked like the app's own confirmations */
+.solved { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 clamp(20px, 3vw, 32px); padding: 0; list-style: none; }
+.solved li { position: relative; padding: 70px 20px 20px; border: 1px solid var(--glass-line); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.75); text-wrap: pretty; }
+.solved li::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--app-tint);
+}
+.solved li::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 34px;
+  width: 7px;
+  height: 13px;
+  border-style: solid;
+  border-width: 0 2.5px 2.5px 0;
+  border-color: var(--app-navy);
+  rotate: 45deg;
+}
+[data-theme="dark"] .solved li { background: rgba(255, 255, 255, 0.05); }
+[data-theme="dark"] .solved li::before { background: #15395F; }
+[data-theme="dark"] .solved li::after { border-color: #DDEDFD; }
+[data-contrast="high"] .solved li { border: 2px solid var(--border); background: var(--bg); }
+[data-contrast="high"] .solved li::before { background: var(--bg); border: 2px solid var(--border); box-sizing: border-box; }
+[data-contrast="high"] .solved li::after { border-color: var(--text); }
+@media (max-width: 760px) { .solved { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Reflection ---- */
+.case-window h3 { margin: 0 0 12px; font: 400 clamp(21px, 2.2vw, 26px) / 1.3 var(--font-heading); }
+/* Each skill is a row: name on the left, what it involved on the right */
+.skills { margin: 0 0 clamp(28px, 4vw, 40px); padding: 0; list-style: none; }
+.skills > li { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--glass-line); }
+.skills ul { margin: 0; padding: 0; color: var(--text-muted); list-style: none; }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.note { padding: 22px 20px; border: 1px solid var(--glass-line); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.75); }
+.note ul { margin: 0; padding: 0; list-style: none; }
+.note li + li { margin-top: 10px; }
+[data-theme="dark"] .note { background: rgba(255, 255, 255, 0.05); }
+[data-contrast="high"] .note { border: 2px solid var(--border); background: var(--bg); }
+@media (max-width: 760px) {
+  .skills > li { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Research artifacts sit on a white sheet, as they were drawn */
+.zoom.sheet { padding: 8px; border: 1px solid var(--glass-line); border-radius: var(--radius-md); background: #FFF; }
+
+/* ---- Project details and showcase: one window ----
+   The four facts on top, then the app standing on a light map like its own
+   Map View. */
+.intro {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  overflow: hidden;
+}
+.details { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr 1.4fr; margin: 0; padding: clamp(18px, 2.4vw, 26px) 0; }
+.details > div { padding: 2px clamp(16px, 2.4vw, 32px); }
+.details > div + div { border-left: 1px solid var(--glass-line); }
+.details dt { margin-bottom: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.details dd { margin: 0; font-family: var(--font-heading); font-size: clamp(19px, 2vw, 23px); line-height: 1.25; text-wrap: balance; }
+
+/* The stage stays light in every theme: the logo and screens are made for it */
+.showcase {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 16px 24px;
+  padding: clamp(36px, 5vw, 64px) clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--glass-line);
+  background: #FBFDFF;
+}
+[data-theme="dark"] .showcase { background: #E6EEF8; }
+[data-contrast="high"] .showcase { background: #FFFFFF; }
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 26% 40% at 50% 50%, transparent 45%, rgba(10, 74, 134, 0.16) 100%);
+  -webkit-mask: url("../assets/projects/weact/weact-street-map.svg") center / cover no-repeat;
+  mask: url("../assets/projects/weact/weact-street-map.svg") center / cover no-repeat;
+}
+[data-contrast="high"] .showcase::before { display: none; }
+
+.showcase .logo { grid-area: 1 / 2; display: block; width: clamp(200px, 30vw, 340px); height: auto; }
+.showcase .zoom-phone { width: min(226px, 100%); }   /* half the capture's width: stays sharp */
+.showcase .zoom-phone:nth-of-type(1) { grid-area: 1 / 1; rotate: -4deg; translate: 0 8px; }
+.showcase .zoom-phone:nth-of-type(2) { grid-area: 1 / 3; rotate: 4deg; translate: 0 -8px; }
+.showcase .zoom-phone img { filter: drop-shadow(0 18px 22px rgba(10, 52, 100, 0.28)); }
+.showcase .zoom-phone:focus-visible { outline-color: #0C2340; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .details > div:nth-child(3) { border-left: 0; }
+  /* The logo leads, with the two phones under it */
+  .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding-inline: 16px; }
+  .showcase .logo { grid-area: 1 / 1 / 2 / 3; width: min(240px, 72%); }
+  .showcase .zoom-phone:nth-of-type(1) { grid-area: 2 / 1; }
+  .showcase .zoom-phone:nth-of-type(2) { grid-area: 2 / 2; }
+}
+
+/* ---- Overview: one window ----
+   The problem and my role side by side, then the four numbers as tiles like
+   the app's own impact summary (value in a pale blue box, label under it). */
+.overview {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+}
+.overview h2 { margin: 0 0 14px; font-size: clamp(26px, 3.4vw, 38px); }
+.overview-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 56px); }
+.overview-head > div + div { padding-left: clamp(28px, 4vw, 56px); border-left: 1px solid var(--glass-line); }
+.problem p { max-width: 32ch; margin: 0; font-size: clamp(19px, 2.1vw, 24px); line-height: 1.45; text-wrap: pretty; }
+.role-columns { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 clamp(18px, 3vw, 40px); }
+.role-columns ul { margin: 0; padding: 0; list-style: none; }
+.role-columns li, .ticks li, .note li { position: relative; padding: 3px 0 3px 18px; }
+.role-columns li::before, .ticks li::before, .note li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(3px + 0.8em - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--signal);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  padding: clamp(24px, 3.5vw, 36px) 0 0;
+  border-top: 1px solid var(--glass-line);
+  list-style: none;
+}
+.stats li { text-align: center; font-size: 15px; color: var(--text-muted); }
+.stats strong {
+  display: block;
+  margin-bottom: 8px;
+  padding: clamp(14px, 2vw, 22px) 8px;
+  border-radius: var(--radius-md);
+  background: var(--app-tint);
+  color: var(--app-navy);
+  font: 400 clamp(40px, 4.6vw, 52px) / 1 var(--font-heading);
+}
+[data-theme="dark"] .stats strong { background: #15395F; color: #DDEDFD; }
+[data-contrast="high"] .stats strong { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+[data-contrast="high"] :is(.role-columns, .ticks, .note) li::before { background: var(--text); }
+@media (max-width: 760px) {
+  .overview-head { grid-template-columns: minmax(0, 1fr); }
+  .overview-head > div + div { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--glass-line); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+}
+@media (max-width: 380px) {
+  .role-columns { gap: 0 10px; font-size: 15px; }
+  .role-columns li { padding-left: 14px; }
+}
+
+/* ---- Process: a transit line ----
+   Six stops on one route. Each stop draws the stretch of line to the next. */
+.route {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(24px, 3.5vw, 40px) clamp(8px, 2vw, 24px);
+}
+.steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.steps li {
+  --stop: 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--stop) / 2 - 4px);
+  left: 50%;
+  width: 100%;
+  height: 8px;
+  background: var(--signal);
+}
+.steps svg {
+  position: relative;
+  z-index: 1;   /* the stop sits on top of the line */
+  flex: none;
+  box-sizing: border-box;
+  width: var(--stop);
+  height: var(--stop);
+  padding: 15px;
+  border: 5px solid var(--signal);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #0A4A86;
+}
+[data-theme="dark"] .steps svg { background: #0C2340; color: #E8F1FC; }
+[data-contrast="high"] .steps li:not(:last-child)::after { background: var(--text); }
+[data-contrast="high"] .steps svg { border-color: var(--text); background: var(--bg); color: var(--text); }
+/* Narrow screens: the route runs downward */
+@media (max-width: 640px) {
+  .route { padding-inline: 24px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .steps li { --stop: 56px; flex-direction: row; gap: 18px; text-align: left; }
+  .steps li:not(:last-child)::after {
+    top: 50%;
+    left: calc(var(--stop) / 2 - 4px);
+    width: 8px;
+    height: calc(100% + 20px);
+  }
+  .steps svg { padding: 13px; }
+}
+
+/* ---- Prototyping: lo-fi to hi-fi on a navy board ----
+   The hi-fi export is lettered in white, so it needs a dark ground. */
+.proto-compare {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+  padding: clamp(16px, 3vw, 36px);
+  border-radius: var(--radius-md);
+  background: #073766;
+  color: #DDEDFD;
+}
+.proto-compare .zoom:nth-of-type(1) { flex: 909 1 0; min-width: 0; }   /* widths match the exports, so heights line up */
+.proto-compare .zoom:nth-of-type(2) { flex: 1007 1 0; min-width: 0; }
+.proto-compare .zoom:focus-visible { outline-color: #FFF; }
+.proto-brace { flex: none; font: 400 clamp(48px, 7vw, 88px) / 1 var(--font-heading); }
+[data-theme="dark"] .proto-compare { background: #0A2A4D; }
+[data-contrast="high"] .proto-compare { background: #000; border: 2px solid var(--border); color: #FFF; }
+@media (max-width: 640px) {
+  .proto-compare { flex-direction: column; }
+  .proto-compare .zoom:nth-of-type(n) { flex: none; }
+  .proto-brace { rotate: 90deg; }
+}
+
+.zoom { flex: 1 1 0; min-width: 0; }
+.proto-brace { font: 400 80px / 1 var(--font-heading); }
+@media (max-width: 640px) {
+  .proto-compare { flex-direction: column; }
+  .proto-compare .zoom { flex: none; }
+  .proto-brace { rotate: 90deg; }
+}
+
+/* ---- Images that enlarge ---- */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-btn); }
+.zoom img { display: block; width: 100%; height: auto; }
+
+/* ---- Persona carousel ---- */
+.persona-viewport { overflow: hidden; border: 1px solid var(--glass-line); border-radius: var(--radius-md); background: #FFF; }
+.persona-track { display: flex; align-items: center; }
+.persona-slide { flex: none; width: 100%; }
+.persona-track .zoom.crop { overflow: hidden; aspect-ratio: 1.623; }
+.persona-track .zoom.crop img { width: 123.46%; max-width: none; margin: -11.4% 0 0 -12.35%; }
+.persona-track .zoom:focus-visible { outline-offset: -3px; }
+.carousel-btns { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.carousel-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .persona-track { transition: transform 0.5s var(--ease); }
+}
+
+/* ---- Enlarged image ---- */
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox { padding: 16px; border: 0; border-radius: var(--radius-lg); background: var(--bg); color: var(--text); text-align: right; }
+.lightbox::backdrop { background: rgba(3, 14, 28, 0.86); }
+.lightbox img { display: block; max-width: 86vw; max-height: 78vh; width: auto; height: auto; margin-top: 12px; }
+.lightbox.is-navy { background: #073766; }
+.lightbox.is-navy .button { border-color: #FFF; color: #FFF; }
+/* Large diagrams open at a readable size and scroll, instead of shrinking to fit.
+   --natural is the picture's own width, so small ones are not blown up. */
+.lightbox.is-full { width: min(calc(var(--natural, 1560px) + 32px), 1592px, 96vw); max-width: none; max-height: 94vh; }
+.lightbox.is-full[open] { display: flex; flex-direction: column; align-items: flex-end; }
+.lightbox.is-full .lightbox-view { align-self: stretch; flex: 0 1 auto; min-height: 0; margin-top: 12px; overflow: auto; overscroll-behavior: contain; }
+.lightbox.is-full img { width: 100%; min-width: 1100px; max-width: none; max-height: none; margin: 0; }
