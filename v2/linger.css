@@ -1,7 +1,6 @@
 /* ============================================================
    v2/linger.css — Linger case study.
-   Builds on home.css (hero, .wrap). The .temp containers are placeholders
-   until each section is designed.
+   Builds on home.css (hero, .wrap).
    Load order: tokens.css, base.css, header.css, footer.css, home.css, linger.css
 ============================================================ */
 
@@ -61,7 +60,7 @@
 }
 
 /* Glass gets a little aqua light pooled along its lower edge */
-.linger:not([data-contrast="high"]) .temp.glass {
+.linger:not([data-contrast="high"]) :is(.facts, .role, .story, .concept, .app, .proto, .try, .resp, .reflect).glass {
   box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -20px 34px rgba(70, 190, 215, 0.12), var(--shadow-md);
 }
 .linger .lightbox::backdrop { background: rgba(2, 30, 40, 0.86); }
@@ -201,13 +200,9 @@
   50%      { translate: 6px -18px; }
 }
 
-/* ---- Temporary containers ---- */
+/* ---- Page layout ---- */
 .case-stack { display: grid; gap: 24px; padding-block: 24px clamp(48px, 7vw, 96px); max-width: 900px; }
 .case-stack > * { min-width: 0; }
-.temp { margin: 0; padding: clamp(20px, 3.5vw, 40px); border-radius: var(--radius-lg); }
-.temp h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 38px); }
-.temp h3 { margin: 28px 0 4px; font-size: 22px; }
-.temp > :last-child, .temp > div > :last-child { margin-bottom: 0; }
 .section-label {
   display: flex;
   gap: 12px;
@@ -219,30 +214,9 @@
   color: var(--text-muted);
 }
 
-.temp-row { display: flex; flex-wrap: wrap; gap: 16px 48px; }
-.temp-row dt { font-size: 13px; color: var(--text-muted); }
-.temp-row dd { margin: 0; font-weight: 500; }
-
 .plain-list { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; list-style: none; }
-.temp-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.temp-grid li { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-btn); }
-.temp-grid strong { display: block; }
-
-.temp-split { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
-.temp-split > div { flex: 1 1 280px; }
-.temp-split > .zoom { margin-inline: auto; }
-
 .zoom { width: min(240px, 100%); padding: 0; border: 0; background: none; cursor: zoom-in; }
 .zoom img { display: block; width: 100%; height: auto; }
-
-.temp video { display: block; width: 100%; border-radius: var(--radius-btn); }
 
 .proto-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .proto-tab { padding: 8px 16px; font-size: 15px; }
@@ -282,12 +256,14 @@
 .showcase .zoom { position: absolute; left: 3%; top: 50%; width: 19%; translate: 0 -54%; }
 .showcase .zoom + .zoom { left: auto; right: 3%; translate: 0 -46%; }
 /* The screens are flat captures, so the phone around them is drawn here */
-.showcase .zoom img {
+.showcase .zoom img,
+.features .zoom img {
   border: clamp(3px, 0.5vw, 6px) solid #0B1418;
   border-radius: 15% / 7%;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 24px 40px rgba(10, 60, 95, 0.30);
 }
-.showcase .zoom::after {
+.showcase .zoom::after,
+.features .zoom::after {
   content: "";
   position: absolute;
   top: 2.4%;
@@ -298,7 +274,8 @@
   background: #0B1418;
 }
 /* The art stays light in every theme, so the focus ring is fixed */
-.showcase .zoom:focus-visible { outline: 3px solid #073A45; outline-offset: 4px; box-shadow: 0 0 0 9px #FFFFFF; border-radius: var(--radius-btn); }
+.showcase .zoom:focus-visible,
+.features .zoom:focus-visible { outline: 3px solid #073A45; outline-offset: 4px; box-shadow: 0 0 0 9px #FFFFFF; border-radius: var(--radius-btn); }
 
 /* Narrow screens: the art on top, both phones rising into it */
 @media (max-width: 700px) {
@@ -323,6 +300,429 @@
     mask-image: linear-gradient(#000 70%, transparent);
   }
   .showcase .zoom, .showcase .zoom + .zoom { position: relative; left: auto; right: auto; top: auto; width: 100%; margin-top: -24px; translate: none; }
+}
+
+/* ---- My contributions ----
+   One window: title and skills above, the four numbers below in scent orbs. */
+.role { margin: 0; padding: clamp(20px, 3.5vw, 40px); border-radius: var(--radius-lg); }
+.role h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; }
+.role-skills { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 28px; margin: 0; padding: 0; list-style: none; }
+.role-skills li { display: flex; align-items: center; gap: 10px; }
+.role-skills li::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D5F0C0, #2FA8C8 75%);
+}
+
+.role-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 12px;
+  margin: clamp(20px, 3vw, 32px) 0 0;
+  padding: clamp(24px, 3.5vw, 36px) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+.role-stats li { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; font-size: 15px; line-height: 1.4; color: var(--text-muted); }
+/* Light orbs in every theme, so their ink is fixed */
+.role-stats strong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(116px, 14vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #05303A;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.45), 0 10px 26px rgba(40, 130, 170, 0.24);
+}
+.role-stats strong span { font: 400 clamp(42px, 5vw, 52px) / 1 var(--font-heading); }
+.role-stats li:nth-child(1) strong, .trail li:nth-child(1) .stop, .safeguards li:nth-child(1)::before, .reflect .question::before, .reflect :is(.next, .tools) li:nth-child(3)::before {
+  background:
+    radial-gradient(circle at 40% 24%, #C6E5B7 0%, rgba(198, 229, 183, 0.6) 14%, rgba(198, 229, 183, 0) 38%),
+    linear-gradient(172deg, #ACCBF9 10%, #B3D0F7 46%, #D2DAF6 66%, #E1E0F3 82%, #E8E3F3 100%);
+}
+.role-stats li:nth-child(2) strong, .trail li:nth-child(2) .stop, .safeguards li:nth-child(2)::before, .reflect :is(.next, .tools) li:nth-child(1)::before { background: radial-gradient(circle at 62% 26%, #DCEFA8 0%, rgba(220, 239, 168, 0) 36%), radial-gradient(circle at 40% 40%, #A8DCF2 0%, #7CCFE2 55%, #66BFC0 100%); }
+.role-stats li:nth-child(3) strong, .trail li:nth-child(3) .stop, .safeguards li:nth-child(3)::before, .reflect :is(.next, .tools) li:nth-child(2)::before { background: radial-gradient(circle at 36% 22%, #FFD9C4 0%, rgba(255, 217, 196, 0) 38%), radial-gradient(circle at 70% 70%, #B9DFE4 0%, rgba(185, 223, 228, 0) 45%), radial-gradient(circle at 45% 45%, #F9C3D3 0%, #F2A9C2 100%); }
+.role-stats li:nth-child(4) strong, .trail li:nth-child(4) .stop, .safeguards li:nth-child(4)::before { background: radial-gradient(circle at 34% 68%, #F6C3D2 0%, rgba(246, 195, 210, 0) 45%), radial-gradient(circle at 58% 28%, #D6F2E4 0%, #A6DDE8 55%, #9CC3F2 100%); }
+[data-contrast="high"] .role-stats strong, [data-contrast="high"] .trail .stop, [data-contrast="high"] .safeguards li::before { background: var(--bg); color: var(--text); border: 2px solid var(--border); box-shadow: none; }
+[data-contrast="high"] .role-skills li::before { background: var(--text); }
+@media (max-width: 640px) {
+  .role-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .role-skills { gap: 6px 14px; font-size: 15px; }
+}
+
+/* ---- Overview ----
+   One window: the story above, the four days below as a scent trail like the
+   one on the app's map. */
+.story { margin: 0; padding: clamp(20px, 3.5vw, 40px); border-radius: var(--radius-lg); }
+.story h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.story-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 40px; align-items: start; }
+.story-text > :first-child { margin-top: 0; }
+.story-text > :last-child { margin-bottom: 0; }
+
+.trail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(20px, 3vw, 32px) 0 0;
+  padding: clamp(24px, 3.5vw, 36px) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+/* The dotted path runs between the stops' centres (12.5% to 87.5%) */
+.trail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(24px, 3.5vw, 36px);
+  height: 80px;
+  background: var(--signal);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M50 26C100 26 100 54 150 54S200 26 250 26S300 54 350 54' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-dasharray='0.1 9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M50 26C100 26 100 54 150 54S200 26 250 26S300 54 350 54' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-dasharray='0.1 9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.trail li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.trail li strong { margin: 10px 0 2px; font-size: 17px; color: var(--text); }
+/* Stops alternate high and low, following the path */
+.trail .stop {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 28px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 600;
+  color: #05303A;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(40, 130, 170, 0.28);
+}
+.trail li:nth-child(even) .stop { margin: 28px 0 0; }
+
+/* Narrow screens: the trail runs downward */
+@media (max-width: 640px) {
+  .story-head { grid-template-columns: minmax(0, 1fr); }
+  .trail { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .trail::before { display: none; }
+  .trail li { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-content: start; align-items: start; justify-items: start; text-align: left; }
+  .trail li .stop, .trail li:nth-child(even) .stop { grid-row: span 2; margin: 0; }
+  .trail li strong { margin: 0; }
+  .trail li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 56px;
+    bottom: -20px;
+    border-left: 3px dotted var(--signal);
+  }
+}
+
+/* ---- Concept ----
+   One window: two ideas that never filled their orb, then the one that did. */
+.concept { margin: 0; padding: clamp(20px, 3.5vw, 40px); border-radius: var(--radius-lg); }
+.concept h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 38px); }
+.scrapped { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; }
+.scrapped li {
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  color: var(--text-muted);
+}
+.scrapped li::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border: 2px dashed var(--border);
+  border-radius: 50%;
+}
+.scrapped strong { display: block; margin-bottom: 6px; font-size: 18px; line-height: 1.35; color: var(--text); }
+/* Not a grid or flex box: that would break the sentence apart at its <em> */
+.chosen {
+  --orb: clamp(88px, 11vw, 128px);
+  position: relative;
+  min-height: var(--orb);
+  margin: clamp(24px, 3vw, 32px) 0 0;
+  padding: clamp(24px, 3vw, 32px) 0 0 calc(var(--orb) + clamp(20px, 3vw, 32px));
+  border-top: 1px solid var(--border);
+}
+.chosen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% + clamp(12px, 1.5vw, 16px) - var(--orb) / 2);
+  width: var(--orb);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 27%, #C6E5B7 0%, rgba(198, 229, 183, 0.65) 13%, rgba(198, 229, 183, 0) 36%),
+    linear-gradient(172deg, #ACCBF9 10%, #B3D0F7 46%, #D2DAF6 66%, #E1E0F3 82%, #E8E3F3 100%);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.35), 0 0 34px rgba(150, 190, 245, 0.6);
+}
+[data-contrast="high"] .chosen::before { background: var(--text); box-shadow: none; }
+@media (max-width: 640px) {
+  .scrapped { grid-template-columns: minmax(0, 1fr); }
+  .chosen { min-height: 0; padding-left: 0; }
+  .chosen::before { position: static; display: block; margin-bottom: 16px; }
+}
+
+/* ---- The app ----
+   One wide window: the intro, then the three features as phones with their
+   explanations under them. */
+.app {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+}
+.app h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.app-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 40px; align-items: start; }
+.app-head > p { margin: 0; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(20px, 3vw, 40px);
+  margin-top: clamp(24px, 3.5vw, 40px);
+  padding-top: clamp(24px, 3.5vw, 40px);
+  border-top: 1px solid var(--border);
+}
+.features article { display: flex; flex-direction: column; }
+.features article > .zoom { order: -1; margin: 0 auto clamp(20px, 2.5vw, 28px); }
+.features article h2 { margin-bottom: 8px; font-size: 26px; }
+.features article p { margin: 0; font-size: 16px; }
+.features .zoom { position: relative; width: min(230px, 100%); }
+
+@media (max-width: 860px) {
+  .features { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  /* Phone on the left, the text centred beside it */
+  .features article { display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 28px; }
+  .features article > .zoom { grid-row: 1 / 5; margin: 0; width: 190px; }
+  .features article h2 { grid-row: 2; }
+  .features article p { grid-row: 3; }
+}
+@media (max-width: 640px) { .app-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .features article { display: flex; }
+  .features article > .zoom { margin: 0 auto 20px; width: min(230px, 100%); }
+}
+
+/* ---- Prototype ----
+   Two wide windows. The first: why orbs, a key to what an orb shows, and the
+   demo video. The second: the interactive prototype. */
+.proto, .try {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+}
+.proto h2, .try h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.proto-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 40px; align-items: start; }
+.proto-head > p { margin: 0; }
+
+/* Key to an orb: one small specimen for each property */
+.orb-key {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  padding: clamp(24px, 3.5vw, 36px) 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+/* Not flex: that would split "Vibrancy" from the words after it */
+.orb-key li { text-align: center; color: var(--text-muted); }
+.orb-key strong { color: var(--text); font-size: 18px; }
+.orb-key li::before { content: ""; display: block; width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; }
+.orb-key li:nth-child(1)::before { background: radial-gradient(circle at 38% 30%, #E6FBFF 0%, #5FD3EE 30%, #1593C0 100%); box-shadow: 0 8px 26px rgba(21, 147, 192, 0.35); }
+.orb-key li:nth-child(2)::before { background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 42%), conic-gradient(from 210deg, #7CCFE2, #B3D0F7, #F6B6CC, #C6E5B7, #7CCFE2); box-shadow: 0 8px 26px rgba(130, 170, 230, 0.35); }
+.orb-key li:nth-child(3)::before { background: radial-gradient(circle, #B3D0F7 0 24%, rgba(179, 208, 247, 0.6) 48%, rgba(179, 208, 247, 0) 70%); }
+[data-contrast="high"] .orb-key li::before { background: none; border: 2px solid var(--border); box-shadow: none; }
+
+.demo { margin-top: clamp(24px, 3.5vw, 36px); padding-top: clamp(24px, 3.5vw, 36px); border-top: 1px solid var(--border); }
+.demo h2 { margin-bottom: 16px; font-size: 26px; }
+.demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: #0B1418;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), var(--shadow-md);
+}
+
+/* Interactive prototype: flow tabs, then a "pool" that holds the embed */
+.try > p { margin: 12px 0 0; }
+.try .proto-tabs { margin: 20px 0; }
+.linger:not([data-contrast="high"]) .try .proto-tab[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--cta-3) 0%, var(--cta-2) 48%, var(--cta-1) 52%, var(--cta-2) 100%);
+  border-color: var(--cta-1);
+  color: #FFFFFF;
+}
+.try .proto-frame { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-md); }
+.linger:not([data-contrast="high"]) .try .proto-frame { border: 0; background: linear-gradient(180deg, var(--sky-2), var(--sky-3) 52%, var(--shallow-1) 100%); }
+.try .proto-frame::before,
+.try .proto-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 27%, #C6E5B7 0%, rgba(198, 229, 183, 0.65) 13%, rgba(198, 229, 183, 0) 36%),
+    linear-gradient(172deg, #ACCBF9 10%, #B3D0F7 46%, #D2DAF6 66%, #E1E0F3 100%);
+  box-shadow: 0 0 34px rgba(179, 208, 247, 0.5);
+}
+.try .proto-frame::before { width: clamp(70px, 10vw, 120px); aspect-ratio: 1; left: 12%; bottom: 14%; }
+.try .proto-frame::after { width: clamp(44px, 6vw, 72px); aspect-ratio: 1; right: 14%; top: 16%; }
+.try .proto-frame:has(iframe:not([hidden]))::before,
+.try .proto-frame:has(iframe:not([hidden]))::after,
+[data-contrast="high"] .try .proto-frame::before,
+[data-contrast="high"] .try .proto-frame::after { display: none; }
+.try .proto-frame > p { margin: 0; }
+.try .proto-frame > .button { position: relative; }
+.try > p:last-child { margin: 20px 0 0; }
+
+@media (max-width: 640px) {
+  .proto-head { grid-template-columns: minmax(0, 1fr); }
+  .orb-key { grid-template-columns: minmax(0, 1fr); }
+  .orb-key li { position: relative; min-height: 64px; padding: 18px 0 0 82px; text-align: left; }
+  .orb-key li::before { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: 0; }
+}
+
+/* ---- Responsibility ---- */
+.resp {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+}
+.resp h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.resp-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 40px; align-items: start; }
+.resp-head > p { margin: 0; }
+
+/* Four safeguards: an orb, the name, the explanation */
+.safeguards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: clamp(24px, 3.5vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.safeguards li {
+  padding: 22px 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.45);
+  font-size: 16px;
+}
+[data-theme="dark"] .safeguards li { background: rgba(255, 255, 255, 0.05); }
+.safeguards li::before { content: ""; display: block; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; box-shadow: 0 6px 18px rgba(70, 150, 190, 0.25); }
+.safeguards strong { display: block; margin-bottom: 6px; font-size: 18px; }
+[data-contrast="high"] .safeguards li::before { border: 2px solid var(--border); box-shadow: none; }
+
+@media (max-width: 960px) { .safeguards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .resp-head { grid-template-columns: minmax(0, 1fr); }
+  .safeguards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Reflection ----
+   One window. Each lesson is a row: its heading on the left, the words on the right. */
+.reflect {
+  margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px));
+  padding: clamp(20px, 3.5vw, 40px);
+  border-radius: var(--radius-lg);
+}
+.reflect h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.reflect-head h2 { max-width: 24ch; }
+.reflect-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px 40px;
+  align-items: start;
+  margin-top: clamp(24px, 3.5vw, 36px);
+  padding-top: clamp(24px, 3.5vw, 36px);
+  border-top: 1px solid var(--border);
+}
+.reflect-row h3 { margin: 0; font-size: 24px; }
+.reflect-body > :first-child { margin-top: 0; }
+.reflect-body > :last-child { margin-bottom: 0; }
+.reflect-body p { margin: 0 0 14px; }
+
+/* The open question: a pull quote with an orb, like the chosen concept */
+.reflect .question {
+  position: relative;
+  padding-left: 64px;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.3;
+}
+.reflect .question::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(70, 150, 190, 0.25);
+}
+[data-contrast="high"] .reflect .question::before { background: none; border: 2px solid var(--border); box-shadow: none; }
+
+/* Next time, and tools: plain lists with a small orb as the bullet */
+.reflect :is(.next, .tools) { margin: 0; padding: 0; list-style: none; }
+.reflect :is(.next, .tools) li { position: relative; padding-left: 28px; }
+.reflect :is(.next, .tools) li + li { margin-top: 14px; }
+.reflect :is(.next, .tools) li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+[data-contrast="high"] .reflect :is(.next, .tools) li::before { background: var(--text); }
+
+@media (max-width: 760px) {
+  .reflect-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Project details and the speculative-features note ---- */
+.facts { margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px)); }
+.note { margin: clamp(8px, 2vw, 24px) calc(50% - min(550px, 50vw - 20px) + clamp(20px, 3vw, 36px)); }
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  padding: clamp(16px, 2.4vw, 24px) 0;
+  border-radius: var(--radius-lg);
+}
+.facts > div { padding: 4px clamp(20px, 3vw, 36px); }
+.facts > div + div { border-left: 1px solid var(--border); }
+.facts dt { margin: 0 0 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.facts dd { margin: 0; font-family: var(--font-heading); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; }
+
+/* A footnote: quiet text with a teal rule, no box */
+.note {
+  max-width: 70ch;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--cta-2);
+  font-size: 15px;
+  color: var(--text-muted);
+}
+[data-contrast="high"] .note { border-left-color: var(--text); color: var(--text); }
+
+@media (max-width: 640px) {
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .facts > div { padding: 12px 24px; }
+  .facts > div + div { border-left: 0; border-top: 1px solid var(--border); }
 }
 
 /* ---- Enlarged image ---- */

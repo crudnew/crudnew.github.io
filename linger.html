@@ -41,6 +41,7 @@
             <li><a class="button ext" href="https://drive.google.com/file/d/1xz3PiAWFq54sbzW0McHqeSko3fiKA5zy/view?usp=drive_link" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;<span class="visually-hidden"> (opens in new tab)</span></a></li>
           </ul>
         </nav>
+        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
         <div class="display-menu">
           <button type="button" class="display-btn" aria-expanded="false" aria-controls="display-panel" aria-label="Display preferences">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -52,7 +53,6 @@
             <button type="button" class="switch" role="switch" aria-checked="false" id="motion-toggle-btn"><span>Reduce motion</span><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span></button>
           </div>
         </div>
-        <button type="button" class="button menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
     </div>
   </header>
@@ -75,12 +75,11 @@
     <div class="case-body">
       <div class="orbs" aria-hidden="true"><span class="orb orb-pink p1"></span><span class="orb orb-teal p2"></span><span class="orb orb-rain p3"></span><span class="orb orb-teal p4"></span><span class="orb orb-pink p5"></span><span class="orb orb-rain p6"></span><span class="orb orb-teal p7"></span><span class="orb orb-pink p8"></span><span class="orb orb-rain p9"></span><span class="orb orb-teal p10"></span><span class="orb orb-rain p11"></span><span class="orb orb-rain p12"></span><span class="orb orb-rain p13"></span><span class="orb orb-rain p14"></span><span class="orb orb-rain p15"></span><span class="orb orb-rain p16"></span><span class="orb orb-rain p17"></span><span class="orb orb-rain p18"></span><span class="orb orb-rain p19"></span><span class="orb orb-rain p20"></span></div>
 
-      <!-- Temporary containers (.temp): content only, to be restyled section by section -->
       <div class="wrap case-stack">
 
-        <p class="glass temp">&#42; Some features discussed are speculative and not all are implemented in the prototype. Speculative design was central to the FigBuild 2026 brief by Figma.</p>
+        <p class="note">&#42; Some features discussed are speculative and not all are implemented in the prototype. Speculative design was central to the FigBuild 2026 brief by Figma.</p>
 
-        <dl class="glass temp temp-row" aria-label="Project details">
+        <dl class="glass facts" aria-label="Project details">
           <div><dt>Timeline</dt><dd>March 2026 &middot; 83 Hours</dd></div>
           <div><dt>Team</dt><dd>4 Designers</dd></div>
           <div><dt>Role</dt><dd>UX &amp; UI Design</dd></div>
@@ -92,96 +91,106 @@
           <button type="button" class="zoom" aria-label="View larger: Linger app — sensory library screen"><img src="./assets/projects/linger/linger-screen-2.webp" alt="Linger app — sensory library screen" width="1000" height="2168" loading="lazy" decoding="async"></button>
         </section>
 
-        <section id="my-role" class="glass temp" aria-label="Project overview">
-          <p class="section-label">My Contributions</p>
-          <h2>UX &amp; UI Design</h2>
-          <ul class="plain-list">
-            <li>UX/UI Design</li><li>Visual Design</li><li>UX Research</li><li>Concept Strategy</li>
-            <li>Ideation</li><li>Prototyping</li><li>Presentation</li><li>Collaboration</li>
-          </ul>
-          <ul class="temp-grid">
-            <li><strong>83 hrs</strong> Concept &rarr; Submission</li>
-            <li><strong>4 flows</strong> Prototyped in Figma</li>
-            <li><strong>4 safeguards</strong> Ensuring Responsibility</li>
-            <li><strong>3 features</strong> +1 Wearable Concept</li>
+        <section id="my-role" class="glass role" aria-labelledby="role-heading">
+          <div class="role-head">
+            <div>
+              <p class="section-label">My Contributions</p>
+              <h2 id="role-heading">UX &amp; UI Design</h2>
+            </div>
+            <ul class="role-skills">
+              <li>UX/UI Design</li><li>Visual Design</li><li>UX Research</li><li>Concept Strategy</li>
+              <li>Ideation</li><li>Prototyping</li><li>Presentation</li><li>Collaboration</li>
+            </ul>
+          </div>
+          <ul class="role-stats">
+            <li><strong><span>83</span> hrs</strong> Concept &rarr; Submission</li>
+            <li><strong><span>4</span> flows</strong> Prototyped in Figma</li>
+            <li><strong><span>4</span> safeguards</strong> Ensuring Responsibility</li>
+            <li><strong><span>3</span> features</strong> +1 Wearable Concept</li>
           </ul>
         </section>
 
-        <section id="overview" class="glass temp" aria-label="Project Overview">
-          <p class="section-label"><span>01</span>Overview</p>
-          <h2>83 hours to quantify a sense</h2>
-          <p>FigBuild 2026 asked us to quantify a human sense. We picked <strong>smell</strong>.</p>
-          <p>We were a team of 4, and 2 of us had never partaken in a designathon. As we brainstormed, we decided that smell was not only intriguing, but also fun to speculate about.</p>
-          <p>I pushed, consistently, for ideas that could benefit someone in a serious way. For smell, that meant Alzheimer's and dementia: accessing memories through a sense, on command.</p>
-          <ol class="temp-grid" aria-label="83-hour sprint timeline">
-            <li><strong>01 Friday</strong> Brainstorming<br>Ideation<br>Research</li>
-            <li><strong>02 Saturday</strong> Design</li>
-            <li><strong>03 Sunday</strong> Design<br>Slide Deck<br>Video</li>
-            <li><strong>04 Monday</strong> Final Touches<br>Submission</li>
+        <section id="overview" class="glass story" aria-labelledby="overview-heading">
+          <div class="story-head">
+            <div>
+              <p class="section-label"><span>01</span>Overview</p>
+              <h2 id="overview-heading">83 hours to quantify a sense</h2>
+            </div>
+            <div class="story-text">
+              <p>FigBuild 2026 asked us to quantify a human sense. We picked <strong>smell</strong>.</p>
+              <p>We were a team of 4, and 2 of us had never partaken in a designathon. As we brainstormed, we decided that smell was not only intriguing, but also fun to speculate about.</p>
+              <p>I pushed, consistently, for ideas that could benefit someone in a serious way. For smell, that meant Alzheimer's and dementia: accessing memories through a sense, on command.</p>
+            </div>
+          </div>
+          <ol class="trail" aria-label="83-hour sprint timeline">
+            <li><span class="stop">01</span><strong>Friday</strong><span>Brainstorming<br>Ideation<br>Research</span></li>
+            <li><span class="stop">02</span><strong>Saturday</strong><span>Design</span></li>
+            <li><span class="stop">03</span><strong>Sunday</strong><span>Design<br>Slide Deck<br>Video</span></li>
+            <li><span class="stop">04</span><strong>Monday</strong><span>Final Touches<br>Submission</span></li>
           </ol>
         </section>
 
-        <section id="concept" class="glass temp" aria-label="How we landed on smell">
+        <section id="concept" class="glass concept" aria-label="How we landed on smell">
           <p class="section-label"><span>02</span>Concept</p>
           <h2>Two ideas we scrapped first</h2>
           <p>Before scent, we had two ambitious concepts on the table.</p>
-          <ul>
+          <ul class="scrapped">
             <li><strong>Biophilic AR.</strong> A speculative space-station UI that would swap sterile surroundings for responsive natural scenery, calibrated to your biophilic response. Scope consumed too many resources. AR was a skill gap, and the problem space was too open.</li>
             <li><strong>A sensory-deprivation cloak.</strong> An app-controlled wearable that compresses your sense of time, built around pain and boredom: MRIs for chronic-pain patients, and long boring flights. The team didn't align, and the vision of our app prototype felt lackluster.</li>
           </ul>
-          <p>We returned to scent. It was feasible in 83 hours, and we had a shared visual excitement about what scent could <em>look</em> like. The use case shifted early: our first instinct was a scanner for identifying someone's perfume, but it didn't feel weighty or useful enough. A niche idea like that was good, but we wanted to use this opportunity to think outside the box. Once we reframed around helping someone with Alzheimer's re-access a memory, the project earned its scope.</p>
+          <p class="chosen">We returned to scent. It was feasible in 83 hours, and we had a shared visual excitement about what scent could <em>look</em> like. The use case shifted early: our first instinct was a scanner for identifying someone's perfume, but it didn't feel weighty or useful enough. A niche idea like that was good, but we wanted to use this opportunity to think outside the box. Once we reframed around helping someone with Alzheimer's re-access a memory, the project earned its scope.</p>
         </section>
 
-        <section id="app" class="glass temp" aria-label="The App">
-          <p class="section-label"><span>03</span>The App</p>
-          <h2>A scent app, and the wearable it would need to exist</h2>
-          <p>The app does four things: detect, archive, map, and emit (we consider detection and archiving to be part of 1 feature). A speculative wearable then entered the picture, because we had to emit from somewhere. A brain chip felt too easy (as it could be argued for any project in this designathon). A nose-worn attachment was the most honest delivery mechanism for our concept, it might seem basic, but we wanted it to feel like a product you could easily imagine. Most of our time, though, was spent on the app.</p>
-        </section>
-
-        <section class="glass temp temp-split" aria-labelledby="detect-heading">
-          <div>
-            <h2 id="detect-heading">A. Detect</h2>
-            <p>The wearable senses ambient chemical compounds in real-time. Users capture a scent as a "memory signal", represented by an orb whose color reflects its chemical family, and whose texture and vibrancy reflect the state of the moment it was captured (by default, but customizable).</p>
+        <section id="app" class="glass app" aria-label="The App">
+          <div class="app-head">
+            <div>
+              <p class="section-label"><span>03</span>The App</p>
+              <h2>A scent app, and the wearable it would need to exist</h2>
+            </div>
+            <p>The app does four things: detect, archive, map, and emit (we consider detection and archiving to be part of 1 feature). A speculative wearable then entered the picture, because we had to emit from somewhere. A brain chip felt too easy (as it could be argued for any project in this designathon). A nose-worn attachment was the most honest delivery mechanism for our concept, it might seem basic, but we wanted it to feel like a product you could easily imagine. Most of our time, though, was spent on the app.</p>
           </div>
-          <button type="button" class="zoom" aria-label="View larger: Linger wearable interface showing scent detection and orb visualization"><img src="./assets/projects/linger/linger-detect.png" alt="Linger wearable interface showing scent detection and orb visualization" width="1572" height="3408" loading="lazy" decoding="async"></button>
-        </section>
-
-        <section class="glass temp temp-split" aria-labelledby="archive-heading">
-          <div>
-            <h2 id="archive-heading">B. Archive</h2>
-            <p>A personal library of olfactory history. Each entry logs date, location, mood, and scent intensity, letting users revisit moments through a non-linear, sensory lens.</p>
+          <div class="features">
+            <article aria-labelledby="detect-heading">
+              <h2 id="detect-heading">A. Detect</h2>
+              <p>The wearable senses ambient chemical compounds in real-time. Users capture a scent as a "memory signal", represented by an orb whose color reflects its chemical family, and whose texture and vibrancy reflect the state of the moment it was captured (by default, but customizable).</p>
+              <button type="button" class="zoom" aria-label="View larger: Linger wearable interface showing scent detection and orb visualization"><img src="./assets/projects/linger/linger-detect.png" alt="Linger wearable interface showing scent detection and orb visualization" width="1572" height="3408" loading="lazy" decoding="async"></button>
+            </article>
+            <article aria-labelledby="archive-heading">
+              <h2 id="archive-heading">B. Archive</h2>
+              <p>A personal library of olfactory history. Each entry logs date, location, mood, and scent intensity, letting users revisit moments through a non-linear, sensory lens.</p>
+              <button type="button" class="zoom" aria-label="View larger: Linger sensory library showing scent history entries with mood and location data"><img src="./assets/projects/linger/linger-library.webp" alt="Linger sensory library showing scent history entries with mood and location data" width="1000" height="2168" loading="lazy" decoding="async"></button>
+            </article>
+            <article aria-labelledby="map-heading">
+              <h2 id="map-heading">C. Map</h2>
+              <p>A spatial visualization of the user's scent-scape. View saved signals, discover similar scents in the environment, or follow scent trails through a place.</p>
+              <button type="button" class="zoom" aria-label="View larger: Linger olfactory map showing spatial scent visualization and trails"><img src="./assets/projects/linger/linger-map.webp" alt="Linger olfactory map showing spatial scent visualization and trails" width="1000" height="2168" loading="lazy" decoding="async"></button>
+            </article>
           </div>
-          <button type="button" class="zoom" aria-label="View larger: Linger sensory library showing scent history entries with mood and location data"><img src="./assets/projects/linger/linger-library.webp" alt="Linger sensory library showing scent history entries with mood and location data" width="1000" height="2168" loading="lazy" decoding="async"></button>
         </section>
 
-        <section class="glass temp temp-split" aria-labelledby="map-heading">
-          <div>
-            <h2 id="map-heading">C. Map</h2>
-            <p>A spatial visualization of the user's scent-scape. View saved signals, discover similar scents in the environment, or follow scent trails through a place.</p>
+        <section class="glass proto" aria-label="Prototype">
+          <div class="proto-head">
+            <div>
+              <p class="section-label"><span>04</span>Prototype</p>
+              <h2>Orbs as a diegetic interface</h2>
+            </div>
+            <p>Before orbs, we tried perfume-bottles, gradients, and a few other directions. The orbs just felt right to all four of us. We all felt like we knew what they were attempting to portray, through speculation. They stayed customizable in color, they felt abstract enough to hold meaning without prescribing it, and they doubled as a living home screen where favorite scents grow with each scan.</p>
           </div>
-          <button type="button" class="zoom" aria-label="View larger: Linger olfactory map showing spatial scent visualization and trails"><img src="./assets/projects/linger/linger-map.webp" alt="Linger olfactory map showing spatial scent visualization and trails" width="1000" height="2168" loading="lazy" decoding="async"></button>
-        </section>
-
-        <section class="glass temp" aria-label="Prototype">
-          <p class="section-label"><span>04</span>Prototype</p>
-          <h2>Orbs as a diegetic interface</h2>
-          <p>Before orbs, we tried perfume-bottles, gradients, and a few other directions. The orbs just felt right to all four of us. We all felt like we knew what they were attempting to portray, through speculation. They stayed customizable in color, they felt abstract enough to hold meaning without prescribing it, and they doubled as a living home screen where favorite scents grow with each scan.</p>
-          <ul>
+          <ul class="orb-key">
             <li><strong>Vibrancy</strong> = scent intensity</li>
             <li><strong>Hue</strong> = chemical family</li>
             <li><strong>Diffusion</strong> = scent longevity and range</li>
           </ul>
-        </section>
-
-        <section class="glass temp" aria-labelledby="demo-heading">
-          <h2 id="demo-heading">Demo</h2>
-          <video controls preload="metadata" aria-label="Linger prototype demo video">
+          <section class="demo" aria-labelledby="demo-heading">
+            <h2 id="demo-heading">Demo</h2>
+            <video controls preload="metadata" aria-label="Linger prototype demo video">
             <source src="./assets/projects/linger/linger-demo.mp4" type="video/mp4">
             Your browser does not support the video element.
           </video>
+          </section>
         </section>
 
-        <section id="prototype" class="glass temp" aria-labelledby="proto-heading">
+        <section id="prototype" class="glass try" aria-labelledby="proto-heading">
           <h2 id="proto-heading">Interactive Prototype</h2>
           <p>Select a flow to explore below.</p>
           <div class="proto-tabs" role="group" aria-label="Prototype flows">
@@ -197,11 +206,15 @@
           <p><a id="proto-open-link" class="button ext" href="https://www.figma.com/proto/G5miFiXVDAKzLAZ9JFSC2r/FigBuild-2026?page-id=0%3A1&amp;node-id=468-12312&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=468%3A12312" target="_blank" rel="noopener noreferrer">Open in Figma<span class="visually-hidden"> (opens in new tab)</span></a></p>
         </section>
 
-        <section class="glass temp" aria-label="Responsibility">
-          <p class="section-label"><span>05</span>Responsibility</p>
-          <h2>Designing around responsibility</h2>
-          <p>Olfactory data felt deeply personal. When I think of my favorite scent, I feel as if it's a memory that belongs only to me. The brief pushed us to heavily consider this. Four safeguards built into the product:</p>
-          <ul>
+        <section id="responsibility" class="glass resp" aria-labelledby="resp-heading">
+          <div class="resp-head">
+            <div>
+              <p class="section-label"><span>05</span>Responsibility</p>
+              <h2 id="resp-heading">Designing around responsibility</h2>
+            </div>
+            <p>Olfactory data felt deeply personal. When I think of my favorite scent, I feel as if it's a memory that belongs only to me. The brief pushed us to heavily consider this. Four safeguards built into the product:</p>
+          </div>
+          <ul class="safeguards">
             <li><strong>Ghost zones:</strong> user-defined areas where scent detection is automatically turned off, so others around you aren't quietly being scanned.</li>
             <li><strong>Cognitive-overload prevention:</strong> the app caps scent intensity and how many signals surface at once, so users aren't overwhelmed.</li>
             <li><strong>Palette-cleanser:</strong> a quick way to clear lingering scents between emissions, so one memory doesn't bleed into the next.</li>
@@ -209,26 +222,44 @@
           </ul>
         </section>
 
-        <section id="reflection" class="glass temp" aria-label="Reflection">
-          <p class="section-label"><span>06</span>Reflection</p>
-          <h2>What 83 hours with a strange sense taught me</h2>
-          <h3>Kill ideas faster</h3>
-          <p>Day 1 brainstorming ran long, and we nearly lost our pacing trying to settle on a concept. Next time: hard time caps per phase, everyone's top ideas on the table up front, and someone actively flagging when we're drifting past the deadline.</p>
-          <h3>One question I'd keep workshopping</h3>
-          <p><em>"Do users need to see the chemistry behind a scent like 'rain on asphalt,' or is naming the orb enough?"</em></p>
-          <p>We didn't have time to resolve this. The app shows both, and neither felt fully right. Honest answer: I don't know yet.</p>
-          <h3>What I'd push for next time</h3>
-          <ul>
-            <li><strong>Animation fidelity:</strong> the orb-float behavior we prototyped and cut.</li>
-            <li><strong>Tool evaluation:</strong> we tried Figma Make. At our scale, building the prototype manually was faster and more controllable.</li>
-            <li><strong>Usability testing:</strong> not possible in 83 hours, but this product needs it before any serious next step.</li>
-          </ul>
-          <h3>Tools used</h3>
-          <ul>
-            <li>Figma: UI design, prototyping, and components.</li>
-            <li>FigJam: collaborative ideation.</li>
-            <li>Google Gemini: brainstorming and concept acceleration.</li>
-          </ul>
+        <section id="reflection" class="glass reflect" aria-labelledby="reflect-heading">
+          <div class="reflect-head">
+            <p class="section-label"><span>06</span>Reflection</p>
+            <h2 id="reflect-heading">What 83 hours with a strange sense taught me</h2>
+          </div>
+          <div class="reflect-row">
+            <h3>Kill ideas faster</h3>
+            <div class="reflect-body">
+              <p>Day 1 brainstorming ran long, and we nearly lost our pacing trying to settle on a concept. Next time: hard time caps per phase, everyone's top ideas on the table up front, and someone actively flagging when we're drifting past the deadline.</p>
+            </div>
+          </div>
+          <div class="reflect-row">
+            <h3>One question I'd keep workshopping</h3>
+            <div class="reflect-body">
+              <p class="question"><em>"Do users need to see the chemistry behind a scent like 'rain on asphalt,' or is naming the orb enough?"</em></p>
+              <p>We didn't have time to resolve this. The app shows both, and neither felt fully right. Honest answer: I don't know yet.</p>
+            </div>
+          </div>
+          <div class="reflect-row">
+            <h3>What I'd push for next time</h3>
+            <div class="reflect-body">
+              <ul class="next">
+              <li><strong>Animation fidelity:</strong> the orb-float behavior we prototyped and cut.</li>
+              <li><strong>Tool evaluation:</strong> we tried Figma Make. At our scale, building the prototype manually was faster and more controllable.</li>
+              <li><strong>Usability testing:</strong> not possible in 83 hours, but this product needs it before any serious next step.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="reflect-row">
+            <h3>Tools used</h3>
+            <div class="reflect-body">
+              <ul class="tools">
+              <li>Figma: UI design, prototyping, and components.</li>
+              <li>FigJam: collaborative ideation.</li>
+              <li>Google Gemini: brainstorming and concept acceleration.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
       </div>
